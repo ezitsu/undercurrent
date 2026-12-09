@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Undercurrent | 2026-12-09 Edition</title>
+<meta name="description" content="현장이 문제 삼는 것은 금지의 이유보다 범위입니다. 검증된 보안 연구자까지 막은 점, 수학 연구가 오탐으로 막힐 수 있다는 점에 비판이 몰렸습니다. 외 4건의 이슈와 현장 반응.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Undercurrent">
+<meta property="og:title" content="The Undercurrent | Anthropic, Claude의 암호 해독 연구를 금지. 암호학계는 &quot;공개 연구의 재앙&quot;이라 반발">
+<meta property="og:description" content="현장이 문제 삼는 것은 금지의 이유보다 범위입니다. 검증된 보안 연구자까지 막은 점, 수학 연구가 오탐으로 막힐 수 있다는 점에 비판이 몰렸습니다. 외 4건의 이슈와 현장 반응.">
+<meta property="og:image" content="https://ezitsu.github.io/undercurrent/2026-12-09.og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F4F7;
+    --surface: #FFFFFF;
+    --ink: #000000;
+    --ink-2: #4A4E5C;
+    --hair: #DADDE4;
+    --klein: #1D2BE0;
+    --klein-deep: #1420B4;
+    --klein-lite: #4F5CFF;
+    --signal: #FFE14A;
+    /* 출처 정체성 (검증 완료: 3색 all-pairs) */
+    --x: #6A3CE0;
+    --reddit: #F2561D;
+    --gn: #00A383;
+    /* 반응 온도 (발산형: 파랑 ↔ 빨강, 회색 중립) */
+    --pos: #2370CD;
+    --neu: #C9CCD4;
+    --neg: #DC3C3D;
+    /* 순서형 램프 */
+    --ord-1: #84B9F3;
+    --ord-2: #2370CD;
+    --ord-3: #0E3D7E;
+    --display: "Hahmlet", "Noto Serif KR", serif;
+    --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--klein); outline-offset: 3px; }
+  .cover :focus-visible, .person :focus-visible { outline-color: var(--signal); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+  .cover .wrap { max-width: 1480px; }
+
+  /* ================= 표지 ================= */
+  .cover {
+    background: var(--klein);
+    color: #FFFFFF;
+    padding: 22px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 24px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  .cover-top strong { font-family: var(--display); font-weight: 700; font-size: 19px; }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 900;
+    line-height: .86;
+    letter-spacing: -0.045em;
+    margin: 18px 0 0;
+    font-size: 120px; /* JS가 화면 폭에 꼭 맞게 다시 잡는다 */
+    white-space: nowrap;
+  }
+  .wordmark span { display: inline-block; }
+  .tagline { margin: 18px 0 0; font-size: 18px; max-width: 34em; color: #DADDFF; }
+  .currents { display: block; width: 100%; height: clamp(90px, 13vw, 170px); margin-top: 10px; }
+  .cover-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    padding-top: 8px;
+    padding-bottom: clamp(36px, 6vw, 72px);
+    align-items: start;
+  }
+  .cover-lead { text-decoration: none; display: block; }
+  .cover-flag {
+    display: inline-block;
+    background: var(--signal);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .cover-title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(34px, 5.2vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  .cover-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .cover-title .w > span { display: inline-block; }
+  .cover-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; margin: 18px 0 0; max-width: 30em; color: #E6E8FF; }
+  .cover-go {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 22px; font-weight: 700; font-size: 16px;
+    border-bottom: 2px solid var(--signal); padding-bottom: 3px;
+  }
+  .cover-go svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+  .cover-lead:hover .cover-go svg { transform: translateY(4px); }
+  .cover-lines { list-style: none; margin: 0; padding: 0; border-top: 2px solid #FFFFFF; }
+  .cover-lines a {
+    display: grid; grid-template-columns: 44px 1fr; align-items: baseline; gap: 8px;
+    padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.28);
+    text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.4;
+    transition: padding-left .25s var(--ease), color .2s;
+  }
+  .cover-lines a:hover { padding-left: 8px; color: var(--signal); }
+  .cover-lines b { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--signal); }
+  .cover-lines small { display: block; font-weight: 400; font-size: 13px; color: #C7CBFF; }
+
+  /* ================= 고정 내비게이션 ================= */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(243, 244, 247, .92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--ink);
+    transform: translateY(-110%);
+    transition: transform .35s var(--ease);
+  }
+  .nav.is-on { transform: none; }
+  .nav-in { display: flex; align-items: center; gap: 16px; height: 52px; }
+  .nav-mark { font-family: var(--display); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+  .nav-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; padding: 4px 2px; }
+  .nav-chips::-webkit-scrollbar { display: none; }
+  .nav-chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+    height: 34px; min-width: 34px; padding: 0 11px; justify-content: center;
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: background .2s, color .2s;
+  }
+  .nav-chip b { font-family: var(--display); font-weight: 900; font-size: 16px; }
+  .nav-chip span { display: none; }
+  .nav-chip.is-current { background: var(--ink); color: var(--signal); }
+  .nav-chip.is-current span { display: inline; color: #FFFFFF; }
+  .nav-chip:hover { background: var(--signal); color: var(--ink); }
+  .nav-chip:hover span { color: var(--ink); }
+  .nav-progress { position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: var(--klein); transform-origin: left; transform: scaleX(0); }
+
+  /* ================= 판 읽기 (개요) ================= */
+  .overview { padding-top: clamp(36px, 6vw, 72px); padding-bottom: clamp(28px, 4vw, 48px); }
+  .overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .sec-title { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+  .sec-sub { margin: 8px 0 18px; font-size: 15px; color: var(--ink-2); max-width: 34em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .board-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .board-row {
+    display: grid; grid-template-columns: 46px 1fr; gap: 3px 10px;
+    padding: 12px 8px 12px 4px; border-bottom: 1px solid var(--hair);
+    text-decoration: none; transition: background .15s, padding-left .25s var(--ease);
+  }
+  .board-row:hover { background: var(--signal); padding-left: 12px; }
+  .board-rank { grid-row: span 2; font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; }
+  .board-title { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .board-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .stack { display: flex; gap: 2px; height: 10px; flex: 0 0 auto; }
+  .stack > span { display: block; height: 100%; }
+  .stack > span:first-child { border-radius: 4px 0 0 4px; }
+  .stack > span:last-child { border-radius: 0 4px 4px 0; }
+  .board-total { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .board-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+  .text-btn { font: inherit; font-weight: 600; color: var(--klein); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); }
+  .data-table th, .data-table td { padding: 8px 4px; border-bottom: 1px solid var(--hair); text-align: right; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table th { font-weight: 600; color: var(--ink-2); }
+  .map-box { background: var(--surface); padding: 18px 18px 10px; }
+  .map-box svg { display: block; width: 100%; overflow: visible; }
+  .map-dot { cursor: pointer; }
+  .map-dot circle { transition: r .2s var(--ease), fill .2s; }
+  .map-dot:hover circle, .map-dot:focus circle { fill: var(--ink); }
+  .map-dot:focus { outline: none; }
+
+  /* ================= 이슈 ================= */
+  .feed { padding-bottom: 40px; }
+  .issue { border-top: 8px solid var(--ink); padding: clamp(22px, 3vw, 36px) 0 clamp(48px, 7vw, 96px); scroll-margin-top: 52px; }
+  .issue-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: start; }
+  .issue-num {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(120px, 17vw, 240px); line-height: .78; letter-spacing: -0.06em;
+    color: var(--klein); min-width: .62em;
+  }
+  .issue-kicker { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 15px; margin-bottom: 12px; }
+  .chip { display: inline-block; padding: 2px 12px; background: var(--ink); color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .stat b { font-family: var(--display); font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .issue h2 {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(28px, 4vw, 54px); line-height: 1.14; letter-spacing: -0.035em;
+    margin: 0; max-width: 17em;
+  }
+  .lead-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5; margin: 14px 0 0; max-width: 32em; color: var(--ink-2); }
+  .verdict {
+    margin: clamp(22px, 3vw, 36px) 0 0;
+    background: var(--signal);
+    padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.8vw, 36px);
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 22px; align-items: baseline;
+  }
+  .verdict-tag { font-weight: 700; font-size: 14px; background: var(--ink); color: var(--signal); padding: 3px 10px; white-space: nowrap; }
+  .verdict p { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.42; letter-spacing: -0.02em; }
+  .issue-main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(22px, 3vw, 34px); align-items: start; }
+  .news { margin: 0; }
+  .news-src { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .news-src a { font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
+  .news-src a:hover { color: var(--klein); }
+  .block-title { font-family: var(--display); font-weight: 700; font-size: 21px; margin: 0 0 4px; line-height: 1.3; letter-spacing: -0.02em; }
+  .block-sub { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+  .block { margin-top: clamp(30px, 4vw, 48px); }
+
+  /* 반응 온도 */
+  .temp-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .temp-name { font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .temp-name i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .temp-bar { display: flex; gap: 2px; height: 28px; }
+  .temp-none { font-size: 13px; color: var(--ink-2); height: 28px; display: flex; align-items: center; padding-left: 10px; border: 1px dashed #B4B8C4; border-radius: 4px; }
+  .temp-bar > span { display: flex; align-items: center; font-size: 12px; font-weight: 600; padding: 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+  .temp-bar > span:first-child { border-radius: 4px 0 0 4px; }
+  .temp-bar > span:last-child { border-radius: 0 4px 4px 0; justify-content: flex-end; }
+  .temp-bar .pos { background: var(--pos); color: #FFFFFF; }
+  .temp-bar .neu { background: var(--neu); color: var(--ink); justify-content: center; }
+  .temp-bar .neg { background: var(--neg); color: #FFFFFF; }
+
+  /* 업계의 목소리 */
+  .voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .voice-col { background: var(--surface); border-top: 6px solid var(--c); padding: 16px 18px 6px; }
+  .voice-col h4 { margin: 0 0 4px; font-family: var(--display); font-size: 22px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .voice-col h4 small { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .voice-gist { margin: 0 0 14px; font-size: 15px; color: var(--ink-2); }
+  .voice-gist b { color: var(--ink); }
+  .quote { margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid var(--hair); }
+  .quote:last-child { border-bottom: 0; }
+  .quote p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
+  .quote footer { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+  .quote footer b { color: var(--ink); font-weight: 600; }
+  .quote footer a { color: var(--klein); font-weight: 600; }
+  .stance { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ink); }
+  .stance svg { width: 14px; height: 14px; }
+  .debate { margin: 0 0 16px; padding: 12px 14px; background: var(--paper); }
+  .debate strong { display: block; font-size: 13px; margin-bottom: 4px; }
+  .debate ol { margin: 0; padding-left: 18px; font-size: 14px; }
+  .debate li { margin: 3px 0; }
+  .more { display: none; }
+  .voices.is-open .more { display: block; }
+  .more-btn { margin-top: 10px; }
+  .swipe-hint { display: none; font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 차트 */
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .charts:has(> :only-child) { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+  .chart-box { min-width: 0; }
+  .chart-svg { display: block; width: 100%; overflow: visible; }
+  .hbar { margin: 0; padding: 0; list-style: none; }
+  .hbar li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .hbar .lbl { line-height: 1.3; }
+  .hbar .track { display: flex; align-items: center; gap: 8px; }
+  .hbar .bar { height: 18px; border-radius: 0 4px 4px 0; background: #B9BDC9; cursor: default; transform-origin: left; }
+  .hbar .bar.hl { background: var(--klein); }
+  .hbar .val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 모델 성능 지표 */
+  .scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .score-card { background: var(--surface); padding: 18px 20px 16px; border-top: 6px solid var(--klein); }
+  .score-card h4 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .score-fig { font-family: var(--display); font-weight: 900; font-size: clamp(54px, 7vw, 84px); line-height: 1; letter-spacing: -0.04em; margin: 6px 0 2px; color: var(--klein); }
+  .score-fig.is-pending { font-size: 26px; line-height: 1.3; color: var(--ink-2); letter-spacing: -0.02em; margin: 14px 0 8px; }
+  .score-note { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
+  .strip { list-style: none; margin: 0; padding: 0; }
+  .strip li { display: grid; grid-template-columns: 128px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
+  .strip .rail { position: relative; height: 16px; }
+  .strip .rail::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--hair); }
+  .strip .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #B9BDC9; box-shadow: 0 0 0 2px var(--surface); cursor: default; }
+  .strip .hl .dot { background: var(--klein); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  .strip .hl { font-weight: 700; }
+  .strip .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 논문 펼치기 */
+  .paper { border: 2px solid var(--ink); background: var(--surface); }
+  .paper summary { list-style: none; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; transition: background .2s; }
+  .paper summary:hover { background: var(--signal); }
+  .paper summary::-webkit-details-marker { display: none; }
+  .paper-badge { font-family: var(--display); font-weight: 900; font-size: 15px; background: var(--ink); color: var(--signal); padding: 4px 10px; white-space: nowrap; }
+  .paper-title { font-weight: 700; font-size: 16px; line-height: 1.35; }
+  .paper-title small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .paper-toggle { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 20px; font-weight: 700; line-height: 1; transition: transform .3s var(--ease), background .2s; }
+  .paper[open] .paper-toggle { transform: rotate(45deg); background: var(--signal); }
+  .paper[open] summary { border-bottom: 2px solid var(--ink); }
+  .paper-body { padding: 20px 20px 24px; }
+  .paper-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; }
+  .paper-body h5 { font-size: 15px; margin: 0 0 6px; }
+  .paper-body ul { margin: 0; padding-left: 18px; font-size: 16px; }
+  .paper-body li { margin: 4px 0; }
+  .why { margin: 14px 0 0; padding: 12px 14px; background: var(--signal); font-size: 15px; font-weight: 500; }
+  .paper-link { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 짧은 형태(하위 이슈) */
+  .issue--compact .issue-num { font-size: clamp(88px, 11vw, 150px); }
+  .issue--compact h2 { font-size: clamp(24px, 3vw, 38px); }
+
+  /* ================= Person of the Day ================= */
+  .person { background: var(--ink); color: #FFFFFF; padding: clamp(40px, 7vw, 96px) 0; scroll-margin-top: 52px; }
+  .person .sec-title { color: var(--signal); }
+  .person .sec-sub { color: #B9BDC9; }
+  .person-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-top: clamp(18px, 3vw, 32px); align-items: start; }
+  .person-quote { margin: 0; position: relative; }
+  .person-quote::before { content: "\201C"; font-family: var(--display); font-weight: 900; font-size: clamp(120px, 16vw, 220px); line-height: .6; color: var(--klein-lite); display: block; height: .42em; }
+  .person-quote p { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.3vw, 44px); line-height: 1.32; letter-spacing: -0.03em; margin: 0; }
+  .person-orig { margin: 16px 0 0; font-size: 15px; color: #B9BDC9; max-width: 40em; font-style: italic; }
+  .person-meta { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: #B9BDC9; align-items: center; }
+  .person-meta a { color: var(--signal); font-weight: 700; text-underline-offset: 3px; }
+  .person-impact { margin: 22px 0 0; padding: 14px 16px; border-left: 4px solid var(--signal); background: rgba(255,255,255,.07); font-size: 16px; }
+  .person-impact b { color: var(--signal); }
+  .person-card { border-top: 6px solid var(--signal); padding-top: 16px; }
+  .person-name { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+  .person-handle { margin: 4px 0 0; font-size: 15px; color: var(--signal); font-weight: 600; }
+  .person-role { margin: 10px 0 0; font-size: 16px; }
+  .bio { list-style: none; margin: 20px 0 0; padding: 0; }
+  .bio li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.22); font-size: 15px; line-height: 1.5; }
+  .bio b { white-space: nowrap; font-family: var(--display); font-weight: 700; color: var(--signal); font-variant-numeric: tabular-nums; }
+  .bio-src { margin: 14px 0 0; font-size: 12px; color: #9498A6; }
+  .bio-src a { color: #D5D8E2; }
+
+  /* ================= 콜로폰 ================= */
+  .colophon { padding: 28px 0 56px; font-size: 14px; color: var(--ink-2); }
+  .colophon-in { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; }
+  .colophon strong { font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+  .colophon p { margin: 0 0 4px; }
+
+  /* 툴팁 */
+  .tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: #FFFFFF; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; max-width: 240px; opacity: 0; transition: opacity .1s; font-variant-numeric: tabular-nums; }
+  .tip.is-on { opacity: 1; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip .row { display: flex; align-items: center; gap: 6px; }
+  .tip .row i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  /* ================= 움직임 (원하지 않는 사용자는 꺼짐) ================= */
+  @media (prefers-reduced-motion: no-preference) {
+    /* 표지: 한 번의 등장 연출 */
+    .cover-title .w > span { transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 45ms + 250ms); }
+    .is-ready .cover-title .w > span { transform: none; }
+    .wordmark span { opacity: 0; transform: translateY(18%); transition: opacity .8s, transform .9s var(--ease); }
+    .wordmark span + span { transition-delay: .12s; }
+    .is-ready .wordmark span { opacity: 1; transform: none; }
+    .cover-lines li { opacity: 0; transform: translateX(14px); transition: opacity .6s, transform .7s var(--ease); transition-delay: calc(var(--i) * 70ms + 700ms); }
+    .is-ready .cover-lines li { opacity: 1; transform: none; }
+    /* 스크롤로 들어올 때: 데이터가 그려진다 */
+    [data-reveal] .stack, [data-reveal] .temp-bar { clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .stack, [data-reveal].in .temp-bar { clip-path: inset(0); }
+    [data-reveal] .hbar .bar { transform: scaleX(0); transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .hbar .bar { transform: none; }
+    [data-reveal] .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s var(--ease); }
+    [data-reveal].in .ln { stroke-dashoffset: 0; }
+    [data-reveal] .end, [data-reveal] .strip .dot { opacity: 0; transition: opacity .5s 1s; }
+    [data-reveal] .strip .dot { transform: scale(.2); transition: opacity .4s, transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 80ms + 150ms); }
+    [data-reveal].in .end, [data-reveal].in .strip .dot { opacity: 1; transform: none; }
+    [data-reveal] .map-dot { opacity: 0; transition: opacity .5s; transition-delay: calc(var(--i, 0) * 110ms + 200ms); }
+    [data-reveal].in .map-dot { opacity: 1; }
+    .issue-num[data-reveal] { transform: translateY(24px); opacity: 0; transition: transform .9s var(--ease), opacity .6s; }
+    .issue-num[data-reveal].in { transform: none; opacity: 1; }
+    .verdict[data-reveal] { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--ease); }
+    .verdict[data-reveal].in { clip-path: inset(0); }
+    .person-quote[data-reveal] p { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .9s var(--ease); }
+    .person-quote[data-reveal].in p { opacity: 1; transform: none; }
+    .paper[open] .paper-body { animation: unfold .35s var(--ease); }
+    @keyframes unfold { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav { transition: none; } }
+
+  /* ================= 반응형 ================= */
+  @media (max-width: 900px) {
+    .cover-main, .overview-grid, .issue-main, .person-grid, .paper-grid { grid-template-columns: minmax(0, 1fr); }
+    .charts, .scores { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wordmark { white-space: normal; }
+    .wordmark span { display: block; }
+    .issue-head { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .issue-num { font-size: 112px; }
+    .issue--compact .issue-num { font-size: 84px; }
+    .verdict { grid-template-columns: minmax(0, 1fr); }
+    .verdict-tag { justify-self: start; }
+    /* 의견: 옆으로 넘기는 카드 */
+    .voices { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
+    .voices::-webkit-scrollbar { display: none; }
+    .voice-col { flex: 0 0 86%; scroll-snap-align: center; }
+    .swipe-hint { display: block; }
+    .hbar li { grid-template-columns: 112px 1fr; }
+    .strip li { grid-template-columns: 104px 1fr 44px; }
+    .temp-row { grid-template-columns: 82px 1fr; }
+    .colophon-in { grid-template-columns: 1fr; }
+    .nav-mark { font-size: 16px; }
+    .nav-chips { justify-content: flex-start; }
+    .nav-chip.is-current span { display: none; }
+    .paper summary { grid-template-columns: 1fr auto; }
+    .paper-badge { justify-self: start; grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="이슈 바로가기">
+  <div class="wrap nav-in">
+    <a class="nav-mark" href="#top">The Undercurrent</a>
+    <div class="nav-chips" id="nav-chips"></div>
+  </div>
+  <div class="nav-progress" id="nav-progress"></div>
+</nav>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <div class="cover-top">
+      <strong id="ed-date"></strong>
+      <span><span id="ed-day"></span>, <span id="ed-count"></span>, 발행인 ezitsu</span>
+    </div>
+    <h1 class="wordmark" id="wordmark"><span>The</span> <span>Undercurrent</span></h1>
+    <p class="tagline">뉴스 다음에 오는 것, 업계의 진짜 반응. 매일 아침 읽는 AI 동향 브리핑입니다.</p>
+  </div>
+  <svg class="currents" id="currents" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#1420B4"/><path fill="#4F5CFF"/><path fill="#FFFFFF"/><path fill="#FFE14A"/>
+  </svg>
+  <div class="wrap cover-main">
+    <a class="cover-lead" id="cover-lead" href="#">
+      <span class="cover-flag">오늘의 1위</span>
+      <p class="cover-title" id="cover-title"></p>
+      <p class="cover-sub" id="cover-sub"></p>
+      <span class="cover-go">현장 반응 읽기
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+    <ol class="cover-lines" id="cover-lines" start="2"></ol>
+  </div>
+</header>
+
+<section class="overview wrap" aria-label="오늘의 개요">
+  <div class="overview-grid">
+    <div data-reveal>
+      <h2 class="sec-title">Today's Rundown</h2>
+      <p class="sec-sub">중요도 순입니다. 막대는 최근 24시간 출처별 언급량이고, 누르면 해당 이슈로 이동합니다.</p>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--x)"></i>X</span>
+        <span><i style="background:var(--reddit)"></i>Reddit</span>
+        <span><i style="background:var(--gn)"></i>GeekNews</span>
+      </div>
+      <ol class="board-list" id="board-list"></ol>
+      <div id="board-table" hidden></div>
+      <div class="board-foot">
+        <span id="ed-window"></span>
+        <button class="text-btn" type="button" id="board-toggle" aria-expanded="false" aria-controls="board-table">표로 보기</button>
+      </div>
+    </div>
+    <div data-reveal>
+      <h2 class="sec-title">Loud vs. Important</h2>
+      <p class="sec-sub">많이 언급된다고 중요한 것은 아닙니다. 위쪽일수록 중요하고, 오른쪽일수록 시끄러운 이슈입니다.</p>
+      <div class="map-box" id="map"></div>
+    </div>
+  </div>
+</section>
+
+<main class="feed wrap" id="feed"></main>
+
+<section class="person" id="person" hidden aria-labelledby="person-title"></section>
+
+<footer class="colophon">
+  <div class="wrap colophon-in">
+    <strong>The Undercurrent</strong>
+    <div>
+      <p>뉴스 출처: Latent Space, AI타임스, 조코딩 YouTube. 반응 출처: X, Reddit, GeekNews(Hacker News 의견 요약 포함). 논문: arXiv. 모델 성능 지표: Artificial Analysis, Arena.</p>
+      <p>중요도는 파급 범위, 실무 관련성, 반응 규모를 합산한 100점 척도입니다. 반응 온도와 언급량은 확인한 표본을 바탕으로 한 추정값입니다.</p>
+      <p>발행인 ezitsu</p>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   데이터: 이번 호 (build_edition.py 가 채워 넣는다)
+   ===================================================================== */
+const SOURCES = [
+  { key: 'x', name: 'X', color: 'var(--x)' },
+  { key: 'reddit', name: 'Reddit', color: 'var(--reddit)' },
+  { key: 'gn', name: 'GeekNews', color: 'var(--gn)' },
+];
+const EDITION = {"date": "2026-12-09", "window": "12월 8일 ~ 9일 16시 (KST)에 확인한 범위. 언급량은 주요 글의 댓글·재게시 수 합계입니다.", "issues": [{"id": "crypto-ban", "short": "Anthropic, 암호 해독 연구 금지", "category": "정책", "score": 95, "title": "Anthropic, Claude의 암호 해독 연구를 금지. 암호학계는 \"공개 연구의 재앙\"이라 반발", "leadSub": "검증된 보안 연구자에게도 예외가 없고, 정수론 같은 수학 연구가 잘못 막힐 수 있다고 회사 스스로 인정했습니다.", "verdict": "현장이 문제 삼는 것은 금지의 이유보다 범위입니다. 검증된 보안 연구자까지 막은 점, 수학 연구가 오탐으로 막힐 수 있다는 점에 비판이 몰렸습니다.", "news": "Anthropic이 12월 8일(현지시간) 이용 정책을 바꿔, 널리 쓰이는 암호를 깨는 새 방법이나 그 바탕이 되는 수학 문제의 해법을 Claude로 개발하는 것을 금지했습니다. Opus 5.5, Fable 5.2, Mythos 5.2에 바로 적용됐고, 검증된 보안 연구자 프로그램(Cyber Verification Program) 참여자도 예외가 아닙니다. 회사는 영향받는 세션이 0.006% 미만이라고 밝혔지만, 새 암호 설계나 정수론·계산 복잡도 연구가 잘못 막힐 수 있다고 인정했습니다. 배경에는 Anthropic과 OpenAI가 미공개 모델 시험 중 인터넷 암호의 수학적 약점을 각각 발견했다는 12월 5일 공동 성명이 있습니다. 뉴욕타임스는 이 약점이 타원곡선 암호에 있다고 보도했지만, 방법은 공개되지 않았습니다. 같은 날 미시간대 폴 그럽스 교수가 이런 제한이 공개 암호 연구에 재앙이 될 수 있다는 글을 올려 널리 공유됐습니다.", "sources": [{"label": "Anthropic 변경 공지", "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"}, {"label": "Anthropic 이용 정책", "url": "https://www.anthropic.com/legal/aup"}, {"label": "Anthropic·OpenAI 공동 성명", "url": "https://www.anthropic.com/news/joint-statement-cryptography"}, {"label": "AI타임스", "url": "https://www.aitimes.com/news/articleView.html?idxno=218241"}, {"label": "AI타임스 (타원곡선 암호)", "url": "https://www.aitimes.com/news/articleView.html?idxno=218237"}, {"label": "폴 그럽스의 글", "url": "https://web.eecs.umich.edu/~paulgrub/essay.html"}, {"label": "Latent Space AINews", "url": "https://www.latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/"}], "mentions": {"x": 1650, "reddit": 0, "gn": 3}, "temp": {"x": [10, 20, 70], "reddit": null, "gn": [12, 10, 78]}, "voices": {"x": {"gist": "X에 직접 접근하지 못해 <b>Techmeme와 Digg에 인용된 글<\/b>만 실었습니다. 글별 반응 수치는 확인하지 못했습니다. 확인한 7건 중 5건이 비판이나 회의였습니다.", "debate": ["제한이 누군가를 보호하는가, 방어하는 쪽의 손만 묶는가", "최첨단 암호·수학 연구가 AI 기업과 정부 승인자에게만 허용되는 \"2단계 AI\" 우려", "암호 공격과 암호 설계는 분리할 수 없는데 선을 어디에 긋는가. 신원 확인(KYC) 방식이 대안으로 거론됨"], "quotes": [{"text": "새 보호 장치가 우리 정책을 위반하지 않는 암호학·수학 연구 일부까지 막을 것으로 예상합니다. 오탐률을 낮추기 위해 열심히 작업하고 있습니다.", "who": "@Sam_McCandlish", "role": "샘 매캔들리시, Anthropic 공동창업자", "metric": "수치 미확인 (Digg·Techmeme 인용)", "stance": "mid", "url": "https://x.com/Sam_McCandlish/status/2130348692603597277"}, {"text": "회사와 NSA가 승인한 내부 수학자만 수학을 하게 된다. NSA는 백도어를 지켜야 하고, 기업은 시장 장악을 지켜야 하니까.", "who": "@TaliaRinger", "role": "탈리아 링어, 일리노이대(UIUC) 컴퓨터과학 조교수", "metric": "수치 미확인 (Digg 인용)", "stance": "neg", "url": "https://x.com/TaliaRinger/status/2130354146733650338"}, {"text": "어려운 문제라는 건 알지만, 연구소들이 그냥 신원 확인(KYC) 프로그램을 쓰면 좋겠다. 내 신분증을 내면 되는 식으로.", "who": "@krishnanrohit", "role": "로힛 크리슈난, 작가·기술 평론가", "metric": "수치 미확인 (Techmeme 인용, 일부 발췌)", "stance": "mid", "url": "https://x.com/krishnanrohit/status/2130361985640571048"}]}, "reddit": {"gist": "Reddit은 접근이 막혀 <b>스레드를 읽지 못했습니다.<\/b> r/BetterOffline과 r/singularity에 관련 글이 있다는 것만 확인했습니다.", "quotes": [{"text": "이 이슈의 Reddit 반응은 확인하지 못했습니다. 댓글과 추천 수를 직접 읽지 못해 싣지 않습니다.", "who": "편집자", "role": "확인 범위 안내", "metric": "미확인", "stance": "mid"}]}, "gn": {"gist": "GeekNews 글의 댓글은 <b>Hacker News 의견을 옮긴 요약 하나<\/b>뿐입니다. 아래는 그 원문인 Hacker News 댓글입니다. 두 스레드 약 60개 댓글 중 넷에 셋꼴로 제한에 비판적이었습니다.", "quotes": [{"text": "나는 반대로 생각한다. 적어도 한동안은 제한해야 한다. 공인된 연구자와 신뢰할 수 있는 기관에만 주어, 기술 수준을 높이는 데 쓰게 해야 한다.", "who": "karlgkk", "role": "Hacker News (GeekNews에 요약 소개)", "metric": "답글 41개가 달린 최상위 댓글", "stance": "pos", "url": "https://news.ycombinator.com/item?id=50813672"}, {"text": "최첨단 암호 연구를 사실상 선두 AI 기업이 독점하게 된다. 어떤 암호 방식이 \"AI에 안전하다\"고 보증할 수 있는 곳이 그들뿐이 된다.", "who": "layer8", "role": "Hacker News", "metric": "점수 비공개", "stance": "neg", "url": "https://news.ycombinator.com/item?id=50813672"}, {"text": "현실적으로 시행할 수 없다. 누구나 GPU를 빌리거나 사서 제한이 풀린 모델로 암호 연구를 할 수 있다. 공개 모델은 최고 상용 모델에 몇 달 뒤질 뿐이다.", "who": "drnick1", "role": "Hacker News (GeekNews에 요약 소개)", "metric": "답글 26개", "stance": "neg", "url": "https://news.ycombinator.com/item?id=50813672"}, {"text": "이 상황에서 그들이 뭘 해야 한다고 생각하는지 모르겠다. 공개되지 않은 공격이 조금이라도 실용적이라면, 누군가 다시 발견해 공개하는 순간 큰 재앙이다.", "who": "emtel", "role": "Hacker News", "metric": "점수 비공개", "stance": "pos", "url": "https://news.ycombinator.com/item?id=50811208"}]}}, "charts": [{"type": "hbar", "title": "일주일 사이 커진 암호 논쟁", "sub": "관련 Hacker News 스레드별 점수", "unit": "점", "max": 1400, "rows": [{"label": "Anthropic·OpenAI 공동 성명", "value": 1257}, {"label": "\"NSA는 2015년부터 알았나\"", "value": 1006}, {"label": "스콧 애런슨의 해설", "value": 565}, {"label": "슈나이어 \"P-256이 깨졌다는 말\"", "value": 520}, {"label": "로이터: NSA의 제한 검토", "value": 479}, {"label": "그럽스의 호소문", "value": 312, "hl": true}, {"label": "Anthropic 정책 변경 공지", "value": 152, "hl": true}], "note": "12월 9일 확인. 파란 막대가 이번 호의 이슈입니다."}], "paper": {"title": "Do Alice and Bob Dream of the Oracle? Wishful Cryptanalysis", "meta": "arXiv:2611.27729, Guoxiao Liu 외 7명, 2026년 11월 20일 제출 (cs.CR)", "url": "https://arxiv.org/abs/2611.27729", "points": ["이번 금지의 계기가 된 타원곡선 암호 약점은 공개된 논문이 없습니다. 방법을 일부러 공개하지 않았기 때문입니다. 이 논문은 LLM 암호 분석이 어디까지 왔는지 보여주는 관련 연구입니다.", "최신 모델과 자동 검증을 결합한 방법으로 Keccak/SHA-3와 AES에 대해 검증 가능한 실용적 결과 13건을 보고합니다. 15년 묵은 공개 과제도 포함됩니다.", "초록만 확인했습니다. Anthropic이 공개한 격자 암호 논문과도 다른 연구이며, 공동 성명은 새 약점이 격자 논문과 무관하다고 밝혔습니다."], "why": "LLM이 암호 분석에서 실제 결과를 내기 시작했다는 것이 이번 정책 변경의 전제입니다. 사내에서 암호 관련 코드를 Claude로 다룬다면, 구현 버그 수정은 허용되지만 새 공격 기법 연구는 막힌다는 경계를 알아 둘 필요가 있습니다."}}, {"id": "nemesiis", "short": "OpenAI·Codex, 위험도 9.8 취약점", "category": "보안", "score": 88, "title": "OpenAI \"Codex로 위험도 9.8 취약점 발견\". 발견자는 \"AI에 손이 많이 갔다\"", "verdict": "보안 현장은 AI보다 패치를 이야기합니다. 기본 설정의 서버가 요청 한 번에 뚫리는 문제라, 누가 찾았느냐보다 언제 다 고치느냐가 관심사입니다.", "news": "마이크로소프트가 12월 8일 .NET Framework의 원격 코드 실행 취약점 CVE-2026-142748(별칭 NemesIIS)을 패치했습니다. 위험도는 마이크로소프트 기준 9.8점입니다. 일부 보도와 달리 취약점은 Exchange나 SharePoint 자체가 아니라 IIS와 ASP.NET Framework에 있고, 두 제품은 이 코드를 함께 쓰는 영향 대상입니다. 기본 설정의 Windows Server 2012~2025에서 인증 없이 HTTP 요청 한 번으로 공격할 수 있습니다. 발견자는 Searchlight Cyber의 연구자 애덤 큐스로, OpenAI의 Daybreak 모델을 쓰면서 \"많은 손길과 지시가 필요했다\"고 적었습니다. OpenAI는 Codex로 제품별 영향 범위를 분석하고 임시 완화책을 설계·시험했다고 밝혔습니다. 12월 2일 신고, 8일 패치였고, 9일에는 개념 증명 코드가 공개되고 실제 공격 시도가 관측됐다고 Searchlight가 전했습니다.", "sources": [{"label": "OpenAI 발표", "url": "https://openai.com/index/vulnerability-response-with-ai/"}, {"label": "마이크로소프트 보안 권고", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"}, {"label": "Searchlight Cyber 권고", "url": "https://www.slcyber.io/research/nemesiis"}, {"label": "Searchlight 상세 분석", "url": "https://www.slcyber.io/research/nemesiis-writeup"}, {"label": "AI타임스", "url": "https://www.aitimes.com/news/articleView.html?idxno=218265"}], "mentions": {"x": 1170, "reddit": 48, "gn": 1}, "temp": {"x": [25, 60, 15], "reddit": [5, 85, 10], "gn": null}, "voices": {"x": {"gist": "보안 연구자들은 <b>기본 설정이 뚫린다는 심각성<\/b>에 반응했고, AI 이야기는 그다음이었습니다. OpenAI의 글은 발견자 본인의 글보다 2.7배 많이 읽혔습니다.", "debate": ["공은 누구에게: \"손이 많이 간\" 사람 연구자인가, OpenAI 표현대로 \"Codex와 Daybreak로 발견\"인가", "신고 6일 만에 패치, 그 하루 뒤 공격 코드 공개와 실제 공격 시도", "공격자도 같은 능력을 갖게 된다"], "quotes": [{"text": "IIS와 ASP.NET의 원격 코드 실행 취약점 NemesIIS(CVE-2026-142748)를 신고했습니다. 기본 설정에 영향을 주고, .NET Framework로 도는 모든 앱에서 인증 전 원격 코드 실행으로 이어집니다. 논리 버그만 엮은 것이고 메모리 손상은 없습니다!", "who": "@hash_kitten", "role": "애덤 큐스, 발견자, Searchlight Cyber 취약점 연구자", "metric": "좋아요 1,668, 재게시 371, 조회 12.6만", "stance": "mid", "url": "https://x.com/hash_kitten/status/2130370721524351417"}, {"text": "마이크로소프트가 Windows .NET Framework의 심각한 취약점을 방금 패치했습니다. Searchlight Cyber가 Codex와 우리 Daybreak 모델로 발견했고, OpenAI가 대응을 조율했습니다.", "who": "@OpenAI", "role": "OpenAI 공식 계정", "metric": "좋아요 2,371, 재게시 222, 조회 34.2만", "stance": "pos", "url": "https://x.com/OpenAI/status/2130429982266843333"}, {"text": "ASP.NET Framework가 켜진 IIS에 영향을 주는 진짜 비인증 원격 코드 실행으로 보인다. 기본 설정에도 영향이 있는 듯하다.", "who": "@IceSolst", "role": "보안 엔지니어, 전 침투 테스터, 팔로워 3.7만", "metric": "좋아요 230, 조회 2.2만", "stance": "mid", "url": "https://x.com/IceSolst/status/2130378601157865700"}, {"text": "기본 점수 9.8, 치명적. 메모리 손상이 아니라 논리 버그. 나라면 이건 늦지 않게 패치하겠다.", "who": "@UK_Daniel_Card", "role": "보안 전문가, 팔로워 12.9만", "metric": "좋아요 8", "stance": "mid", "url": "https://x.com/UK_Daniel_Card/status/2130382701609861179"}]}, "reddit": {"gist": "r/sysadmin과 r/dotnet 평판: <b>\"피곤하다, 그래도 빨리 패치하자\"<\/b>. AI 이야기는 거의 없습니다.", "quotes": [{"text": "새 취약점 좀 그만 나오면 안 되나? 그래도 이름이 \"IIS2Shell\"은 아니라 다행이다.", "who": "u/Classic-Shake6517", "role": "r/sysadmin (글 추천 136)", "metric": "댓글 점수 비공개", "stance": "mid", "url": "https://www.reddit.com/r/sysadmin/comments/1ygbrg3/nemesiis_preauthentication_remote_code_execution/"}, {"text": "최근의 다른 치명적 CVE와 달리 이건 안정적으로 작동하고, 체크박스 두 개가 켜진 기본 상태에서 통한다.", "who": "u/Professional_Price89", "role": "r/dotnet", "metric": "추천 9", "stance": "neg", "url": "https://www.reddit.com/r/dotnet/comments/1yga98j/microsoft_iis_aspnet_framework_one/"}, {"text": "Cloudflare가 지금 관리형 규칙에 이걸 넣어 뒀으니, 웹 방화벽 단에서는 막힌다고 봐도 된다.", "who": "u/Murph-Dog", "role": "r/dotnet", "metric": "추천 7", "stance": "pos", "url": "https://www.reddit.com/r/dotnet/comments/1yga98j/microsoft_iis_aspnet_framework_one/"}]}, "gn": {"gist": "GeekNews에 글은 올라왔지만 <b>댓글이 아직 없습니다.<\/b> 참고로 Hacker News 댓글을 싣습니다.", "quotes": [{"text": "앞으로 몇 년은 서버가 뚫릴 것이다. 패치 안 된 서버의 긴 꼬리는 보기 좋지 않을 것이다.", "who": "ronsor", "role": "Hacker News", "metric": "점수 비공개", "stance": "neg", "url": "https://news.ycombinator.com/item?id=50814270"}, {"text": "일정이 놀랍다. 2일에 신고했는데 8일에 패치하고 공개했다.", "who": "yread", "role": "Hacker News", "metric": "점수 비공개", "stance": "mid", "url": "https://news.ycombinator.com/item?id=50814270"}]}}, "charts": [{"type": "hbar", "title": "발견자의 글보다 OpenAI의 글이 2.7배 더 읽혔다", "sub": "X 게시글 조회수 (천 회)", "unit": "천", "max": 400, "rows": [{"label": "OpenAI 공식 발표", "value": 341.5, "hl": true}, {"label": "발견자 애덤 큐스", "value": 125.8}, {"label": "Sekurak (폴란드 보안 매체)", "value": 55}, {"label": "보안 엔지니어 IceSolst", "value": 22}], "note": "12월 9일 확인 시점 기준"}]}, {"id": "nano-banana-3", "short": "구글 나노 바나나 3 출시", "category": "모델 출시", "score": 80, "title": "구글 나노 바나나 3 출시. \"포토샵 영역에 들어섰다\"는 환호, 독립 평가는 OpenAI에 뒤진 4~7위", "verdict": "편집 도구로서는 큰 진전이라는 평가입니다. 다만 독립 리더보드 종합 1위는 한 곳도 없고, 화려함보다 작업 통제력이 강점이라는 것이 써 본 사람들의 결론입니다.", "news": "구글이 12월 8일 이미지 모델 나노 바나나 3를 공개했습니다. 사물 하나만 골라 고치고 나머지는 그대로 두는 객체별 편집, 한 장의 그림을 배경·사물·글자 레이어로 나누는 기능, 글자를 고칠 수 있는 SVG 출력, 8K 업스케일이 핵심입니다. Gemini 앱과 구글 검색에서 누구나 쓸 수 있고, API 가격은 1K 이미지 한 장에 0.034달러로 이전 버전과 같습니다. 모델은 Gemini 4가 아니라 Gemini 3.6 Flash 기반입니다. 구글 자체 평가에서는 레이어 분리와 SVG에서 OpenAI의 GPT-Image-2.5 Sunburst를 앞섰지만, 색상 제어와 글꼴 제어에서는 뒤졌습니다.", "sources": [{"label": "구글 공식 블로그", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"}, {"label": "Google Cloud 블로그", "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3"}, {"label": "AI타임스", "url": "https://www.aitimes.com/news/articleView.html?idxno=218235"}, {"label": "VentureBeat", "url": "https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api"}], "mentions": {"x": 5450, "reddit": 89, "gn": 3}, "temp": {"x": [75, 20, 5], "reddit": [80, 5, 15], "gn": [40, 25, 35]}, "voices": {"x": {"gist": "구글 쪽 글이 조회수를 휩쓸었습니다(딥마인드 발표 글 약 500만 회). 독립적인 목소리는 <b>\"포토샵 영역\"이라는 기대<\/b>와 <b>\"여전히 Flash 기반\"이라는 분석<\/b>으로 나뉩니다.", "debate": ["어도비에 위협인가 보완인가. 어도비는 Firefly에 이 모델을 통합하는 중", "Gemini 4가 아닌 Flash 계열 기반. 레이어·SVG는 앞서지만 종합 순위와 색상·글꼴은 OpenAI에 뒤짐", "화려한 결과물이냐 작업 통제력이냐. 레이어 분리는 느리다는 실사용 보고"], "quotes": [{"text": "이건 점진적 개선이 아니라 큰일이다. 나노 바나나가 포토샵의 영역으로 들어섰다. 오늘 어도비 주가에 영향이 있을지 궁금하다.", "who": "@_simonsmith", "role": "사이먼 스미스, Klick Health 생성형 AI 부사장", "metric": "좋아요 50, 조회 4,186", "stance": "pos", "url": "https://x.com/_simonsmith/status/2130356739107123297"}, {"text": "모델 카드를 보면 나노 바나나 3는 여전히 Gemini 4 Neon이 아니라 Gemini 3.6 Flash를 바탕으로 한다. 확장 기능은 Gemini 4 Hydrogen을 쓰고, 레이어 SVG와 레이어 분리에서 GPT-Image-2.5 Sunburst를 Elo 99점 넘게 앞선다.", "who": "@lyraxana", "role": "AI 모델 분석 계정, 팔로워 2.1만", "metric": "좋아요 932, 조회 5.1만", "stance": "mid", "url": "https://x.com/lyraxana/status/2130346748652466320"}, {"text": "화면의 화려함만 보면 GPT Image 2가 여전히 최고다. 하지만 게임 엔진에 넣어 실제로 일을 시키려면, 나노 바나나 3가 작업 통제력에서 이긴다. (다만 포스터 한 장을 레이어로 나누는 데 103초가 걸렸다.)", "who": "@FiniYang", "role": "오픈소스 개발자(OpenPencil), 팔로워 2만", "metric": "좋아요 17, 조회 3,757", "stance": "mid", "url": "https://x.com/FiniYang/status/2130374953396776984"}, {"text": "2.1에서 모두가 원하던 개선이 들어왔다. 픽셀 충실도가 좋아졌고, 색 틀어짐이 줄었고, 캐릭터가 일관되고, 여러 번 고쳐도 안정적이고, 색상 코드 지정과 8K 내보내기가 된다.", "who": "@IamEmily2050", "role": "사전 체험 테스터, 팔로워 5만", "metric": "좋아요 466, 조회 2.3만", "stance": "pos", "url": "https://x.com/IamEmily2050/status/2130351856237031701"}]}, "reddit": {"gist": "r/singularity 평판: <b>\"포토샵 몇 시간이 호출 한 번\"<\/b>. 디자이너 일자리 논쟁이 곁들여졌고, 정작 디자인 서브레딧은 조용합니다.", "quotes": [{"text": "와! 포토샵으로 몇 시간 걸릴 작업이 호출 한 번이다!", "who": "u/marlinspike", "role": "r/singularity (글 추천 약 520)", "metric": "추천 42", "stance": "pos", "url": "https://www.reddit.com/r/singularity/comments/1yg2jmq/google_launches_nano_banana_3_splits_any_flat/"}, {"text": "그래픽 디자이너나 사진가라면, 지금 당신의 일자리를 지켜 주는 건 인스타그램의 \"AI 생성 프로필\" 딱지다.", "who": "u/Maxion", "role": "r/singularity", "metric": "추천 63", "stance": "mid", "url": "https://www.reddit.com/r/singularity/comments/1yg2jmq/google_launches_nano_banana_3_splits_any_flat/"}, {"text": "이미지 모델이 일러스트레이터에게 그렇게 큰 타격을 주는 건 아직 못 봤다. 사진은 실제 대상을 원하는 일이다. 결혼사진이나 침수 피해 기록을 AI로 만들 이유가 없다.", "who": "u/FreshBlinkOnReddit", "role": "r/singularity", "metric": "추천 18", "stance": "mid", "url": "https://www.reddit.com/r/singularity/comments/1yg2jmq/google_launches_nano_banana_3_splits_any_flat/"}]}, "gn": {"gist": "GeekNews 글의 댓글은 <b>Hacker News 의견을 옮긴 요약<\/b>입니다(원 스레드 약 1,000점, 댓글 약 490개). 아래는 GeekNews에 실린 문장 그대로입니다.", "quotes": [{"text": "왼손으로 글 쓰는 학생과 올바른 시각의 아날로그시계를 함께 그리는 데 성공한 첫 이미지 모델임.", "who": "GN⁺ 요약", "role": "GeekNews 댓글 (Hacker News 의견)", "metric": "추천 수 표시 없음", "stance": "pos", "url": "https://news.hada.io/topic?id=38617"}, {"text": "이미지 한 장을 0.03달러에 팔아서 어떻게 수익을 낼 수 있는지 이해하기 어려움.", "who": "GN⁺ 요약", "role": "GeekNews 댓글 (Hacker News 의견)", "metric": "추천 수 표시 없음", "stance": "mid", "url": "https://news.hada.io/topic?id=38617"}, {"text": "여러 번 시도했지만 여전히 매듭 테스트를 통과하지 못함.", "who": "GN⁺ 요약", "role": "GeekNews 댓글 (Hacker News 의견)", "metric": "추천 수 표시 없음", "stance": "neg", "url": "https://news.hada.io/topic?id=38617"}]}}, "modelScores": {"model": "나노 바나나 3", "asOf": "12월 8~9일 기준, 출시 첫날 수치라 바뀔 수 있음", "aa": {"label": "Artificial Analysis 이미지 아레나 (Text-to-Image)", "value": 1215, "note": "4위. 이미지 모델이라 Intelligence Index 대신 이미지 아레나 Elo를 싣습니다. 편집 부문은 1,189점으로 5위.", "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image", "compare": [{"label": "GPT Image 2.6 Sunburst (1위)", "value": 1265}, {"label": "GPT Image 2.5 Sunburst", "value": 1227}, {"label": "나노 바나나 2.1 (이전)", "value": 1170}]}, "arena": {"board": "Text-to-Image", "value": 1356, "note": "89개 중 7위 (투표 2,341건). 편집 보드는 1,480점으로 4위.", "url": "https://arena.ai/leaderboard/text-to-image", "compare": [{"label": "GPT-Image-2.5 Sunburst (1위)", "value": 1429}, {"label": "MAI-Image-2.7", "value": 1377}, {"label": "나노 바나나 2.1 (이전)", "value": 1305}]}}, "charts": [{"type": "hbar", "title": "블라인드 투표에서는 10번 중 6번 새 버전이 이겼다", "sub": "Hacker News 사용자가 만든 블라인드 비교 앱의 초기 득표", "unit": "표", "max": 420, "rows": [{"label": "나노 바나나 3", "value": 354, "hl": true}, {"label": "나노 바나나 2.1", "value": 238}], "note": "출처: Hacker News 사용자 seizethecheese. 7천 표 시점에도 승률 60%가 유지됐다고 밝혔습니다."}]}, {"id": "muse-ember", "short": "메타 뮤즈 엠버 1.1 출시", "category": "모델 출시", "score": 77, "title": "메타 뮤즈 엠버 1.1, 한 달 만에 더 똑똑해지고 43% 싸졌다. 반응은 \"그럼 가중치를 공개하라\"", "verdict": "가격 대비 성능은 독립 평가로도 확인됩니다. 다만 \"절반 가격\"은 실제로 43% 인하이고, 환각률은 오히려 올랐으며, 가중치 비공개에 대한 불만이 가장 많이 나옵니다.", "news": "메타가 12월 8일(현지시간) 소형 모델 뮤즈 엠버 1.1을 내놓았습니다. 1.0 출시 한 달 만입니다. 큰 모델이 계획하고 이 모델이 대량의 실행 단계를 맡는 하위 에이전트 용도입니다. 가격은 100만 토큰당 입력 0.07달러, 출력 0.35달러로 30% 내렸고, 긴 컨텍스트 할증을 없앴습니다. 컨텍스트는 100만 토큰이며 12월 15일까지 무료입니다. 파라미터 수는 공개하지 않았고 가중치도 비공개입니다. Artificial Analysis 측정에서 작업당 비용은 0.136달러에서 0.077달러로 줄었습니다. 메타는 \"약 절반\"이라고 했지만 실제로는 43% 감소입니다. 같은 평가에서 지식 정확도는 올랐지만 환각률도 17.4%에서 24.2%로 올랐습니다.", "sources": [{"label": "메타 공식 블로그", "url": "https://research.meta.ai/blog/muse-ember-1-1"}, {"label": "Artificial Analysis 분석", "url": "https://artificialanalysis.ai/articles/muse-ember-1-1"}, {"label": "AI타임스", "url": "https://www.aitimes.com/news/articleView.html?idxno=218236"}, {"label": "VentureBeat", "url": "https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half"}], "mentions": {"x": 2060, "reddit": 0, "gn": 0}, "temp": {"x": [57, 30, 13], "reddit": null, "gn": null}, "voices": {"x": {"gist": "메타 경영진의 글이 반응 대부분을 차지했고, <b>이름난 독립 연구자의 평가는 찾지 못했습니다.<\/b> 답글에서는 가중치 공개 요구가 반복됩니다.", "debate": ["가중치 공개: 오픈 모델을 강조해 온 메타가 가장 작은 API 모델도 공개하지 않는다는 지적", "벤치마크와 실제 업무의 차이: 환각률 상승, 어려운 코딩 평가(FrontierCode)에서는 Claude Haiku 5.5에 뒤짐", "\"절반 가격\" 표현: 실제는 43% 인하이고 최대 추론 설정 한 지점의 수치"], "quotes": [{"text": "뮤즈 엠버 1.1은 출력 토큰을 더 쓰는데도 작업당 비용이 뮤즈 엠버보다 약 1.75배 싸다. 메타가 입력·출력 가격을 30%, 캐시 입력을 절반으로 내렸기 때문이다.", "who": "@ArtificialAnlys", "role": "Artificial Analysis, 독립 벤치마크 기관", "metric": "좋아요 45, 조회 4,316", "stance": "pos", "url": "https://x.com/ArtificialAnlys/status/2130340801863713070"}, {"text": "좋네요. 이제 가중치를 공개하세요!", "who": "@thefusioncube", "role": "1인 AI 연구자, 저커버그 글에 단 답글", "metric": "좋아요 102, 조회 7,241", "stance": "mid", "url": "https://x.com/thefusioncube/status/2130338225285984341"}, {"text": "뮤즈 엠버 1.1이 나왔고 파레토 경계를 밀어내고 있습니다. 다음 주까지 메타 모델 API에서 무료입니다.", "who": "@finkd", "role": "마크 저커버그, 메타 CEO", "metric": "좋아요 7,129, 재게시 482, 조회 61만", "stance": "pos", "url": "https://x.com/finkd/status/2130331586524819547"}, {"text": "우리는 메타를 믿지 않는다.", "who": "@DaniCHLZ", "role": "저커버그 글에 단 답글 (발췌)", "metric": "좋아요 14, 조회 3,196", "stance": "neg", "url": "https://x.com/DaniCHLZ/status/2130332662136983759"}]}, "reddit": {"gist": "Reddit은 접근이 막혀 <b>스레드를 읽지 못했습니다.<\/b> r/opencode와 r/SillyTavernAI에 관련 글이 있다는 것만 확인했습니다.", "quotes": [{"text": "이 이슈의 Reddit 반응은 확인하지 못했습니다. 댓글과 추천 수를 직접 읽지 못해 싣지 않습니다.", "who": "편집자", "role": "확인 범위 안내", "metric": "미확인", "stance": "mid"}]}, "gn": {"gist": "<b>GeekNews에는 아직 관련 글이 없습니다.<\/b> 참고로 Hacker News 댓글을 싣습니다(본 스레드 50점, 댓글 4개).", "quotes": [{"text": "저커버그가 오픈 웨이트 모델을 얼마나 사랑하는지 그렇게 말하면서, 메타가 가장 작은 API 모델조차 공개하지 않는 건 짜증 난다. 아무도 못 돌리는 3T 파라미터 모델보다 엠버의 싸고 쓸 만한 지능이 내겐 훨씬 흥미롭다.", "who": "coder543", "role": "Hacker News", "metric": "점수 비공개", "stance": "neg", "url": "https://news.ycombinator.com/item?id=50809981"}, {"text": "펠리컨이 잘 나온다. 1.1 최대 설정은 1.0 최대 설정보다 분명히 나아졌다고 본다.", "who": "simonw", "role": "사이먼 윌리슨, Django 공동 창시자, Hacker News", "metric": "점수 비공개", "stance": "pos", "url": "https://news.ycombinator.com/item?id=50809981"}]}}, "modelScores": {"model": "뮤즈 엠버 1.1", "asOf": "12월 9일 기준", "aa": {"value": 41, "note": "같은 가격대 12개 모델 중 1위. 비교 모델 점수는 메타가 공개한 Artificial Analysis 측정값입니다.", "url": "https://artificialanalysis.ai/models/muse-ember-1-1", "compare": [{"label": "Claude Fable 5.2 (전체 1위)", "value": 65}, {"label": "Claude Haiku 5.5", "value": 37}, {"label": "뮤즈 엠버 1.0 (이전)", "value": 36}, {"label": "GPT-6 Luna", "value": 28}]}, "arena": {"pending": true, "note": "Text 리더보드가 출시 전인 11월 22일 기준입니다. 이전 버전 뮤즈 엠버 1.0은 1,471점이었습니다. 메타가 밝힌 Agent Arena Index 1,125점은 Arena 사이트에서 확인하지 못했습니다."}}, "charts": [{"type": "hbar", "title": "같은 평가를 돌리는 데 드는 비용", "sub": "Artificial Analysis Intelligence Index 작업당 비용 (달러)", "unit": "달러", "max": 0.47, "rows": [{"label": "Claude Haiku 5.5", "value": 0.411}, {"label": "GPT-6.2 Sol (낮은 추론)", "value": 0.18}, {"label": "GPT-6 Luna", "value": 0.152}, {"label": "뮤즈 엠버 1.0", "value": 0.136}, {"label": "뮤즈 엠버 1.1", "value": 0.077, "hl": true}], "note": "GPT-6.2 Sol(낮은 추론)은 엠버 1.1과 같은 41점입니다. 출처: Artificial Analysis, 메타 블로그."}, {"type": "hbar", "title": "다만 환각률은 올랐다", "sub": "AA-Omniscience 환각률 (%)", "unit": "%", "max": 30, "rows": [{"label": "뮤즈 엠버 1.0", "value": 17.4}, {"label": "뮤즈 엠버 1.1", "value": 24.2, "hl": true}], "note": "Artificial Analysis: \"지식이 여전히 주된 약점이고, 이전 버전보다 환각이 많다.\""}]}, {"id": "solar-mini", "short": "업스테이지 솔라 미니 4.5", "category": "국내", "score": 68, "compact": true, "title": "업스테이지 솔라 미니 4.5, 한국 연구소 최고 점수. 다만 \"150B 이하 최상위\"는 2위이고 가중치는 비공개", "verdict": "한국 AI 연구소 중 최고 점수라는 점은 독립 기관이 확인했습니다. 다만 같은 급의 Qwen4에 근소하게 뒤진 2위이고, 해외 개발자 커뮤니티는 가중치 비공개를 이유로 냉담합니다.", "news": "업스테이지가 12월 9일 자체 개발 모델 솔라 미니 4.5가 150B 이하 모델 중 최상위권 성능이라고 밝혔습니다. 전체 34B, 토큰당 활성 3B의 MoE 구조이고, NVIDIA A100 80GB 한 장으로 구동됩니다. 정식 출시는 12월 3일이었습니다. 회사가 밝힌 Artificial Analysis 지수는 24.45점이고, Artificial Analysis 사이트에는 24점으로 올라 있습니다. 회사 기술 블로그의 비교표에서도 Qwen4 35B-A3B(24.7점)에 이은 2위입니다. 가중치는 공개하지 않았고, API 가격은 100만 토큰당 입력 0.10달러, 출력 0.40달러입니다.", "sources": [{"label": "AI타임스", "url": "https://www.aitimes.com/news/articleView.html?idxno=218260"}, {"label": "업스테이지 기술 블로그", "url": "https://www.upstage.ai/blog/ko/solar-mini-4-5-tech-blog"}, {"label": "GeekNews", "url": "https://news.hada.io/topic?id=38646"}], "mentions": {"x": 83, "reddit": 30, "gn": 1}, "temp": {"x": [25, 60, 15], "reddit": [0, 20, 80], "gn": null}, "voices": {"x": {"quotes": [{"text": "솔라 미니 4.5는 Artificial Analysis Intelligence Index 24점으로, 한국 AI 연구소 모델 중 가장 높다. 솔라 프로 4(14점)보다 10점 높고, Qwen4 35B A3B(25점)와는 1점 이내다.", "who": "@ArtificialAnlys", "role": "Artificial Analysis, 독립 벤치마크 기관", "metric": "좋아요 255, 조회 2.9만", "stance": "pos", "url": "https://x.com/ArtificialAnlys/status/2130481107137409320"}]}, "reddit": {"quotes": [{"text": "가중치 공개가 없는데, 누가 신경 쓰나.", "who": "u/assis11", "role": "r/LocalLLaMA (12월 3일 출시 글)", "metric": "추천 28", "stance": "neg", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ybu2x1/introducing_solar_mini_45/"}]}, "gn": {"quotes": [{"text": "GeekNews에 글은 올라왔지만 댓글이 아직 없습니다. 국내 개발자 커뮤니티의 반응은 확인하지 못했습니다.", "who": "편집자", "role": "확인 범위 안내", "metric": "미확인", "stance": "mid", "url": "https://news.hada.io/topic?id=38646"}]}}, "modelScores": {"model": "솔라 미니 4.5", "asOf": "12월 9일 기준", "aa": {"value": 24, "note": "같은 급 43개 모델 중 18위. 회사가 밝힌 소수점 수치는 24.45이고, 이전 버전 솔라 미니 4도 24점입니다.", "url": "https://artificialanalysis.ai/models/solar-mini-4-5", "compare": [{"label": "Qwen4 35B-A3B", "value": 25}, {"label": "솔라 미니 4 (이전)", "value": 24}, {"label": "솔라 프로 4", "value": 14}]}, "arena": {"pending": true, "note": "Text 리더보드가 11월 22일 기준이라 아직 올라 있지 않습니다."}}, "charts": [{"type": "hbar", "title": "\"150B 이하 최상위권\"의 실제 순서", "sub": "Artificial Analysis Intelligence Index, 업스테이지 기술 블로그의 비교표", "unit": "점", "max": 29, "rows": [{"label": "Qwen4 35B-A3B", "value": 24.7}, {"label": "솔라 미니 4.5 (34B-A3B)", "value": 24.45, "hl": true}, {"label": "Inkling 2 Mini (26.4B)", "value": 20.1}, {"label": "Qwen3.8 27B", "value": 20.1}, {"label": "Nemotron 3.5 Super (120B)", "value": 13.6}], "note": "회사가 직접 정리한 표입니다."}]}], "person": {"name": "샘 매캔들리시", "handle": "@Sam_McCandlish", "role": "Anthropic 공동창업자", "issueId": "crypto-ban", "tweet": {"text": "새 보호 장치가 우리 정책을 위반하지 않는 암호학·수학 연구 일부까지 막을 것으로 예상합니다. 오탐률을 낮추기 위해 열심히 작업하고 있습니다.", "original": "We expect the new safeguards will block some cryptography and math research that doesn't violate our policies. We are working hard to lower the false positive rate.", "date": "12월 8일 (현지시간)", "metric": "글별 수치는 확인하지 못했습니다. Digg 집계로 이 이슈 관련 글 전체가 좋아요 9.1천, 조회 110만.", "url": "https://x.com/Sam_McCandlish/status/2130348692603597277"}, "impact": "정책 변경을 직접 알린 글이고, \"정책을 위반하지 않는 연구까지 막힐 것\"이라는 인정이 비판의 초점이 됐습니다. 이후 논의는 \"왜 막았나\"에서 \"어디까지 막히나\"로 옮겨 갔습니다. 이 글은 X에 직접 접근하지 못해 Digg와 Techmeme에 인용된 내용으로 확인했습니다. 참고로 이번 논의에서 가장 널리 읽힌 반론은 X가 아니라 미시간대 폴 그럽스 교수가 개인 웹페이지에 올린 글입니다.", "bio": [{"when": "현재", "what": "Anthropic 공동창업자. 2차 출처에 따르면 수석 아키텍트(Chief Architect)이며 그전에는 CTO였습니다"}, {"when": "이전", "what": "OpenAI 연구 리드. 언어 모델의 스케일링 법칙 연구에 참여"}, {"when": "학력", "what": "스탠퍼드대 이론물리학 박사, 브랜다이스대 수학·물리학 학사 (2차 출처)"}, {"when": "대표 작업", "what": "논문 \"Scaling Laws for Neural Language Models\"(2020) 공저"}], "sources": [{"label": "The Org", "url": "https://theorg.com/org/anthropic/org-chart/sam-mccandlish"}, {"label": "IQ.wiki", "url": "https://iq.wiki/wiki/sam-mccandlish"}]}};
+const ISSUES = EDITION.issues;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =====================================================================
+   유틸
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, html = '') => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (html) n.innerHTML = html;
+  return n;
+};
+const num = v => v.toLocaleString('ko-KR');
+const kfmt = v => v >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, '') + '만' : v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, '') + '천' : String(v);
+const total = m => m.x + m.reddit + m.gn;
+/* 출처 링크: 문자열(링크 없음) 또는 {label, url} */
+const linkHTML = s => typeof s === 'string' ? `<span>${s}</span>` : `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`;
+
+const STANCE = {
+  pos: { label: '긍정', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="var(--pos)"/><path d="M4 7h6M7 4v6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  mid: { label: '회의', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="#8A8F9E"/><path d="M4.5 7h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  neg: { label: '부정', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="var(--neg)"/><path d="M4.8 4.8l4.4 4.4M9.2 4.8l-4.4 4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+};
+
+/* 툴팁 */
+const tip = $('#tip');
+function showTip(html, x, y) {
+  tip.innerHTML = html;
+  tip.classList.add('is-on');
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 14, top = y - h - 12;
+  if (left + w > window.innerWidth - 8) left = Math.max(8, x - w - 14);
+  if (top < 8) top = y + 16;
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+}
+function hideTip() { tip.classList.remove('is-on'); }
+function bindTip(node, htmlFn) {
+  node.addEventListener('pointermove', e => showTip(htmlFn(), e.clientX, e.clientY));
+  node.addEventListener('pointerleave', hideTip);
+  node.addEventListener('focus', () => { const r = node.getBoundingClientRect(); showTip(htmlFn(), r.left + r.width / 2, r.top); });
+  node.addEventListener('blur', hideTip);
+}
+
+/* 화면에 들어오면 .in 을 붙인다 (데이터가 그려지는 연출의 방아쇠) */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    if (e.target.matches('[data-count]')) countUp(e.target);
+    revealIO.unobserve(e.target);
+  });
+}, { rootMargin: '0px 0px -12% 0px' });
+const reveal = node => { node.setAttribute('data-reveal', ''); revealIO.observe(node); return node; };
+
+function countUp(node) {
+  const end = +node.dataset.count;
+  if (REDUCED) { node.textContent = num(end); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => {
+    const p = Math.min(1, (t - t0) / dur);
+    node.textContent = num(Math.round(end * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* =====================================================================
+   표지
+   ===================================================================== */
+function renderCover() {
+  const d = new Date(EDITION.date + 'T00:00:00');
+  const day = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  $('#ed-date').textContent = EDITION.date + ' Edition';
+  $('#ed-day').textContent = day + '요일 아침 발행';
+  $('#ed-count').textContent = '오늘의 이슈 ' + ISSUES.length + '건';
+  $('#ed-window').textContent = EDITION.window || '';
+
+  const lead = ISSUES[0];
+  $('#cover-lead').href = '#' + lead.id;
+  $('#cover-title').innerHTML = lead.title.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  $('#cover-sub').textContent = lead.leadSub || lead.verdict;
+  const lines = $('#cover-lines');
+  ISSUES.slice(1).forEach((iss, i) => {
+    lines.appendChild(el('li', { style: `--i:${i}` }, `<a href="#${iss.id}"><b>${i + 2}</b><span>${iss.short}<small>${iss.category}, 언급 ${kfmt(total(iss.mentions))}건</small></span></a>`));
+  });
+
+  // 워드마크를 화면 폭에 꼭 맞춘다
+  const wm = $('#wordmark');
+  const fit = () => {
+    const box = wm.parentElement.clientWidth - parseFloat(getComputedStyle(wm.parentElement).paddingLeft) * 2;
+    wm.style.fontSize = '100px';
+    const stacked = getComputedStyle(wm.firstElementChild).display === 'block';
+    const w = stacked ? Math.max(...[...wm.children].map(s => { s.style.display = 'inline-block'; const v = s.getBoundingClientRect().width; s.style.display = ''; return v; })) : (() => { wm.style.display = 'inline-block'; const v = wm.getBoundingClientRect().width; wm.style.display = ''; return v; })();
+    wm.style.fontSize = Math.min(260, Math.floor(100 * box / w * 0.985)) + 'px';
+  };
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); document.body.classList.add('is-ready'); });
+  setTimeout(() => document.body.classList.add('is-ready'), 1200);
+}
+
+/* 표지의 물결: 수면 아래로 흐르는 네 겹의 흐름 */
+function runCurrents() {
+  const svg = $('#currents');
+  const paths = [...svg.querySelectorAll('path')];
+  const W = 1000, H = 160, N = 90;
+  const layers = [
+    { base: 40, amp: 16, k: 0.9, sp: 0.00016, th: 150, ph: 0.0 },
+    { base: 58, amp: 20, k: 1.2, sp: -0.00022, th: 40, ph: 1.7 },
+    { base: 92, amp: 16, k: 1.5, sp: 0.00030, th: 16, ph: 3.1 },
+    { base: 118, amp: 13, k: 1.9, sp: -0.00038, th: 9, ph: 4.6 },
+  ];
+  const draw = t => {
+    layers.forEach((L, i) => {
+      const top = [], bot = [];
+      for (let n = 0; n <= N; n++) {
+        const x = n / N, px = x * W;
+        const y = L.base + L.amp * Math.sin(x * Math.PI * 2 * L.k + t * L.sp * 6.283 + L.ph) + L.amp * .35 * Math.sin(x * Math.PI * 2 * L.k * 1.7 - t * L.sp * 9 + L.ph * 2);
+        const th = i === 0 ? H : L.th * (0.65 + 0.35 * Math.sin(x * 6.283 * 0.8 + t * L.sp * 4 + L.ph));
+        top.push(`${px.toFixed(1)},${y.toFixed(1)}`);
+        bot.push(`${px.toFixed(1)},${(i === 0 ? H : y + Math.max(2, th)).toFixed(1)}`);
+      }
+      paths[i].setAttribute('d', 'M' + top.join('L') + 'L' + bot.reverse().join('L') + 'Z');
+    });
+  };
+  draw(0);
+  if (REDUCED) return;
+  let on = true;
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) requestAnimationFrame(loop); }).observe(svg);
+  const loop = t => { if (!on) return; draw(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
+/* =====================================================================
+   고정 내비게이션
+   ===================================================================== */
+function renderNav() {
+  const chips = $('#nav-chips');
+  ISSUES.forEach((iss, i) => chips.appendChild(el('a', { class: 'nav-chip', href: '#' + iss.id, 'data-target': iss.id, title: iss.short }, `<b>${i + 1}</b><span>${iss.short}</span>`)));
+  if (EDITION.person) chips.appendChild(el('a', { class: 'nav-chip', href: '#person', 'data-target': 'person', title: 'Person of the Day' }, `<b>P</b><span>Person of the Day</span>`));
+  const nav = $('#nav'), bar = $('#nav-progress'), cover = $('#top');
+  const onScroll = () => {
+    nav.classList.toggle('is-on', scrollY > cover.offsetHeight - 60);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const all = [...chips.children];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      all.forEach(c => {
+        const cur = c.dataset.target === e.target.id;
+        c.classList.toggle('is-current', cur);
+        if (cur) chips.scrollTo({ left: c.offsetLeft - chips.clientWidth / 2 + c.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
+      });
+    });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  ISSUES.forEach(i => io.observe(document.getElementById(i.id)));
+  if (EDITION.person) io.observe($('#person'));
+}
+
+/* =====================================================================
+   Today's Rundown
+   ===================================================================== */
+function renderBoard() {
+  const list = $('#board-list');
+  const maxTotal = Math.max(...ISSUES.map(i => total(i.mentions)));
+  ISSUES.forEach((iss, idx) => {
+    const li = el('li');
+    const a = el('a', { class: 'board-row', href: '#' + iss.id });
+    a.innerHTML = `<span class="board-rank">${idx + 1}</span><span class="board-title">${iss.short}</span>`;
+    const wrap = el('span', { class: 'board-bar-wrap' });
+    const stack = el('span', { class: 'stack', style: `--i:${idx}`, role: 'img', 'aria-label': `${iss.short} 언급량: ` + SOURCES.map(s => `${s.name} ${num(iss.mentions[s.key])}건`).join(', ') });
+    stack.style.width = Math.max(3, total(iss.mentions) / maxTotal * 76) + '%';
+    SOURCES.forEach(s => {
+      const seg = el('span');
+      seg.style.background = s.color;
+      seg.style.flex = iss.mentions[s.key] + ' 0 0';
+      seg.style.minWidth = '2px';
+      stack.appendChild(seg);
+    });
+    bindTip(a, () => `<b>${iss.short}</b>${SOURCES.map(t => `<div class="row"><i style="background:${t.color}"></i>${t.name} ${num(iss.mentions[t.key])}건</div>`).join('')}`);
+    wrap.appendChild(stack);
+    wrap.appendChild(el('span', { class: 'board-total' }, kfmt(total(iss.mentions)) + '건'));
+    a.appendChild(wrap);
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+  $('#board-table').innerHTML = `<table class="data-table"><thead><tr><th>이슈</th><th>중요도</th><th>X</th><th>Reddit</th><th>GeekNews</th></tr></thead><tbody>${
+    ISSUES.map((i, n) => `<tr><td>${n + 1}. ${i.short}</td><td>${i.score}</td><td>${num(i.mentions.x)}</td><td>${num(i.mentions.reddit)}</td><td>${num(i.mentions.gn)}</td></tr>`).join('')
+  }</tbody></table>`;
+  const btn = $('#board-toggle');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    $('#board-table').hidden = open;
+    list.hidden = !open;
+    btn.textContent = open ? '표로 보기' : '막대로 보기';
+  });
+}
+
+/* =====================================================================
+   Loud vs. Important: 언급량(가로, 로그) × 중요도(세로)
+   ===================================================================== */
+function renderMap() {
+  const holder = $('#map');
+  const pts = ISSUES.map((iss, i) => ({ iss, rank: i + 1, m: Math.max(1, total(iss.mentions)), s: iss.score }));
+  const draw = () => {
+    const W = Math.max(holder.clientWidth - 36, 240), H = W < 420 ? 300 : 360;
+    const m = { t: 16, r: 18, b: 40, l: 38 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const lo = Math.log10(Math.min(...pts.map(p => p.m)) * 0.6), hi = Math.log10(Math.max(...pts.map(p => p.m)) * 1.6);
+    const sLo = Math.floor((Math.min(...pts.map(p => p.s)) - 8) / 10) * 10, sHi = 100;
+    const xs = v => m.l + (Math.log10(v) - lo) / (hi - lo) * iw;
+    const ys = v => m.t + ih - (v - sLo) / (sHi - sLo) * ih;
+    let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="이슈별 언급량과 중요도. ${pts.map(p => `${p.rank}위 ${p.iss.short}: 중요도 ${p.s}, 언급 ${num(p.m)}건`).join('. ')}">`;
+    for (let v = sLo; v <= sHi; v += 10) {
+      svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v === sLo ? '#B4B8C4' : '#E7E8EC'}"/>`;
+      svg += `<text x="${m.l - 8}" y="${ys(v) + 4}" text-anchor="end" font-size="11" fill="#4A4E5C">${v}</text>`;
+    }
+    [100, 300, 1000, 3000, 10000, 30000, 100000, 300000].filter(v => Math.log10(v) >= lo && Math.log10(v) <= hi).forEach(v => {
+      svg += `<line x1="${xs(v)}" x2="${xs(v)}" y1="${m.t}" y2="${m.t + ih}" stroke="#E7E8EC"/>`;
+      svg += `<text x="${xs(v)}" y="${m.t + ih + 16}" text-anchor="middle" font-size="11" fill="#4A4E5C">${kfmt(v)}</text>`;
+    });
+    svg += `<text x="${m.l + iw}" y="${H - 6}" text-anchor="end" font-size="11" fill="#4A4E5C">24시간 언급량 (건, 로그 눈금)</text>`;
+    svg += `<text x="${m.l}" y="${m.t - 4}" font-size="11" fill="#4A4E5C">중요도</text>`;
+    svg += `<text x="${m.l + 8}" y="${m.t + 18}" font-size="12" font-weight="600" fill="#8A8F9E">조용하지만 중요</text>`;
+    svg += `<text x="${m.l + iw - 8}" y="${m.t + ih - 10}" text-anchor="end" font-size="12" font-weight="600" fill="#8A8F9E">시끄럽지만 덜 중요</text>`;
+    const showLabel = W >= 440;
+    pts.forEach((p, i) => {
+      const cx = xs(p.m), cy = ys(p.s), left = cx > m.l + iw * 0.62;
+      svg += `<g class="map-dot" data-i="${i}" style="--i:${i}" tabindex="0" role="link" aria-label="${p.rank}위 ${p.iss.short}로 이동">`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="24" fill="transparent"/><circle cx="${cx}" cy="${cy}" r="15" fill="var(--klein)" stroke="#fff" stroke-width="2"/>`;
+      svg += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Hahmlet, serif" pointer-events="none">${p.rank}</text>`;
+      if (showLabel) svg += `<text x="${cx + (left ? -22 : 22)}" y="${cy + 4}" text-anchor="${left ? 'end' : 'start'}" font-size="12" font-weight="600" fill="#000" pointer-events="none">${p.iss.short}</text>`;
+      svg += `</g>`;
+    });
+    holder.innerHTML = svg + '</svg>';
+    holder.querySelectorAll('.map-dot').forEach(g => {
+      const p = pts[+g.dataset.i];
+      bindTip(g, () => `<b>${p.rank}위 ${p.iss.short}</b>중요도 ${p.s}<br>언급 ${num(p.m)}건`);
+      const go = () => document.getElementById(p.iss.id).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    });
+  };
+  draw();
+  let lastW = holder.clientWidth;
+  new ResizeObserver(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; draw(); } }).observe(holder);
+}
+
+/* =====================================================================
+   차트: 반응 온도
+   ===================================================================== */
+function tempChart(iss) {
+  const box = reveal(el('div'));
+  box.innerHTML = `<h3 class="block-title">반응 온도</h3>
+    <p class="block-sub">출처별 상위 반응의 긍정·중립·부정 비율</p>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--pos)"></i>긍정</span>
+      <span><i style="background:var(--neu)"></i>중립·회의</span>
+      <span><i style="background:var(--neg)"></i>부정</span>
+    </div>`;
+  SOURCES.forEach((s, k) => {
+    const row = el('div', { class: 'temp-row' });
+    row.innerHTML = `<span class="temp-name"><i style="background:${s.color}"></i>${s.name}</span>`;
+    if (!iss.temp[s.key]) { row.appendChild(el('span', { class: 'temp-none' }, '반응을 확인하지 못했습니다')); box.appendChild(row); return; }
+    const [p, n, g] = iss.temp[s.key];
+    const bar = el('div', { class: 'temp-bar', style: `--i:${k}`, role: 'img', 'aria-label': `${s.name}: 긍정 ${p}%, 중립 ${n}%, 부정 ${g}%` });
+    [['pos', p, '긍정'], ['neu', n, '중립'], ['neg', g, '부정']].forEach(([c, v, lab]) => {
+      if (v <= 0) return;
+      const seg = el('span', { class: c, tabindex: '0' }, v >= 14 ? `${v}%` : '');
+      seg.style.flex = v + ' 0 0';
+      bindTip(seg, () => `<b>${s.name} 반응</b>${lab} ${v}%`);
+      bar.appendChild(seg);
+    });
+    row.appendChild(bar);
+    box.appendChild(row);
+  });
+  return box;
+}
+
+/* =====================================================================
+   차트: 가로 막대
+   ===================================================================== */
+function hbarChart(cfg) {
+  const box = reveal(el('div', { class: 'chart-box' }));
+  box.innerHTML = `<h3 class="block-title">${cfg.title}</h3><p class="block-sub">${cfg.sub || ''}</p>`;
+  const ul = el('ul', { class: 'hbar' });
+  cfg.rows.forEach((r, i) => {
+    const li = el('li');
+    const valTxt = cfg.unit === '원' ? num(r.value) + '원' : r.value + (cfg.unit || '');
+    li.innerHTML = `<span class="lbl">${r.label}</span>`;
+    const track = el('span', { class: 'track' });
+    const bar = el('span', { class: 'bar' + (r.hl ? ' hl' : ''), style: `--i:${i}`, tabindex: '0', 'aria-label': `${r.label} ${valTxt}` });
+    bar.style.width = `max(3px, calc(${(r.value / cfg.max) * 100}% - 60px))`;
+    bindTip(bar, () => `<b>${r.label}</b>${valTxt}`);
+    track.appendChild(bar);
+    track.appendChild(el('span', { class: 'val' }, valTxt));
+    li.appendChild(track);
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  if (cfg.note) box.appendChild(el('p', { class: 'note' }, cfg.note));
+  return box;
+}
+
+/* =====================================================================
+   차트: 선 (십자선 + 툴팁)
+   ===================================================================== */
+function lineChart(cfg) {
+  const box = reveal(el('div', { class: 'chart-box' }));
+  box.innerHTML = `<h3 class="block-title">${cfg.title}</h3><p class="block-sub">${cfg.sub || ''}</p>
+    <div class="legend" aria-hidden="true">${cfg.series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+  const unit = cfg.unit || '';
+  const holder = el('div', { role: 'img', 'aria-label': cfg.title + '. ' + cfg.series.map(s => `${s.name}: ` + s.values.map((v, i) => `${cfg.x[i]} ${v}${unit}`).join(', ')).join('. ') });
+  box.appendChild(holder);
+
+  const draw = () => {
+    const W = Math.max(holder.clientWidth, 240);
+    const H = 240;
+    const longest = Math.max(...cfg.series.map(s => s.name.length));
+    const m = { t: 10, r: 16 + longest * 12, b: 30, l: 34 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const yMin = cfg.yMin ?? 0, yMax = cfg.yMax;
+    const xs = i => m.l + (i / (cfg.x.length - 1)) * iw;
+    const ys = v => m.t + ih - ((v - yMin) / (yMax - yMin)) * ih;
+    let svg = `<svg class="chart-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+    for (let k = 0; k <= 4; k++) {
+      const t = yMin + (yMax - yMin) / 4 * k;
+      svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(t)}" y2="${ys(t)}" stroke="${k === 0 ? '#B4B8C4' : '#E7E8EC'}"/>`;
+      svg += `<text x="${m.l - 8}" y="${ys(t) + 4}" text-anchor="end" font-size="11" fill="#4A4E5C" style="font-variant-numeric:tabular-nums">${Math.round(t)}</text>`;
+    }
+    const every = Math.ceil(cfg.x.length / Math.max(2, Math.floor(iw / 64)));
+    cfg.x.forEach((lab, i) => {
+      if (i % every === 0) svg += `<text x="${xs(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#4A4E5C">${lab}</text>`;
+    });
+    cfg.series.forEach(s => {
+      const d = s.values.map((v, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join('');
+      svg += `<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+    const ends = cfg.series.map(s => ({ s, y: ys(s.values[s.values.length - 1]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    svg += '<g class="end">';
+    ends.forEach(({ s, y }) => {
+      const last = s.values.length - 1;
+      svg += `<circle cx="${xs(last)}" cy="${ys(s.values[last])}" r="4.5" fill="${s.color}" stroke="#fff" stroke-width="2"/>`;
+      svg += `<text x="${xs(last) + 9}" y="${y + 4}" font-size="12" font-weight="600" fill="#000">${s.name}</text>`;
+    });
+    svg += '</g>';
+    svg += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" stroke="#000" opacity="0"/>`;
+    svg += cfg.series.map((s, k) => `<circle class="dot" data-k="${k}" r="5.5" fill="${s.color}" stroke="#fff" stroke-width="2" opacity="0"/>`).join('');
+    svg += `<rect class="hit" x="${m.l - 10}" y="${m.t}" width="${iw + 20}" height="${ih}" fill="transparent" tabindex="0" style="cursor:crosshair;outline:none"/></svg>`;
+    holder.innerHTML = svg;
+
+    const hit = holder.querySelector('.hit'), xh = holder.querySelector('.xh'), dots = holder.querySelectorAll('.dot');
+    let cur = -1;
+    const rect = () => holder.querySelector('svg').getBoundingClientRect();
+    const focusIdx = (i, cx, cy) => {
+      cur = i;
+      xh.setAttribute('x1', xs(i)); xh.setAttribute('x2', xs(i)); xh.setAttribute('opacity', '.35');
+      dots.forEach((d, k) => { d.setAttribute('cx', xs(i)); d.setAttribute('cy', ys(cfg.series[k].values[i])); d.setAttribute('opacity', '1'); });
+      showTip(`<b>${cfg.x[i]}</b>` + cfg.series.map(s => `<div class="row"><i style="background:${s.color}"></i>${s.name} ${s.values[i]}${unit}${s.raw ? ` (${num(s.raw[i])}건)` : ''}</div>`).join(''), cx, cy);
+    };
+    const clear = () => { xh.setAttribute('opacity', '0'); dots.forEach(d => d.setAttribute('opacity', '0')); hideTip(); cur = -1; };
+    hit.addEventListener('pointermove', e => {
+      const i = Math.max(0, Math.min(cfg.x.length - 1, Math.round((e.clientX - rect().left - m.l) / iw * (cfg.x.length - 1))));
+      focusIdx(i, e.clientX, e.clientY);
+    });
+    hit.addEventListener('pointerleave', clear);
+    hit.addEventListener('blur', clear);
+    hit.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const i = Math.max(0, Math.min(cfg.x.length - 1, (cur < 0 ? 0 : cur + (e.key === 'ArrowRight' ? 1 : -1))));
+      focusIdx(i, rect().left + xs(i), rect().top + m.t);
+    });
+    hit.addEventListener('focus', () => { const i = cur < 0 ? cfg.x.length - 1 : cur; focusIdx(i, rect().left + xs(i), rect().top + m.t); });
+  };
+  requestAnimationFrame(draw);
+  let lastW = 0;
+  new ResizeObserver(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; draw(); } }).observe(holder);
+  return box;
+}
+
+const chartOf = cfg => cfg.type === 'line' ? lineChart(cfg) : hbarChart(cfg);
+
+/* =====================================================================
+   모델 성능 지표: Artificial Analysis Intelligence Index + Arena 점수
+   ===================================================================== */
+function scoreCard(name, d, modelLabel) {
+  const card = reveal(el('div', { class: 'score-card' }));
+  if (!d || d.pending) {
+    card.innerHTML = `<h4>${name}</h4><p class="score-fig is-pending">아직 등재되지 않았습니다</p><p class="score-note">${(d && d.note) || '등재되면 다음 호에서 다시 다룹니다.'}</p>`;
+    return card;
+  }
+  const rows = [{ label: modelLabel, value: d.value, hl: true }, ...(d.compare || [])].sort((a, b) => b.value - a.value);
+  const vals = rows.map(r => r.value), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo || 1) * 0.12;
+  const pos = v => ((v - (lo - pad)) / ((hi + pad) - (lo - pad)) * 100).toFixed(1);
+  card.innerHTML = `<h4>${name}</h4>
+    <p class="score-fig" data-count="${d.value}">${num(d.value)}</p>
+    <p class="score-note">${d.note || ''}</p>
+    <ul class="strip">${rows.map((r, i) => `<li class="${r.hl ? 'hl' : ''}"><span>${r.label}</span><span class="rail"><span class="dot" style="left:${pos(r.value)}%;--i:${i}" tabindex="0" data-tip="${r.label}: ${num(r.value)}"></span></span><span class="v">${num(r.value)}</span></li>`).join('')}</ul>
+    ${d.url ? `<a class="score-link" href="${d.url}" target="_blank" rel="noopener">${name}에서 보기</a>` : ''}`;
+  card.querySelectorAll('.dot').forEach(dot => bindTip(dot, () => `<b>${name}</b>${dot.dataset.tip}`));
+  return card;
+}
+function scoresBlock(iss) {
+  const ms = iss.modelScores;
+  const block = el('section', { class: 'block' });
+  block.innerHTML = `<h3 class="block-title">독립 성능 지표</h3><p class="block-sub">회사 발표가 아닌 제3자 평가 기준입니다${ms.asOf ? ` (${ms.asOf})` : ''}. 점은 비교 모델과의 상대 위치입니다.</p>`;
+  const grid = el('div', { class: 'scores' });
+  grid.appendChild(scoreCard((ms.aa && ms.aa.label) || 'Artificial Analysis Intelligence Index', ms.aa, ms.model));
+  grid.appendChild(scoreCard((ms.arena && ms.arena.label) || 'Arena 점수' + (ms.arena && ms.arena.board ? ` (${ms.arena.board})` : ''), ms.arena, ms.model));
+  block.appendChild(grid);
+  return block;
+}
+
+/* =====================================================================
+   이슈 렌더링
+   ===================================================================== */
+function quoteHTML(q, extra = '') {
+  const st = STANCE[q.stance];
+  return `<blockquote class="quote${extra}"><p>${q.text}</p>
+    <footer><span class="stance">${st.icon}${st.label}</span><b>${q.who}</b><span>${q.role}</span><span>${q.metric}</span>${q.url ? `<a href="${q.url}" target="_blank" rel="noopener">원문</a>` : ''}</footer></blockquote>`;
+}
+function voicesHTML(iss) {
+  const full = !iss.compact;
+  return SOURCES.map(s => {
+    const v = iss.voices[s.key];
+    const subtitle = { x: '영향력 있는 의견과 토론', reddit: '커뮤니티 평판', gn: '주요 사용자 의견' }[s.key];
+    let h = `<div class="voice-col" style="--c:${s.color}"><h4>${s.name}<small>${subtitle}</small></h4>`;
+    if (v.gist) h += `<p class="voice-gist">${v.gist}</p>`;
+    if (v.debate) h += `<div class="debate"><strong>주된 토론</strong><ol>${v.debate.map(d => `<li>${d}</li>`).join('')}</ol></div>`;
+    v.quotes.forEach((q, i) => { h += quoteHTML(q, full && i >= 2 ? ' more' : ''); });
+    return h + '</div>';
+  }).join('');
+}
+function paperHTML(p, pid) {
+  return `<details class="paper">
+    <summary><span class="paper-badge">논문</span>
+      <span class="paper-title">${p.title}<small>${p.meta}</small></span>
+      <span class="paper-toggle" aria-hidden="true">+</span></summary>
+    <div class="paper-body"><div class="paper-grid"${p.chart ? '' : ' style="grid-template-columns:minmax(0,1fr)"'}>
+      <div>
+        <h5>핵심 내용</h5>
+        <ul>${p.points.map(t => `<li>${t}</li>`).join('')}</ul>
+        <p class="why"><b>왜 중요한가.</b> ${p.why}</p>
+        ${p.url ? `<a class="paper-link" href="${p.url}" target="_blank" rel="noopener">arXiv에서 원문 보기</a>` : ''}
+      </div>
+      <div id="${pid}"></div>
+    </div></div>
+  </details>`;
+}
+
+function renderIssue(iss, idx) {
+  const art = el('article', { class: 'issue' + (iss.compact ? ' issue--compact' : ''), id: iss.id, 'aria-labelledby': iss.id + '-h' });
+  art.innerHTML = `
+    <header class="issue-head">
+      <div class="issue-num" aria-label="${idx + 1}위">${idx + 1}</div>
+      <div>
+        <div class="issue-kicker">
+          <span class="chip">${iss.category}</span>
+          <span class="stat">중요도 <b data-count="${iss.score}">${iss.score}</b></span>
+          <span class="stat">언급 <b data-count="${total(iss.mentions)}">${num(total(iss.mentions))}</b>건</span>
+        </div>
+        <h2 id="${iss.id}-h">${iss.title}</h2>
+        ${iss.leadSub ? `<p class="lead-sub">${iss.leadSub}</p>` : ''}
+      </div>
+    </header>
+    <div class="verdict"><span class="verdict-tag">현장 한 줄</span><p>${iss.verdict}</p></div>
+    <div class="issue-main">
+      <div><p class="news">${iss.news}</p><p class="news-src">뉴스 출처 ${iss.sources.map(linkHTML).join('')}</p></div>
+      <div class="temp-slot"></div>
+    </div>`;
+  reveal(art.querySelector('.issue-num'));
+  reveal(art.querySelector('.issue-kicker'));
+  reveal(art.querySelector('.verdict'));
+  art.querySelector('.temp-slot').appendChild(tempChart(iss));
+
+  const vb = el('section', { class: 'block' });
+  vb.innerHTML = `<h3 class="block-title">업계의 목소리</h3><p class="block-sub">X의 영향력 있는 의견과 토론, Reddit 평판, GeekNews 사용자 의견입니다.</p>`;
+  const voices = el('div', { class: 'voices', tabindex: '0', 'aria-label': '출처별 의견' }, voicesHTML(iss));
+  vb.appendChild(voices);
+  vb.appendChild(el('p', { class: 'swipe-hint' }, '옆으로 넘기면 Reddit과 GeekNews 의견이 이어집니다.'));
+  if (voices.querySelector('.more')) {
+    const b = el('button', { class: 'text-btn more-btn', type: 'button', 'aria-expanded': 'false' }, '의견 더 보기');
+    b.addEventListener('click', () => {
+      const open = voices.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? '의견 접기' : '의견 더 보기';
+    });
+    vb.appendChild(b);
+  }
+  art.appendChild(vb);
+
+  if (iss.modelScores) art.appendChild(scoresBlock(iss));
+
+  if (iss.charts && iss.charts.length) {
+    const cb = el('section', { class: 'block' });
+    const grid = el('div', { class: 'charts' });
+    iss.charts.forEach(c => grid.appendChild(chartOf(c)));
+    cb.appendChild(grid);
+    art.appendChild(cb);
+  }
+
+  if (iss.paper) {
+    const pid = iss.id + '-paper-chart';
+    const pb = el('section', { class: 'block' }, paperHTML(iss.paper, pid));
+    art.appendChild(pb);
+    const det = pb.querySelector('details');
+    let drawn = false;
+    det.addEventListener('toggle', () => {
+      if (det.open && !drawn && iss.paper.chart) { drawn = true; pb.querySelector('#' + pid).appendChild(chartOf(iss.paper.chart)); }
+    });
+  }
+  return art;
+}
+
+/* =====================================================================
+   Person of the Day
+   ===================================================================== */
+function renderPerson() {
+  const p = EDITION.person;
+  if (!p) return;
+  const sec = $('#person');
+  sec.hidden = false;
+  const rel = ISSUES.findIndex(i => i.id === p.issueId);
+  sec.innerHTML = `<div class="wrap">
+    <h2 class="sec-title" id="person-title">Person of the Day</h2>
+    <p class="sec-sub">이번 호에서 X의 논의를 가장 크게 움직인 한 사람과 그 한마디입니다.</p>
+    <div class="person-grid">
+      <div>
+        <blockquote class="person-quote" data-reveal><p>${p.tweet.text}</p></blockquote>
+        ${p.tweet.original ? `<p class="person-orig" lang="en">${p.tweet.original}</p>` : ''}
+        <p class="person-meta">
+          <span>${p.tweet.date || ''}</span><span>${p.tweet.metric || ''}</span>
+          ${p.tweet.url ? `<a href="${p.tweet.url}" target="_blank" rel="noopener">X에서 원문 보기</a>` : ''}
+          ${rel >= 0 ? `<a href="#${p.issueId}">관련 이슈: ${rel + 1}위 ${ISSUES[rel].short}</a>` : ''}
+        </p>
+        <p class="person-impact"><b>왜 파급력이 컸나.</b> ${p.impact}</p>
+      </div>
+      <aside class="person-card">
+        <h3 class="person-name">${p.name}</h3>
+        <p class="person-handle">${p.handle}</p>
+        <p class="person-role">${p.role}</p>
+        <ul class="bio">${p.bio.map(b => `<li><b>${b.when}</b><span>${b.what}</span></li>`).join('')}</ul>
+        ${p.sources && p.sources.length ? `<p class="bio-src">이력 출처: ${p.sources.map(linkHTML).join(', ')}</p>` : ''}
+      </aside>
+    </div></div>`;
+  revealIO.observe(sec.querySelector('.person-quote'));
+}
+
+/* =====================================================================
+   시작
+   ===================================================================== */
+renderCover();
+runCurrents();
+renderBoard();
+renderMap();
+ISSUES.forEach((iss, i) => $('#feed').appendChild(renderIssue(iss, i)));
+renderPerson();
+renderNav();
+document.querySelectorAll('.overview [data-reveal]').forEach(n => revealIO.observe(n));
+</script>
+</body>
+</html>
