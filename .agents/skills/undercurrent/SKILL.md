@@ -6,7 +6,7 @@ description: Research, prepare, verify, and publish the Korean daily AI briefing
 ## Check the sources before writing
 
 - Read public X timelines on [Nitter](https://nitter.tiekoetter.is/). Check the AI leader list below for every story candidate. Also check relevant official timelines such as [Hugging Face](https://nitter.tiekoetter.is/HuggingFace), [Anthropic](https://nitter.tiekoetter.is/AnthropicAI), and [OpenAI](https://nitter.tiekoetter.is/OpenAI). Check the post timestamp and open the linked announcement when available.
-- Read public Reddit discussions on [SafeReddit](https://safereddit.com/), a Redlib instance. Start with [r/LocalLLaMA](https://safereddit.com/r/LocalLLaMA/) and [r/singularity](https://safereddit.com/r/singularity/). When only the listing loads, use the visible post title and comment count. Summarize comments only after reading them.
+- Read public Reddit discussions on [SafeReddit](https://safereddit.com/), a Redlib instance. Start with [r/LocalLLaMA](https://safereddit.com/r/LocalLLaMA/) and [r/singularity](https://safereddit.com/r/singularity/). Read the body of each post or comment before citing its opinion. Listing counts may inform the edition's activity chart.
 - Read [Hacker News](https://news.ycombinator.com/) or its [official RSS feed](https://news.ycombinator.com/rss). Link directly to the Hacker News discussion when citing its reactions.
 - Confirm the response contains actual posts or feed entries. If a required source cannot be read, tell the user before writing or publishing.
 
@@ -33,11 +33,23 @@ Review all 16 public timelines during the edition's collection window. Fetch eac
 | Andrew Ng | [@AndrewYNg](https://nitter.tiekoetter.is/AndrewYNg) |
 | swyx | [@swyx](https://nitter.tiekoetter.is/swyx) |
 
-For each candidate, record each account as having a relevant post, having no relevant post in the reviewed window, or being unavailable. Save the author, publication time, and direct post link for relevant posts. Use the strongest relevant posts in the article and distinguish company announcements from independent analysis, reproducibility checks, and criticism. Report gaps in coverage accurately.
+For each candidate, record each account as having a relevant post, having no relevant post in the reviewed window, or being unavailable in the research notes. Save the author, publication time, and direct post link for relevant posts. Keep account-by-account check results in the research notes.
+
+## Write industry voices and Person of the Day
+
+- In each article's 업계의 목소리 section, summarize the claims people made, the reasons or evidence they gave, and where they disagreed. Attribute each summary and link the posts or comments it draws on. Identify whether the view comes from an announcement author, a practitioner, or an independent commentator when that matters.
+- Use a source panel only when it contains a substantive, attributable view. Leave out empty panels, missing-opinion notices, and engagement figures from this section. Use counts only in the edition's activity chart or metrics.
+- Close each edition with 오늘의 인물. Choose someone whose verified public statement or work illuminates a story in that edition. Include their role, a short sourced quote with a faithful Korean translation when applicable, and explain why the statement matters to that story. Link the source and verify that the section appears at the end of the edition.
+
+## Add charts, videos, and a podcast appendix
+
+- Add interactive charts inside articles when verified measurements help explain the story. Label units, benchmark conditions, and the primary source. Keep values visible and make comparisons usable by keyboard. Chart reported, comparable measurements and explain meaningful differences in scope.
+- Include a relevant video when it demonstrates the product, experiment, or workflow better than text alone. Verify the title and publisher, label what to look for, and include a direct playback link. Use an official embed when available.
+- Check the [Latent Space feed](https://www.latent.space/feed) and other relevant podcasts for recent episodes. When a worthwhile episode has a public transcript, read the relevant passages and add an appendix with the episode, guest, date, and specific takeaways grounded in what was said. Link the transcript and playback, and include time ranges where available. Distinguish the guest's claims from corroborated facts.
 
 ## Publish an edition
 
 1. Use the date in Korea Standard Time and state the collection window. Verify news claims against linked primary sources whenever possible and attribute company-reported measurements.
 2. Use the latest `_src/YYYY-MM-DD.html` as the layout template. Write fresh Korean copy and link the observed discussions. Count only observed replies or comments and label the figures as a sample. Use Hacker News as the third source.
-3. Save the source as `_src/YYYY-MM-DD.html`, the rendered page as `YYYY-MM-DD.html`, and a matching 1200 × 630 share image as `YYYY-MM-DD.og.png`. Update `index.html` to match the new issue and verify the routes, source labels, and image metadata.
+3. Save the source as `_src/YYYY-MM-DD.html`, the rendered page as `YYYY-MM-DD.html`, and a matching 1200 × 630 share image as `YYYY-MM-DD.og.png`. Update `index.html` to match the new issue and verify the routes, source labels, image metadata, and closing person section.
 4. Commit and push when the user requests publication. Check that GitHub Pages serves the dated edition and the updated index.

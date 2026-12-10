@@ -255,7 +255,7 @@
   .temp-bar .neg { background: var(--neg); color: #FFFFFF; }
 
   /* 업계의 목소리 */
-  .voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .voices { display: grid; grid-template-columns: repeat(var(--voice-count), minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
   .voice-col { background: var(--surface); border-top: 6px solid var(--c); padding: 16px 18px 6px; }
   .voice-col h4 { margin: 0 0 4px; font-family: var(--display); font-size: 22px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .voice-col h4 small { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
@@ -287,9 +287,15 @@
   .hbar li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
   .hbar .lbl { line-height: 1.3; }
   .hbar .track { display: flex; align-items: center; gap: 8px; }
-  .hbar .bar { height: 18px; border-radius: 0 4px 4px 0; background: #B9BDC9; cursor: default; transform-origin: left; }
+  .hbar .bar { flex-shrink: 0; height: 18px; border-radius: 0 4px 4px 0; background: #B9BDC9; cursor: default; transform-origin: left; }
   .hbar .bar.hl { background: var(--klein); }
   .hbar .val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chart-select { display: block; width: max-content; max-width: 100%; margin: 0 0 12px; font-weight: 700; }
+  .chart-select select { display: block; max-width: 100%; margin-top: 4px; padding: 6px 10px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 4px; }
+  .video-embed { display: block; width: min(100%, 720px); aspect-ratio: 16 / 9; border: 0; margin-top: 12px; }
+  .appendix { padding-bottom: clamp(32px, 6vw, 72px); scroll-margin-top: 60px; }
+  .appendix-list { padding-left: 1.35em; }
+  .appendix-list li { margin-bottom: 12px; }
   .note { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
 
   /* 모델 성능 지표 */
@@ -416,9 +422,9 @@
     .verdict { grid-template-columns: minmax(0, 1fr); }
     .verdict-tag { justify-self: start; }
     /* 의견: 옆으로 넘기는 카드 */
-    .voices { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
+    .voices--multiple { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
     .voices::-webkit-scrollbar { display: none; }
-    .voice-col { flex: 0 0 86%; scroll-snap-align: center; }
+    .voices--multiple .voice-col { flex: 0 0 86%; scroll-snap-align: center; }
     .swipe-hint { display: block; }
     .hbar li { grid-template-columns: 112px 1fr; }
     .strip li { grid-template-columns: 104px 1fr 44px; }
@@ -494,6 +500,8 @@
 
 <main class="feed wrap" id="feed"></main>
 
+<section class="appendix wrap" id="appendix" hidden aria-labelledby="appendix-title"></section>
+
 <section class="person" id="person" hidden aria-labelledby="person-title"></section>
 
 <footer class="colophon">
@@ -501,7 +509,7 @@
     <strong>The Undercurrent</strong>
     <div>
       <p>뉴스 출처는 각 기사에 표시했습니다. X는 Nitter 공개 타임라인, Reddit은 Redlib 공개 게시물 목록, Hacker News는 원문 토론을 확인했습니다.</p>
-      <p>중요도는 파급 범위, 실무 관련성, 반응 규모를 합산한 100점 척도입니다. 반응 수는 표본에 표시된 답글과 댓글을 확인 시점에 합산했습니다. 0은 확인한 표본이 없음을 뜻할 수 있습니다.</p>
+      <p>중요도는 파급 범위, 실무 관련성, 반응 규모를 합산한 100점 척도입니다. 반응 수는 표본에 표시된 답글과 댓글을 확인 시점에 합산했습니다.</p>
       <p>발행인 ezitsu<!--__ARCHIVE__--></p>
     </div>
   </div>
@@ -518,7 +526,7 @@ const SOURCES = [
   { key: 'reddit', name: 'Reddit', color: 'var(--reddit)' },
   { key: 'hn', name: 'Hacker News', color: 'var(--hn)' },
 ];
-const EDITION = {"date": "2026-12-10", "window": "12월 10일 13시대(KST) 확인. 반응 수는 표본 게시물의 X 답글과 Reddit·Hacker News 댓글 합계입니다.", "issues": [{"id": "ai-energy", "short": "ChatGPT 전력·물 사용량 공개", "category": "인프라", "score": 93, "title": "OpenAI, ChatGPT 요청당 전력·물 사용량 공개", "leadSub": "요청당 전력 사용량은 중앙값 0.33Wh, 평균 2.9Wh였습니다. 데이터센터 냉각과 발전에 쓰인 물도 따로 공개했습니다.", "verdict": "일상적인 요청의 크기는 중앙값으로, 전체 소비 규모를 추정할 때는 평균과 요청 건수로 봐야 합니다.", "news": "OpenAI가 ChatGPT와 Codex 요청의 전력·물 사용량과 온실가스 배출 추정치를 공개했습니다. 전력은 요청당 중앙값 0.33Wh, 평균 2.9Wh였습니다. 데이터센터 현장의 물 소비는 중앙값 0.002mL, 평균 0.97mL였고, 미국 사업장에서 발전에 쓰인 물의 소비는 중앙값 0.91mL, 평균 11mL였습니다. 회사는 소수의 오래 걸리는 작업이 평균 전력을 끌어올린다고 설명했습니다. 발표의 대표 수치에는 모델 훈련, API 트래픽, 데이터센터 건설, 칩 제조가 빠져 있습니다.", "sources": [{"label": "OpenAI 보고서", "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"}], "mentions": {"x": 877, "reddit": 14, "hn": 237}, "voices": {"x": {"gist": "OpenAI의 보고서 발표 글에 답글 877개가 표시됐습니다. 답글 내용은 집계하지 않았습니다.", "quotes": [], "links": [{"label": "발표 글", "url": "https://nitter.tiekoetter.is/OpenAI/status/2130769873542205743#m"}]}, "reddit": {"gist": "r/singularity에 보고서를 공유한 글에 댓글 14개가 표시됐습니다.", "quotes": [], "links": [{"label": "r/singularity 게시물 목록", "url": "https://safereddit.com/r/singularity/"}]}, "hn": {"gist": "토론에서는 전력망의 평균 발전 구성을 적용할지, 추가 수요에 대응하는 발전원을 기준으로 추정할지가 쟁점이었습니다. 두 방식은 발전에 따른 간접 물 소비 추정치를 다르게 만듭니다.", "quotes": [], "links": [{"label": "Hacker News 토론", "url": "https://news.ycombinator.com/item?id=50828791"}, {"label": "전력망 산정 방식에 관한 댓글", "url": "https://news.ycombinator.com/item?id=50828996"}]}}}, {"id": "mazda-astra", "short": "마쓰다, AI 에이전트로 공력 설계", "category": "응용", "score": 84, "title": "마쓰다와 OpenAI, 시뮬레이션에서 CX-5 공기저항 9.3% 감소", "leadSub": "차 앞부분만 개선했을 때는 차량 전체의 공기저항이 오히려 늘었습니다. 이후 팀을 나눠 차량 전체를 최적화했습니다.", "verdict": "설계안을 많이 만드는 능력만큼 어떤 설계안을 정밀 시뮬레이션으로 검증할지 결정하는 일이 중요해졌습니다.", "news": "OpenAI와 마쓰다는 Codex의 Astra로 자동차 부품과 공력 설계를 탐색했습니다. 그릴과 보닛 사이 패널만 고쳤을 때 앞부분의 흐름은 개선됐지만 차량 전체 저항은 증가했습니다. 에이전트들이 스포일러와 뒤쪽 모서리 변경을 앞부분·바퀴 주변 변경과 조합한 뒤 수행한 OpenFOAM 시뮬레이션에서는 기준 CX-5 대비 저항이 9.3% 낮게 추정됐습니다. 별도 실험에서는 시뮬레이션을 근사하는 모델을 써 네 시간 동안 설계 시도 1,200건 이상을 탐색했습니다.", "sources": [{"label": "OpenAI·마쓰다 연구", "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"}], "mentions": {"x": 409, "reddit": 38, "hn": 0}, "voices": {"x": {"gist": "OpenAI의 공동 연구 발표 글에 답글 409개가 표시됐습니다.", "quotes": [], "links": [{"label": "발표 글", "url": "https://nitter.tiekoetter.is/OpenAI/status/2130698932653363576#m"}]}, "reddit": {"gist": "r/singularity의 두 글은 공력 개선 수치와 별도 벤치마크에서 내부 모델이 Astra를 앞선 결과를 각각 소개했습니다. 두 글의 표시 댓글은 24개와 14개였습니다.", "quotes": [], "links": [{"label": "r/singularity 게시물 목록", "url": "https://safereddit.com/r/singularity/"}]}, "hn": {"gist": "이번에 확인한 범위에서 관련 반응을 찾지 못했습니다.", "quotes": [], "links": []}}}, {"id": "ideogram-dev", "short": "Ideogram 4.6 Dev 가중치 공개", "category": "모델", "score": 79, "title": "Ideogram, 이미지 생성·편집 모델 4.6 Dev 가중치 공개", "leadSub": "90억 파라미터 모델이며, 가중치의 상업적 이용 허용 범위는 연매출 100만 달러 미만 기업입니다.", "verdict": "로컬 실행과 미세조정이 가능해졌고, 제품에 넣을 때는 가중치 라이선스가 적용됩니다.", "news": "Ideogram이 이미지 생성과 편집용 확산 모델 4.6 Dev를 Hugging Face에 공개했습니다. 개발사는 자연어와 JSON 입력을 지원한다고 발표했습니다. 모델 카드에는 Diffusers 실행 방법이 있고, 코드에는 Apache 2.0, 가중치에는 별도 라이선스가 적용됩니다. 가중치 라이선스는 비상업적 이용과 연매출 100만 달러 미만 기업의 상업적 이용을 허용합니다.", "sources": [{"label": "Hugging Face 모델 카드", "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"}], "mentions": {"x": 211, "reddit": 22, "hn": 0}, "voices": {"x": {"gist": "Ideogram의 모델 공개 글에 답글 211개가 표시됐습니다.", "quotes": [], "links": [{"label": "발표 글", "url": "https://nitter.tiekoetter.is/ideogram_ai/status/2130708995627507861#m"}]}, "reddit": {"gist": "r/LocalLLaMA에 모델 카드가 공유됐고 댓글 22개가 표시됐습니다.", "quotes": [], "links": [{"label": "r/LocalLLaMA 게시물 목록", "url": "https://safereddit.com/r/LocalLLaMA/"}]}, "hn": {"gist": "이번에 확인한 범위에서 관련 반응을 찾지 못했습니다.", "quotes": [], "links": []}}}, {"id": "claude-explore", "short": "Claude, 팀용 아티팩트 탐색 출시", "category": "제품", "score": 75, "title": "Claude, 동료가 만든 아티팩트를 찾는 Explore 공개", "leadSub": "팀과 기업은 내부 공유물을 찾을 수 있고, 별도의 공개 페이지에서는 아티팩트 사례를 볼 수 있습니다.", "verdict": "발견과 재사용이 쉬워지면서 아티팩트를 서비스 밖에서도 편집하고 공유할 수 있는 형식에 관심이 모였습니다.", "news": "Anthropic이 Claude 웹과 데스크톱 앱에 Explore 베타를 도입했습니다. Team·Enterprise 사용자는 조직에서 공유한 대시보드나 계산기 같은 아티팩트를 탐색할 수 있습니다. 공개 페이지도 제공되며 EU와 영국에서는 공개 페이지를 사용할 수 없습니다. Enterprise에서 Explore는 기본적으로 꺼져 있습니다.", "sources": [{"label": "Anthropic 제품 공지", "url": "https://claude.com/resources/articles/explore-artifacts"}], "mentions": {"x": 0, "reddit": 0, "hn": 61}, "voices": {"x": {"gist": "이번에 확인한 범위에서 관련 반응을 찾지 못했습니다.", "quotes": [], "links": []}, "reddit": {"gist": "이번에 확인한 범위에서 관련 반응을 찾지 못했습니다.", "quotes": [], "links": []}, "hn": {"gist": "Hacker News에서는 아티팩트를 일반 파일처럼 내려받아 편집하고 공유할 수 있는 형식이 필요하다는 의견과, 상태를 문서 안에 담는 HTML 구현 사례가 나왔습니다.", "quotes": [], "links": [{"label": "Hacker News 토론", "url": "https://news.ycombinator.com/item?id=50829443"}, {"label": "파일 형식 제안 댓글", "url": "https://news.ycombinator.com/item?id=50832238"}]}}}]};
+const EDITION = {"date": "2026-12-10", "window": "12월 10일 13시대(KST) 확인. 반응 수는 표본 게시물의 X 답글과 Reddit·Hacker News 댓글 합계입니다.", "issues": [{"id": "ai-energy", "short": "ChatGPT 전력·물 사용량 공개", "category": "인프라", "score": 93, "title": "OpenAI, ChatGPT 요청당 전력·물 사용량 공개", "leadSub": "요청당 전력 사용량은 중앙값 0.33Wh, 평균 2.9Wh였습니다. 데이터센터 냉각과 발전에 쓰인 물도 따로 공개했습니다.", "verdict": "일상적인 요청의 크기는 중앙값으로, 전체 소비 규모를 추정할 때는 평균과 요청 건수로 봐야 합니다.", "news": "OpenAI가 ChatGPT와 Codex 요청의 전력·물 사용량과 온실가스 배출 추정치를 공개했습니다. 전력은 요청당 중앙값 0.33Wh, 평균 2.9Wh였습니다. 데이터센터 현장의 물 소비는 중앙값 0.002mL, 평균 0.97mL였고, 미국 사업장에서 발전에 쓰인 물의 소비는 중앙값 0.91mL, 평균 11mL였습니다. 회사는 소수의 오래 걸리는 작업이 평균 전력을 끌어올린다고 설명했습니다. 발표의 대표 수치에는 모델 훈련, API 트래픽, 데이터센터 건설, 칩 제조가 빠져 있습니다.", "sources": [{"label": "OpenAI 보고서", "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"}], "mentions": {"x": 877, "reddit": 14, "hn": 237}, "voices": {"reddit": {"gist": "r/singularity의 u/staplesuponstaples는 짧은 질문의 대표값으로 이미지·영상 생성이나 코딩 에이전트를 일주일 쓰는 경우까지 설명할 수 있느냐고 물었습니다. u/JoshAllentown은 훈련 비용을 요청마다 얼마나 나눠 넣는지에 따라 추정치가 달라진다고 짚었습니다. 하나는 작업 종류의 차이, 다른 하나는 비용을 어디까지 포함하느냐의 문제입니다.", "links": [{"label": "에이전트 작업량에 관한 질문", "url": "https://safereddit.com/r/singularity/comments/1yh2spu/openai_releases_water_use_figures_for_doubters/#19tvztg8hiujo"}, {"label": "훈련 비용 배분에 관한 의견", "url": "https://safereddit.com/r/singularity/comments/1yh2spu/openai_releases_water_use_figures_for_doubters/#19tw0da8doba8"}]}, "hn": {"gist": "OpenAI 직원이라고 밝힌 한 참여자는 지역의 평균 발전원 구성을 배분하는 방식보다, 새 수요 때문에 실제로 늘어나는 발전량을 따지는 편이 영향 평가에 적합하다고 봤습니다. 다른 참여자는 수력발전의 저수지 증발량이 발전량과 단순 비례하지 않는다고 지적했습니다. 같은 요청이라도 전력망과 물 사용량을 계산하는 방식에 따라 결과가 달라집니다.", "links": [{"label": "평균과 추가 발전량을 비교한 댓글", "url": "https://news.ycombinator.com/item?id=50828996"}, {"label": "저수지 증발량에 관한 반론", "url": "https://news.ycombinator.com/item?id=50830816"}]}}, "charts": [{"title": "전력 사용량", "sub": "요청당 전력 사용량", "unit": " Wh", "max": 3, "rows": [{"label": "중앙값", "value": 0.33, "detail": "요청의 절반이 이 값 이하", "hl": true}, {"label": "평균", "value": 2.9, "detail": "일부 고부하 요청의 영향이 반영됨", "hl": false}, {"label": "90백분위수", "value": 2.7, "detail": "요청의 약 90%가 이 값 이하", "hl": false}], "note": "고부하 요청 때문에 평균이 90백분위수보다 높습니다."}, {"title": "데이터센터 물 소비", "sub": "데이터센터에서 직접 소비한 요청당 물", "unit": " mL", "max": 1, "rows": [{"label": "중앙값", "value": 0.002, "detail": "요청의 절반이 이 값 이하", "hl": true}, {"label": "평균", "value": 0.97, "detail": "직접 물 소비 평균", "hl": false}, {"label": "90백분위수", "value": 1, "detail": "요청의 약 90%가 이 값 이하", "hl": false}], "note": "OpenAI가 보고한 ChatGPT·Codex 요청당 수치입니다. 요청에 사용한 전력, 데이터센터의 물 소비, 발전 과정의 물 소비를 각각 집계했습니다."}, {"title": "발전 과정의 물 소비", "sub": "미국 사업장에 공급할 전력을 만드는 데 소비한 요청당 물", "unit": " mL", "max": 11, "rows": [{"label": "중앙값", "value": 0.91, "detail": "미국 사업장 기준", "hl": true}, {"label": "평균", "value": 11, "detail": "미국 사업장 기준", "hl": false}, {"label": "90백분위수", "value": 11, "detail": "요청의 약 90%가 이 값 이하", "hl": false}], "note": "OpenAI가 보고한 ChatGPT·Codex 요청당 수치입니다. 요청에 사용한 전력, 데이터센터의 물 소비, 발전 과정의 물 소비를 각각 집계했습니다."}], "chartSource": {"label": "OpenAI 보고서", "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"}}, {"id": "mazda-astra", "short": "마쓰다, AI 에이전트로 공력 설계", "category": "응용", "score": 84, "title": "마쓰다와 OpenAI, 시뮬레이션에서 CX-5 공기저항 9.3% 감소", "leadSub": "차 앞부분만 개선했을 때는 차량 전체의 공기저항이 오히려 늘었습니다. 이후 팀을 나눠 차량 전체를 최적화했습니다.", "verdict": "설계안을 많이 만드는 능력만큼 어떤 설계안을 정밀 시뮬레이션으로 검증할지 결정하는 일이 중요해졌습니다.", "news": "OpenAI와 마쓰다는 Codex의 Astra로 자동차 부품과 공력 설계를 탐색했습니다. 그릴과 보닛 사이 패널만 고쳤을 때 앞부분의 흐름은 개선됐지만 차량 전체 저항은 증가했습니다. 에이전트들이 스포일러와 뒤쪽 모서리 변경을 앞부분·바퀴 주변 변경과 조합한 뒤 수행한 OpenFOAM 시뮬레이션에서는 기준 CX-5 대비 저항이 9.3% 낮게 추정됐습니다. 별도 실험에서는 시뮬레이션을 근사하는 모델을 써 네 시간 동안 설계 시도 1,200건 이상을 탐색했습니다.", "sources": [{"label": "OpenAI·마쓰다 연구", "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"}], "mentions": {"x": 409, "reddit": 38, "hn": 0}, "voices": {"x": {"gist": "OpenAI 공동창업자 Greg Brockman은 Astra가 기존 패널보다 국소 압력 손실을 12.8% 줄인 결과를 흥미롭게 봤습니다. 이 수치는 앞부분 패널의 개선을 보여줍니다. 마쓰다가 차 전체를 시뮬레이션하자 뒤쪽 공기저항이 늘어 전체 저항은 오히려 커졌고, 연구팀은 이후 차량 전체를 함께 최적화했습니다.", "links": [{"label": "Greg Brockman의 글", "url": "https://nitter.tiekoetter.is/gdb/status/2130718761158357054"}, {"label": "마쓰다·OpenAI 연구의 전체 차량 실험", "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"}]}, "reddit": {"gist": "r/singularity의 u/Destiny7655는 공력 설계에서 시뮬레이션을 근사하는 모델이 이미 쓰여 왔다며, 숙련 엔지니어의 방법과 같은 기준으로 비교할 필요가 있다고 봤습니다. u/michaelTM_ai는 9.3%는 OpenFOAM 시뮬레이션 결과이고 1,200건 탐색에서 나온 8%는 근사 모델의 예측이라며, 검증 수준을 구분해야 한다고 짚었습니다.", "links": [{"label": "기존 방법과의 비교 제안", "url": "https://safereddit.com/r/singularity/comments/1ygvtwg/16_collaborating_ai_agents_just_cut_a_mazda_cx5s/#19tvk1empadc5"}, {"label": "시뮬레이션과 모델 예측을 구분한 댓글", "url": "https://safereddit.com/r/singularity/comments/1ygvtwg/16_collaborating_ai_agents_just_cut_a_mazda_cx5s/#19tvxybh3ejur"}]}, "hn": {"gist": "Hacker News에서는 소프트웨어와 수학 밖에서도 결과를 반복 검증하는 과정이 가능하다는 해석이 나왔습니다. 이 프로젝트에서는 공력 시뮬레이션이 설계 변경의 결과를 평가하는 역할을 했습니다. 실차에서 성능을 확인하려면 별도의 검증이 필요합니다.", "links": [{"label": "시뮬레이션의 검증 역할을 짚은 댓글", "url": "https://news.ycombinator.com/item?id=50826468"}]}}, "charts": [{"title": "Astra의 차량 공기저항 예측 오차", "sub": "DrivAerML 시험 차량의 공기저항 예측 평균 오차", "unit": "%", "max": 6, "rows": [{"label": "추가 학습 없음", "value": 5.7, "detail": "Astra가 공력 데이터를 추가 학습하지 않은 경우", "hl": true}, {"label": "차량 67대 데이터", "value": 1.14, "detail": "시뮬레이션 데이터로 학습한 근사 모델", "hl": false}, {"label": "차량 400대 데이터", "value": 0.95, "detail": "시뮬레이션 데이터로 학습한 근사 모델", "hl": false}], "note": "같은 벤치마크의 예측 오차입니다. CX-5 설계의 9.3% 저항 감소 수치와는 측정 대상이 다릅니다."}], "chartSource": {"label": "마쓰다·OpenAI 연구", "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"}}, {"id": "ideogram-dev", "short": "Ideogram 4.6 Dev 가중치 공개", "category": "모델", "score": 79, "title": "Ideogram, 이미지 생성·편집 모델 4.6 Dev 가중치 공개", "leadSub": "90억 파라미터 모델이며, 가중치의 상업적 이용 허용 범위는 연매출 100만 달러 미만 기업입니다.", "verdict": "로컬 실행과 미세조정이 가능해졌고, 제품에 넣을 때는 가중치 라이선스가 적용됩니다.", "news": "Ideogram이 이미지 생성과 편집용 확산 모델 4.6 Dev를 Hugging Face에 공개했습니다. 개발사는 자연어와 JSON 입력을 지원한다고 발표했습니다. 모델 카드에는 Diffusers 실행 방법이 있고, 코드에는 Apache 2.0, 가중치에는 별도 라이선스가 적용됩니다. 가중치 라이선스는 비상업적 이용과 연매출 100만 달러 미만 기업의 상업적 이용을 허용합니다.", "sources": [{"label": "Hugging Face 모델 카드", "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"}], "mentions": {"x": 211, "reddit": 22, "hn": 0}, "voices": {"x": {"gist": "Diffusers로 직접 써봤다는 @multimodalart는 자신이 시험한 공개 가중치 모델 가운데 Ideogram 4.6의 이미지 편집과 생성 결과를 가장 높게 평가했습니다. Diffusers와 ComfyUI를 실행·맞춤화 경로로 소개했습니다. 사용 경험을 공유한 평가입니다.", "links": [{"label": "@multimodalart의 사용 소감", "url": "https://nitter.tiekoetter.is/multimodalart/status/2130724977410204086"}]}, "reddit": {"gist": "r/LocalLLaMA에서는 로컬에서 어떤 정밀도로 돌릴 수 있는지와, 어디까지 배포할 수 있는지가 쟁점이었습니다. u/mr_andrey_isachenko는 FP8과 INT8 중 어느 쪽이 빠른지가 GPU의 연산 지원에 달려 있다고 설명했습니다. u/pmttyji는 모델 카드의 조건을 짚으며 타인에게 API나 호스팅 서비스로 제공하려면 별도 계약이 필요하다고 강조했습니다.", "links": [{"label": "GPU에 따른 정밀도 선택 논의", "url": "https://safereddit.com/r/LocalLLaMA/comments/1ygv2r2/ideogramaiideogram46dev_hugging_face/#19tvkd98j97yd"}, {"label": "API·호스팅 이용 조건을 짚은 댓글", "url": "https://safereddit.com/r/LocalLLaMA/comments/1ygv2r2/ideogramaiideogram46dev_hugging_face/#19tvewk3mn3ib"}]}}}, {"id": "claude-explore", "short": "Claude, 팀용 아티팩트 탐색 출시", "category": "제품", "score": 75, "title": "Claude, 동료가 만든 아티팩트를 찾는 Explore 공개", "leadSub": "팀과 기업은 내부 공유물을 찾을 수 있고, 별도의 공개 페이지에서는 아티팩트 사례를 볼 수 있습니다.", "verdict": "발견과 재사용이 쉬워지면서 아티팩트를 서비스 밖에서도 편집하고 공유할 수 있는 형식에 관심이 모였습니다.", "news": "Anthropic이 Claude 웹과 데스크톱 앱에 Explore 베타를 도입했습니다. Team·Enterprise 사용자는 조직에서 공유한 대시보드나 계산기 같은 아티팩트를 탐색할 수 있습니다. 공개 페이지도 제공되며 EU와 영국에서는 공개 페이지를 사용할 수 없습니다. Enterprise에서 Explore는 기본적으로 꺼져 있습니다.", "sources": [{"label": "Anthropic 제품 공지", "url": "https://claude.com/resources/articles/explore-artifacts"}], "mentions": {"x": 0, "reddit": 0, "hn": 61}, "voices": {"x": {"gist": "Explore 발표 전, Nathan Lambert는 에이전트로 슬라이드를 만드는 사람에게 한 모델의 생태계에 작업을 묶지 말라고 조언했습니다. Claude Artifacts를 예로 들며, 웹으로 내보낼 수 있는 마크다운 기반 도구를 재사용하는 방식을 제안했습니다. 팀 내부에서 발견하기 쉬워진 산출물이 다른 도구로도 옮겨가는지는 별개의 실무 질문입니다.", "links": [{"label": "Nathan Lambert의 발표 전 글", "url": "https://nitter.tiekoetter.is/natolambert/status/2130317677205860392"}]}, "hn": {"gist": "한 참여자는 아티팩트를 일반 파일처럼 저장하고 수정할 수 있는 .claude 형식을 제안했습니다. 다른 참여자는 상태까지 문서에 저장하는 HTML 구현을 공유했고, 또 다른 참여자는 Claude 전용 확장자에 반대하며 표준 HTML과 JavaScript로 공유하자고 했습니다. 공통 관심사는 공유 이후에도 사용자가 결과물을 보관하고 수정할 수 있느냐였습니다.", "links": [{"label": "파일 형식 제안", "url": "https://news.ycombinator.com/item?id=50832238"}, {"label": "문서에 상태를 담는 HTML 구현", "url": "https://news.ycombinator.com/item?id=50832946"}, {"label": "전용 형식에 대한 반론", "url": "https://news.ycombinator.com/item?id=50833220"}]}}, "video": {"title": "영상 · Claude Explore 공식 데모", "description": "팀원이 공유한 아티팩트를 찾고 열어 쓰는 흐름을 볼 수 있습니다.", "embed": "https://www.youtube-nocookie.com/embed/fUFePz0A2bs?rel=0", "url": "https://www.youtube.com/watch?v=fUFePz0A2bs"}}], "appendix": {"title": "에이전트에게 지갑을 주면 무엇이 달라질까", "byline": "Latent Space · Apify CEO Jan Čurn · 12월 8일 공개", "points": [{"title": "도구 제작자가 모이는 이유.", "text": "Čurn은 Apify에 도구를 올린 제작자에게 월 약 200만 달러를 지급하고 있으며 전년의 약 네 배라고 밝혔습니다. 그가 꼽은 마켓플레이스의 역할은 도구를 만들 수 있는 개발자에게 실제 사용자를 연결하는 것입니다. 지급 규모는 출연자가 공개한 수치입니다.", "link": {"label": "4:25부터", "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y&t=265s"}}, {"title": "정액 API와 실행량 과금은 결제 설계가 다릅니다.", "text": "호출당 가격이 정해진 API는 결제를 붙이기 쉽지만, Apify 도구는 처리한 이벤트 수나 연산량에 따라 금액이 달라집니다. Čurn은 실행 전에 최종 비용을 알기 어려워 기존 청구 체계를 에이전트 결제 표준에 맞추는 작업이 아직 끝나지 않았다고 말했습니다.", "link": {"label": "12:14부터", "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y&t=734s"}}, {"title": "사용자가 예산을 지정하는 순간을 지켜봅니다.", "text": "진행진과 Čurn은 Claude나 ChatGPT에서 대화당 5달러처럼 예산을 설정하는 기능을 상용화의 신호로 상상했습니다. 앞서 진행자는 여러 서비스에 통하는 API 키 하나면 충분하지 않느냐고 물었습니다. 유료 도구를 골라 결제할 권한까지 필요한 작업이 얼마나 늘어날지가 두 모델을 가르는 질문입니다.", "link": {"label": "11:19부터", "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y&t=679s"}}], "sources": [{"label": "에피소드", "url": "https://latent.space/p/apify/"}, {"label": "타임스탬프 대본(VTT)", "url": "https://rss.beehiiv.com/podcasts/transcriptions/01a2562d-0930-7aa6-b006-3d65b7129f3b.vtt"}, {"label": "YouTube 전체 영상", "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y"}, {"label": "지갑 논의 23:47", "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y&t=1427s"}]}, "person": {"name": "Greg Brockman", "handle": "@gdb", "role": "OpenAI 공동창업자", "issueId": "mazda-astra", "tweet": {"text": "Astra로 마쓰다의 자동차 설계를 다시 생각하고 있습니다. 흥미로운 결과가 나왔는데, 예를 들어 기존 양산 패널보다 국소 압력 손실이 12.8% 낮았습니다.", "original": "helping Mazda rethink automotive design with Astra, with intriguing results — e.g. 12.8% lower local pressure deficit than the production panel", "date": "12월 10일 02:38 KST", "url": "https://nitter.tiekoetter.is/gdb/status/2130718761158357054"}, "impact": "Brockman이 소개한 12.8%는 앞부분 패널 하나의 지표입니다. 차량 전체를 돌려 보니 뒤쪽 저항이 늘어 효과가 뒤집혔습니다. 이 차이가 설계안을 빠르게 만드는 능력과 차량 전체 성능을 검증하는 능력을 따로 봐야 하는 이유입니다.", "bio": [{"when": "2015년", "what": "OpenAI 출범 당시 초대 CTO로 소개됐습니다."}], "sources": [{"label": "OpenAI 창립 발표", "url": "https://openai.com/index/introducing-openai/"}]}};
 const ISSUES = EDITION.issues;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -661,7 +669,8 @@ function runCurrents() {
 function renderNav() {
   const chips = $('#nav-chips');
   ISSUES.forEach((iss, i) => chips.appendChild(el('a', { class: 'nav-chip', href: '#' + iss.id, 'data-target': iss.id, title: iss.short }, `<b>${i + 1}</b><span>${iss.short}</span>`)));
-  if (EDITION.person) chips.appendChild(el('a', { class: 'nav-chip', href: '#person', 'data-target': 'person', title: 'Person of the Day' }, `<b>P</b><span>Person of the Day</span>`));
+  if (EDITION.appendix) chips.appendChild(el('a', { class: 'nav-chip', href: '#appendix', 'data-target': 'appendix', title: '팟캐스트 부록' }, '<span>팟캐스트 부록</span>'));
+  if (EDITION.person) chips.appendChild(el('a', { class: 'nav-chip', href: '#person', 'data-target': 'person', title: '오늘의 인물' }, `<b>P</b><span>오늘의 인물</span>`));
   const nav = $('#nav'), bar = $('#nav-progress'), cover = $('#top');
   const onScroll = () => {
     nav.classList.toggle('is-on', scrollY > cover.offsetHeight - 60);
@@ -682,6 +691,7 @@ function renderNav() {
     });
   }, { rootMargin: '-30% 0px -65% 0px' });
   ISSUES.forEach(i => io.observe(document.getElementById(i.id)));
+  if (EDITION.appendix) io.observe($('#appendix'));
   if (EDITION.person) io.observe($('#person'));
 }
 
@@ -785,7 +795,7 @@ function renderMap() {
    ===================================================================== */
 function hbarChart(cfg) {
   const box = reveal(el('div', { class: 'chart-box' }));
-  box.innerHTML = `<h3 class="block-title">${cfg.title}</h3><p class="block-sub">${cfg.sub || ''}</p>`;
+  box.innerHTML = `<h4 class="block-title">${cfg.title}</h4>${cfg.sub ? `<p class="block-sub">${cfg.sub}</p>` : ''}`;
   const ul = el('ul', { class: 'hbar' });
   cfg.rows.forEach((r, i) => {
     const li = el('li');
@@ -793,8 +803,8 @@ function hbarChart(cfg) {
     li.innerHTML = `<span class="lbl">${r.label}</span>`;
     const track = el('span', { class: 'track' });
     const bar = el('span', { class: 'bar' + (r.hl ? ' hl' : ''), style: `--i:${i}`, tabindex: '0', 'aria-label': `${r.label} ${valTxt}` });
-    bar.style.width = `max(3px, calc(${(r.value / cfg.max) * 100}% - 60px))`;
-    bindTip(bar, () => `<b>${r.label}</b>${valTxt}`);
+    bar.style.width = `max(2px, calc((100% - 64px) * ${r.value / cfg.max}))`;
+    bindTip(bar, () => `<b>${r.label}</b>${valTxt}${r.detail ? ` · ${r.detail}` : ''}`);
     track.appendChild(bar);
     track.appendChild(el('span', { class: 'val' }, valTxt));
     li.appendChild(track);
@@ -885,6 +895,21 @@ function lineChart(cfg) {
 
 const chartOf = cfg => cfg.type === 'line' ? lineChart(cfg) : hbarChart(cfg);
 
+function selectableChart(charts) {
+  const block = el('div');
+  const label = el('label', { class: 'chart-select' }, '비교 지표');
+  const select = el('select');
+  charts.forEach((chart, i) => select.appendChild(el('option', { value: i }, chart.title)));
+  label.appendChild(select);
+  block.appendChild(label);
+  const panel = el('div', { 'aria-live': 'polite' });
+  const draw = () => { panel.replaceChildren(chartOf(charts[Number(select.value)])); };
+  select.addEventListener('change', draw);
+  block.appendChild(panel);
+  draw();
+  return block;
+}
+
 /* =====================================================================
    모델 성능 지표: Artificial Analysis Intelligence Index + Arena 점수
    ===================================================================== */
@@ -922,18 +947,17 @@ function scoresBlock(iss) {
 function quoteHTML(q, extra = '') {
   const st = STANCE[q.stance];
   return `<blockquote class="quote${extra}"><p>${q.text}</p>
-    <footer><span class="stance">${st.icon}${st.label}</span><b>${q.who}</b><span>${q.role}</span><span>${q.metric}</span>${q.url ? `<a href="${q.url}" target="_blank" rel="noopener">원문</a>` : ''}</footer></blockquote>`;
+    <footer><span class="stance">${st.icon}${st.label}</span><b>${q.who}</b><span>${q.role}</span>${q.url ? `<a href="${q.url}" target="_blank" rel="noopener">원문</a>` : ''}</footer></blockquote>`;
 }
-function voicesHTML(iss) {
+function voicesHTML(iss, sources) {
   const full = !iss.compact;
-  return SOURCES.map(s => {
+  return sources.map(s => {
     const v = iss.voices[s.key];
-    const subtitle = { x: '영향력 있는 의견과 토론', reddit: '커뮤니티 평판', hn: '원문 토론' }[s.key];
-    let h = `<div class="voice-col" style="--c:${s.color}"><h4>${s.name}<small>${subtitle}</small></h4>`;
+    let h = `<div class="voice-col" style="--c:${s.color}"><h4>${s.name}</h4>`;
     if (v.gist) h += `<p class="voice-gist">${v.gist}</p>`;
     if (v.debate) h += `<div class="debate"><strong>주된 토론</strong><ol>${v.debate.map(d => `<li>${d}</li>`).join('')}</ol></div>`;
     if (v.links?.length) h += '<p class="news-src">' + v.links.map(linkHTML).join('') + '</p>';
-    v.quotes.forEach((q, i) => { h += quoteHTML(q, full && i >= 2 ? ' more' : ''); });
+    v.quotes?.forEach((q, i) => { h += quoteHTML(q, full && i >= 2 ? ' more' : ''); });
     return h + '</div>';
   }).join('');
 }
@@ -978,30 +1002,51 @@ function renderIssue(iss, idx) {
   reveal(art.querySelector('.issue-kicker'));
   reveal(art.querySelector('.verdict'));
 
-  const vb = el('section', { class: 'block' });
-  vb.innerHTML = `<h3 class="block-title">업계의 목소리</h3><p class="block-sub">X의 공개 발표와 Reddit·Hacker News에서 확인한 반응입니다.</p>`;
-  const voices = el('div', { class: 'voices', tabindex: '0', 'aria-label': '출처별 의견' }, voicesHTML(iss));
-  vb.appendChild(voices);
-  vb.appendChild(el('p', { class: 'swipe-hint' }, '옆으로 넘기면 Reddit과 Hacker News 의견이 이어집니다.'));
-  if (voices.querySelector('.more')) {
-    const b = el('button', { class: 'text-btn more-btn', type: 'button', 'aria-expanded': 'false' }, '의견 더 보기');
-    b.addEventListener('click', () => {
-      const open = voices.classList.toggle('is-open');
-      b.setAttribute('aria-expanded', String(open));
-      b.textContent = open ? '의견 접기' : '의견 더 보기';
-    });
-    vb.appendChild(b);
+  const voiceSources = SOURCES.filter(({ key }) => {
+    const voice = iss.voices?.[key];
+    return voice?.gist || voice?.debate?.length || voice?.quotes?.length;
+  });
+  if (voiceSources.length) {
+    const multiple = voiceSources.length > 1;
+    const vb = el('section', { class: 'block' }, '<h3 class="block-title">업계의 목소리</h3>');
+    const voices = el('div', {
+      class: multiple ? 'voices voices--multiple' : 'voices',
+      style: `--voice-count:${voiceSources.length}`,
+      ...(multiple ? { tabindex: '0', 'aria-label': '출처별 의견' } : {})
+    }, voicesHTML(iss, voiceSources));
+    vb.appendChild(voices);
+    if (multiple) vb.appendChild(el('p', { class: 'swipe-hint' }, '옆으로 넘기면 다른 출처의 의견을 볼 수 있습니다.'));
+    if (voices.querySelector('.more')) {
+      const b = el('button', { class: 'text-btn more-btn', type: 'button', 'aria-expanded': 'false' }, '의견 더 보기');
+      b.addEventListener('click', () => {
+        const open = voices.classList.toggle('is-open');
+        b.setAttribute('aria-expanded', String(open));
+        b.textContent = open ? '의견 접기' : '의견 더 보기';
+      });
+      vb.appendChild(b);
+    }
+    art.appendChild(vb);
   }
-  art.appendChild(vb);
 
   if (iss.modelScores) art.appendChild(scoresBlock(iss));
 
   if (iss.charts && iss.charts.length) {
     const cb = el('section', { class: 'block' });
-    const grid = el('div', { class: 'charts' });
-    iss.charts.forEach(c => grid.appendChild(chartOf(c)));
-    cb.appendChild(grid);
+    cb.innerHTML = '<h3 class="block-title">수치로 보기</h3>';
+    cb.appendChild(iss.charts.length > 1 ? selectableChart(iss.charts) : chartOf(iss.charts[0]));
+    if (iss.chartSource) cb.appendChild(el('p', { class: 'news-src' }, linkHTML(iss.chartSource)));
     art.appendChild(cb);
+  }
+
+  if (iss.video) {
+    const v = iss.video;
+    const block = el('section', { class: 'block' }, `<h3 class="block-title">${v.title}</h3><p class="block-sub">${v.description}</p>`);
+    block.appendChild(el('iframe', {
+      class: 'video-embed', title: v.title, src: v.embed, loading: 'lazy',
+      referrerpolicy: 'strict-origin-when-cross-origin', allowfullscreen: ''
+    }));
+    block.appendChild(el('p', { class: 'news-src' }, linkHTML({ label: 'YouTube에서 보기', url: v.url })));
+    art.appendChild(block);
   }
 
   if (iss.paper) {
@@ -1018,8 +1063,20 @@ function renderIssue(iss, idx) {
 }
 
 /* =====================================================================
-   Person of the Day
+   팟캐스트 부록과 오늘의 인물
    ===================================================================== */
+function renderAppendix() {
+  const p = EDITION.appendix;
+  if (!p) return;
+  const sec = $('#appendix');
+  sec.hidden = false;
+  sec.innerHTML = `<h2 class="sec-title" id="appendix-title">팟캐스트 부록</h2>
+    <h3 class="block-title">${p.title}</h3>
+    <p class="block-sub">${p.byline}</p>
+    <ol class="appendix-list">${p.points.map(point => `<li><b>${point.title}</b> ${point.text} ${linkHTML(point.link)}</li>`).join('')}</ol>
+    <p class="news-src">${p.sources.map(linkHTML).join('')}</p>`;
+}
+
 function renderPerson() {
   const p = EDITION.person;
   if (!p) return;
@@ -1027,18 +1084,17 @@ function renderPerson() {
   sec.hidden = false;
   const rel = ISSUES.findIndex(i => i.id === p.issueId);
   sec.innerHTML = `<div class="wrap">
-    <h2 class="sec-title" id="person-title">Person of the Day</h2>
-    <p class="sec-sub">이번 호에서 X의 논의를 가장 크게 움직인 한 사람과 그 한마디입니다.</p>
+    <h2 class="sec-title" id="person-title">오늘의 인물</h2>
     <div class="person-grid">
       <div>
         <blockquote class="person-quote" data-reveal><p>${p.tweet.text}</p></blockquote>
         ${p.tweet.original ? `<p class="person-orig" lang="en">${p.tweet.original}</p>` : ''}
         <p class="person-meta">
-          <span>${p.tweet.date || ''}</span><span>${p.tweet.metric || ''}</span>
-          ${p.tweet.url ? `<a href="${p.tweet.url}" target="_blank" rel="noopener">X에서 원문 보기</a>` : ''}
+          <span>${p.tweet.date || ''}</span>
+          ${p.tweet.url ? `<a href="${p.tweet.url}" target="_blank" rel="noopener">발언 원문</a>` : ''}
           ${rel >= 0 ? `<a href="#${p.issueId}">관련 이슈: ${rel + 1}위 ${ISSUES[rel].short}</a>` : ''}
         </p>
-        <p class="person-impact"><b>왜 파급력이 컸나.</b> ${p.impact}</p>
+        <p class="person-impact"><b>주목한 이유</b> ${p.impact}</p>
       </div>
       <aside class="person-card">
         <h3 class="person-name">${p.name}</h3>
@@ -1059,6 +1115,7 @@ runCurrents();
 renderBoard();
 renderMap();
 ISSUES.forEach((iss, i) => $('#feed').appendChild(renderIssue(iss, i)));
+renderAppendix();
 renderPerson();
 renderNav();
 document.querySelectorAll('.overview [data-reveal]').forEach(n => revealIO.observe(n));
