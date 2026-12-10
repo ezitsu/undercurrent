@@ -59,5 +59,5 @@ For each candidate, record each account as having a relevant post, having no rel
 
 1. Use the date in Korea Standard Time and state the collection window. Verify news claims against linked primary sources whenever possible and attribute company-reported measurements.
 2. Use the latest `_src/YYYY-MM-DD.html` as the layout template. Write fresh Korean copy and link the observed discussions. Count only observed replies or comments and label the figures as a sample. Use Hacker News as the third source.
-3. Save the source as `_src/YYYY-MM-DD.html`, the rendered page as `YYYY-MM-DD.html`, and a matching 1200 × 630 share image as `YYYY-MM-DD.og.png`. Update `index.html` to match the new issue and verify the routes, source labels, image metadata, and closing person section.
+3. Save the source as `_src/YYYY-MM-DD.html` and the matching 1200 × 630 share image as `YYYY-MM-DD.og.png`. Run `python3 scripts/build_editions.py YYYY-MM-DD` to build the dated edition, update `index.html`, and refresh the footer links to editions published during the seven calendar days ending on the latest edition date. Verify the routes, archive links, source labels, image metadata, and closing person section.
 4. Commit and push when the user requests publication. Check that GitHub Pages serves the dated edition and the updated index.

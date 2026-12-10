@@ -360,6 +360,12 @@
   .colophon-in { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; }
   .colophon strong { font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
   .colophon p { margin: 0 0 4px; }
+  .edition-archive { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hair); }
+  .edition-archive h2 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .edition-archive ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .edition-archive a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 4px; color: var(--klein); font-weight: 700; text-decoration: none; }
+  .edition-archive a:hover { text-decoration: underline; }
+  .edition-archive a[aria-current] { border-color: var(--klein); background: var(--klein); color: white; }
 
   /* 툴팁 */
   .tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: #FFFFFF; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; max-width: 240px; opacity: 0; transition: opacity .1s; font-variant-numeric: tabular-nums; }
@@ -503,6 +509,10 @@
       <p>뉴스 출처: Latent Space, AI타임스, 조코딩 YouTube. 반응 출처: X, Reddit, GeekNews(Hacker News 의견 요약 포함). 논문: arXiv. 모델 성능 지표: Artificial Analysis, Arena.</p>
       <p>중요도는 파급 범위, 실무 관련성, 반응 규모를 합산한 100점 척도입니다. 반응 온도와 언급량은 확인한 표본을 바탕으로 한 추정값입니다.</p>
       <p>발행인 ezitsu</p>
+      <nav class="edition-archive" aria-labelledby="edition-archive-title">
+        <h2 id="edition-archive-title">최근 7일 발행본</h2>
+        <ul><li><a href="2026-12-10.html"><time datetime="2026-12-10">2026-12-10</time></a></li><li><a href="2026-12-09.html" aria-current="page"><time datetime="2026-12-09">2026-12-09</time></a></li></ul>
+      </nav>
     </div>
   </div>
 </footer>
