@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Undercurrent | 2026-12-10 Edition</title>
+<meta name="description" content="요청당 전력 사용량은 중앙값 0.33Wh, 평균 2.9Wh였습니다. 데이터센터 냉각과 발전에 쓰인 물도 따로 공개했습니다. 오늘의 이슈 4건과 현장 반응.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Undercurrent">
+<meta property="og:title" content="The Undercurrent | OpenAI, ChatGPT 요청당 전력·물 사용량 공개">
+<meta property="og:description" content="요청당 전력 사용량은 중앙값 0.33Wh, 평균 2.9Wh였습니다. 데이터센터 냉각과 발전에 쓰인 물도 따로 공개했습니다. 오늘의 이슈 4건과 현장 반응.">
+<meta property="og:image" content="__OG_BASE__og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F4F7;
+    --surface: #FFFFFF;
+    --ink: #000000;
+    --ink-2: #4A4E5C;
+    --hair: #DADDE4;
+    --klein: #1D2BE0;
+    --klein-deep: #1420B4;
+    --klein-lite: #4F5CFF;
+    --signal: #FFE14A;
+    /* 출처 정체성 (검증 완료: 3색 all-pairs) */
+    --x: #6A3CE0;
+    --reddit: #F2561D;
+    --hn: #00A383;
+    /* 반응 온도 (발산형: 파랑 ↔ 빨강, 회색 중립) */
+    --pos: #2370CD;
+    --neu: #C9CCD4;
+    --neg: #DC3C3D;
+    /* 순서형 램프 */
+    --ord-1: #84B9F3;
+    --ord-2: #2370CD;
+    --ord-3: #0E3D7E;
+    --display: "Hahmlet", "Noto Serif KR", serif;
+    --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--klein); outline-offset: 3px; }
+  .cover :focus-visible, .person :focus-visible { outline-color: var(--signal); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+  .cover .wrap { max-width: 1480px; }
+
+  /* ================= 표지 ================= */
+  .cover {
+    background: var(--klein);
+    color: #FFFFFF;
+    padding: 22px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 24px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  .cover-top strong { font-family: var(--display); font-weight: 700; font-size: 19px; }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 900;
+    line-height: .86;
+    letter-spacing: -0.045em;
+    margin: 18px 0 0;
+    font-size: 120px; /* JS가 화면 폭에 꼭 맞게 다시 잡는다 */
+    white-space: nowrap;
+  }
+  .wordmark span { display: inline-block; }
+  .tagline { margin: 18px 0 0; font-size: 18px; max-width: 34em; color: #DADDFF; }
+  .currents { display: block; width: 100%; height: clamp(90px, 13vw, 170px); margin-top: 10px; }
+  .cover-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    padding-top: 8px;
+    padding-bottom: clamp(36px, 6vw, 72px);
+    align-items: start;
+  }
+  .cover-lead { text-decoration: none; display: block; }
+  .cover-flag {
+    display: inline-block;
+    background: var(--signal);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .cover-title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(34px, 5.2vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  .cover-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .cover-title .w > span { display: inline-block; }
+  .cover-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; margin: 18px 0 0; max-width: 30em; color: #E6E8FF; }
+  .cover-go {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 22px; font-weight: 700; font-size: 16px;
+    border-bottom: 2px solid var(--signal); padding-bottom: 3px;
+  }
+  .cover-go svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+  .cover-lead:hover .cover-go svg { transform: translateY(4px); }
+  .cover-lines { list-style: none; margin: 0; padding: 0; border-top: 2px solid #FFFFFF; }
+  .cover-lines a {
+    display: grid; grid-template-columns: 44px 1fr; align-items: baseline; gap: 8px;
+    padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.28);
+    text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.4;
+    transition: padding-left .25s var(--ease), color .2s;
+  }
+  .cover-lines a:hover { padding-left: 8px; color: var(--signal); }
+  .cover-lines b { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--signal); }
+  .cover-lines small { display: block; font-weight: 400; font-size: 13px; color: #C7CBFF; }
+
+  /* ================= 고정 내비게이션 ================= */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(243, 244, 247, .92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--ink);
+    transform: translateY(-110%);
+    transition: transform .35s var(--ease);
+  }
+  .nav.is-on { transform: none; }
+  .nav-in { display: flex; align-items: center; gap: 16px; height: 52px; }
+  .nav-mark { font-family: var(--display); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+  .nav-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; padding: 4px 2px; }
+  .nav-chips::-webkit-scrollbar { display: none; }
+  .nav-chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+    height: 34px; min-width: 34px; padding: 0 11px; justify-content: center;
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: background .2s, color .2s;
+  }
+  .nav-chip b { font-family: var(--display); font-weight: 900; font-size: 16px; }
+  .nav-chip span { display: none; }
+  .nav-chip.is-current { background: var(--ink); color: var(--signal); }
+  .nav-chip.is-current span { display: inline; color: #FFFFFF; }
+  .nav-chip:hover { background: var(--signal); color: var(--ink); }
+  .nav-chip:hover span { color: var(--ink); }
+  .nav-progress { position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: var(--klein); transform-origin: left; transform: scaleX(0); }
+
+  /* ================= 판 읽기 (개요) ================= */
+  .overview { padding-top: clamp(36px, 6vw, 72px); padding-bottom: clamp(28px, 4vw, 48px); }
+  .overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .sec-title { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+  .sec-sub { margin: 8px 0 18px; font-size: 15px; color: var(--ink-2); max-width: 34em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .board-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .board-row {
+    display: grid; grid-template-columns: 46px 1fr; gap: 3px 10px;
+    padding: 12px 8px 12px 4px; border-bottom: 1px solid var(--hair);
+    text-decoration: none; transition: background .15s, padding-left .25s var(--ease);
+  }
+  .board-row:hover { background: var(--signal); padding-left: 12px; }
+  .board-rank { grid-row: span 2; font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; }
+  .board-title { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .board-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .stack { display: flex; gap: 2px; height: 10px; flex: 0 0 auto; }
+  .stack > span { display: block; height: 100%; }
+  .stack > span:first-child { border-radius: 4px 0 0 4px; }
+  .stack > span:last-child { border-radius: 0 4px 4px 0; }
+  .board-total { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .board-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+  .text-btn { font: inherit; font-weight: 600; color: var(--klein); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); }
+  .data-table th, .data-table td { padding: 8px 4px; border-bottom: 1px solid var(--hair); text-align: right; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table th { font-weight: 600; color: var(--ink-2); }
+  .map-box { background: var(--surface); padding: 18px 18px 10px; }
+  .map-box svg { display: block; width: 100%; overflow: visible; }
+  .map-dot { cursor: pointer; }
+  .map-dot circle { transition: r .2s var(--ease), fill .2s; }
+  .map-dot:hover circle, .map-dot:focus circle { fill: var(--ink); }
+  .map-dot:focus { outline: none; }
+
+  /* ================= 이슈 ================= */
+  .feed { padding-bottom: 40px; }
+  .issue { border-top: 8px solid var(--ink); padding: clamp(22px, 3vw, 36px) 0 clamp(48px, 7vw, 96px); scroll-margin-top: 52px; }
+  .issue-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: start; }
+  .issue-num {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(120px, 17vw, 240px); line-height: .78; letter-spacing: -0.06em;
+    color: var(--klein); min-width: .62em;
+  }
+  .issue-kicker { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 15px; margin-bottom: 12px; }
+  .chip { display: inline-block; padding: 2px 12px; background: var(--ink); color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .stat b { font-family: var(--display); font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .issue h2 {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(28px, 4vw, 54px); line-height: 1.14; letter-spacing: -0.035em;
+    margin: 0; max-width: 17em;
+  }
+  .lead-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5; margin: 14px 0 0; max-width: 32em; color: var(--ink-2); }
+  .verdict {
+    margin: clamp(22px, 3vw, 36px) 0 0;
+    background: var(--signal);
+    padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.8vw, 36px);
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 22px; align-items: baseline;
+  }
+  .verdict-tag { font-weight: 700; font-size: 14px; background: var(--ink); color: var(--signal); padding: 3px 10px; white-space: nowrap; }
+  .verdict p { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.42; letter-spacing: -0.02em; }
+  .issue-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(22px, 3vw, 34px); align-items: start; }
+  .news { margin: 0; }
+  .news-src { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .news-src a { font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
+  .news-src a:hover { color: var(--klein); }
+  .block-title { font-family: var(--display); font-weight: 700; font-size: 21px; margin: 0 0 4px; line-height: 1.3; letter-spacing: -0.02em; }
+  .block-sub { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+  .block { margin-top: clamp(30px, 4vw, 48px); }
+
+  /* 반응 온도 */
+  .temp-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .temp-name { font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .temp-name i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .temp-bar { display: flex; gap: 2px; height: 28px; }
+  .temp-none { font-size: 13px; color: var(--ink-2); height: 28px; display: flex; align-items: center; padding-left: 10px; border: 1px dashed #B4B8C4; border-radius: 4px; }
+  .temp-bar > span { display: flex; align-items: center; font-size: 12px; font-weight: 600; padding: 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+  .temp-bar > span:first-child { border-radius: 4px 0 0 4px; }
+  .temp-bar > span:last-child { border-radius: 0 4px 4px 0; justify-content: flex-end; }
+  .temp-bar .pos { background: var(--pos); color: #FFFFFF; }
+  .temp-bar .neu { background: var(--neu); color: var(--ink); justify-content: center; }
+  .temp-bar .neg { background: var(--neg); color: #FFFFFF; }
+
+  /* 업계의 목소리 */
+  .voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .voice-col { background: var(--surface); border-top: 6px solid var(--c); padding: 16px 18px 6px; }
+  .voice-col h4 { margin: 0 0 4px; font-family: var(--display); font-size: 22px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .voice-col h4 small { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .voice-gist { margin: 0 0 14px; font-size: 15px; color: var(--ink-2); }
+  .voice-gist b { color: var(--ink); }
+  .quote { margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid var(--hair); }
+  .quote:last-child { border-bottom: 0; }
+  .quote p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
+  .quote footer { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+  .quote footer b { color: var(--ink); font-weight: 600; }
+  .quote footer a { color: var(--klein); font-weight: 600; }
+  .stance { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ink); }
+  .stance svg { width: 14px; height: 14px; }
+  .debate { margin: 0 0 16px; padding: 12px 14px; background: var(--paper); }
+  .debate strong { display: block; font-size: 13px; margin-bottom: 4px; }
+  .debate ol { margin: 0; padding-left: 18px; font-size: 14px; }
+  .debate li { margin: 3px 0; }
+  .more { display: none; }
+  .voices.is-open .more { display: block; }
+  .more-btn { margin-top: 10px; }
+  .swipe-hint { display: none; font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 차트 */
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .charts:has(> :only-child) { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+  .chart-box { min-width: 0; }
+  .chart-svg { display: block; width: 100%; overflow: visible; }
+  .hbar { margin: 0; padding: 0; list-style: none; }
+  .hbar li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .hbar .lbl { line-height: 1.3; }
+  .hbar .track { display: flex; align-items: center; gap: 8px; }
+  .hbar .bar { height: 18px; border-radius: 0 4px 4px 0; background: #B9BDC9; cursor: default; transform-origin: left; }
+  .hbar .bar.hl { background: var(--klein); }
+  .hbar .val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 모델 성능 지표 */
+  .scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .score-card { background: var(--surface); padding: 18px 20px 16px; border-top: 6px solid var(--klein); }
+  .score-card h4 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .score-fig { font-family: var(--display); font-weight: 900; font-size: clamp(54px, 7vw, 84px); line-height: 1; letter-spacing: -0.04em; margin: 6px 0 2px; color: var(--klein); }
+  .score-fig.is-pending { font-size: 26px; line-height: 1.3; color: var(--ink-2); letter-spacing: -0.02em; margin: 14px 0 8px; }
+  .score-note { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
+  .strip { list-style: none; margin: 0; padding: 0; }
+  .strip li { display: grid; grid-template-columns: 128px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
+  .strip .rail { position: relative; height: 16px; }
+  .strip .rail::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--hair); }
+  .strip .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #B9BDC9; box-shadow: 0 0 0 2px var(--surface); cursor: default; }
+  .strip .hl .dot { background: var(--klein); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  .strip .hl { font-weight: 700; }
+  .strip .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 논문 펼치기 */
+  .paper { border: 2px solid var(--ink); background: var(--surface); }
+  .paper summary { list-style: none; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; transition: background .2s; }
+  .paper summary:hover { background: var(--signal); }
+  .paper summary::-webkit-details-marker { display: none; }
+  .paper-badge { font-family: var(--display); font-weight: 900; font-size: 15px; background: var(--ink); color: var(--signal); padding: 4px 10px; white-space: nowrap; }
+  .paper-title { font-weight: 700; font-size: 16px; line-height: 1.35; }
+  .paper-title small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .paper-toggle { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 20px; font-weight: 700; line-height: 1; transition: transform .3s var(--ease), background .2s; }
+  .paper[open] .paper-toggle { transform: rotate(45deg); background: var(--signal); }
+  .paper[open] summary { border-bottom: 2px solid var(--ink); }
+  .paper-body { padding: 20px 20px 24px; }
+  .paper-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; }
+  .paper-body h5 { font-size: 15px; margin: 0 0 6px; }
+  .paper-body ul { margin: 0; padding-left: 18px; font-size: 16px; }
+  .paper-body li { margin: 4px 0; }
+  .why { margin: 14px 0 0; padding: 12px 14px; background: var(--signal); font-size: 15px; font-weight: 500; }
+  .paper-link { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 짧은 형태(하위 이슈) */
+  .issue--compact .issue-num { font-size: clamp(88px, 11vw, 150px); }
+  .issue--compact h2 { font-size: clamp(24px, 3vw, 38px); }
+
+  /* ================= Person of the Day ================= */
+  .person { background: var(--ink); color: #FFFFFF; padding: clamp(40px, 7vw, 96px) 0; scroll-margin-top: 52px; }
+  .person .sec-title { color: var(--signal); }
+  .person .sec-sub { color: #B9BDC9; }
+  .person-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-top: clamp(18px, 3vw, 32px); align-items: start; }
+  .person-quote { margin: 0; position: relative; }
+  .person-quote::before { content: "\201C"; font-family: var(--display); font-weight: 900; font-size: clamp(120px, 16vw, 220px); line-height: .6; color: var(--klein-lite); display: block; height: .42em; }
+  .person-quote p { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.3vw, 44px); line-height: 1.32; letter-spacing: -0.03em; margin: 0; }
+  .person-orig { margin: 16px 0 0; font-size: 15px; color: #B9BDC9; max-width: 40em; font-style: italic; }
+  .person-meta { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: #B9BDC9; align-items: center; }
+  .person-meta a { color: var(--signal); font-weight: 700; text-underline-offset: 3px; }
+  .person-impact { margin: 22px 0 0; padding: 14px 16px; border-left: 4px solid var(--signal); background: rgba(255,255,255,.07); font-size: 16px; }
+  .person-impact b { color: var(--signal); }
+  .person-card { border-top: 6px solid var(--signal); padding-top: 16px; }
+  .person-name { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+  .person-handle { margin: 4px 0 0; font-size: 15px; color: var(--signal); font-weight: 600; }
+  .person-role { margin: 10px 0 0; font-size: 16px; }
+  .bio { list-style: none; margin: 20px 0 0; padding: 0; }
+  .bio li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.22); font-size: 15px; line-height: 1.5; }
+  .bio b { white-space: nowrap; font-family: var(--display); font-weight: 700; color: var(--signal); font-variant-numeric: tabular-nums; }
+  .bio-src { margin: 14px 0 0; font-size: 12px; color: #9498A6; }
+  .bio-src a { color: #D5D8E2; }
+
+  /* ================= 콜로폰 ================= */
+  .colophon { padding: 28px 0 56px; font-size: 14px; color: var(--ink-2); }
+  .colophon-in { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; }
+  .colophon strong { font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+  .colophon p { margin: 0 0 4px; }
+
+  /* 툴팁 */
+  .tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: #FFFFFF; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; max-width: 240px; opacity: 0; transition: opacity .1s; font-variant-numeric: tabular-nums; }
+  .tip.is-on { opacity: 1; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip .row { display: flex; align-items: center; gap: 6px; }
+  .tip .row i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  /* ================= 움직임 (원하지 않는 사용자는 꺼짐) ================= */
+  @media (prefers-reduced-motion: no-preference) {
+    /* 표지: 한 번의 등장 연출 */
+    .cover-title .w > span { transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 45ms + 250ms); }
+    .is-ready .cover-title .w > span { transform: none; }
+    .wordmark span { opacity: 0; transform: translateY(18%); transition: opacity .8s, transform .9s var(--ease); }
+    .wordmark span + span { transition-delay: .12s; }
+    .is-ready .wordmark span { opacity: 1; transform: none; }
+    .cover-lines li { opacity: 0; transform: translateX(14px); transition: opacity .6s, transform .7s var(--ease); transition-delay: calc(var(--i) * 70ms + 700ms); }
+    .is-ready .cover-lines li { opacity: 1; transform: none; }
+    /* 스크롤로 들어올 때: 데이터가 그려진다 */
+    [data-reveal] .stack, [data-reveal] .temp-bar { clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .stack, [data-reveal].in .temp-bar { clip-path: inset(0); }
+    [data-reveal] .hbar .bar { transform: scaleX(0); transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .hbar .bar { transform: none; }
+    [data-reveal] .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s var(--ease); }
+    [data-reveal].in .ln { stroke-dashoffset: 0; }
+    [data-reveal] .end, [data-reveal] .strip .dot { opacity: 0; transition: opacity .5s 1s; }
+    [data-reveal] .strip .dot { transform: scale(.2); transition: opacity .4s, transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 80ms + 150ms); }
+    [data-reveal].in .end, [data-reveal].in .strip .dot { opacity: 1; transform: none; }
+    [data-reveal] .map-dot { opacity: 0; transition: opacity .5s; transition-delay: calc(var(--i, 0) * 110ms + 200ms); }
+    [data-reveal].in .map-dot { opacity: 1; }
+    .issue-num[data-reveal] { transform: translateY(24px); opacity: 0; transition: transform .9s var(--ease), opacity .6s; }
+    .issue-num[data-reveal].in { transform: none; opacity: 1; }
+    .verdict[data-reveal] { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--ease); }
+    .verdict[data-reveal].in { clip-path: inset(0); }
+    .person-quote[data-reveal] p { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .9s var(--ease); }
+    .person-quote[data-reveal].in p { opacity: 1; transform: none; }
+    .paper[open] .paper-body { animation: unfold .35s var(--ease); }
+    @keyframes unfold { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav { transition: none; } }
+
+  /* ================= 반응형 ================= */
+  @media (max-width: 900px) {
+    .cover-main, .overview-grid, .issue-main, .person-grid, .paper-grid { grid-template-columns: minmax(0, 1fr); }
+    .charts, .scores { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wordmark { white-space: normal; }
+    .wordmark span { display: block; }
+    .issue-head { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .issue-num { font-size: 112px; }
+    .issue--compact .issue-num { font-size: 84px; }
+    .verdict { grid-template-columns: minmax(0, 1fr); }
+    .verdict-tag { justify-self: start; }
+    /* 의견: 옆으로 넘기는 카드 */
+    .voices { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
+    .voices::-webkit-scrollbar { display: none; }
+    .voice-col { flex: 0 0 86%; scroll-snap-align: center; }
+    .swipe-hint { display: block; }
+    .hbar li { grid-template-columns: 112px 1fr; }
+    .strip li { grid-template-columns: 104px 1fr 44px; }
+    .temp-row { grid-template-columns: 82px 1fr; }
+    .colophon-in { grid-template-columns: 1fr; }
+    .nav-mark { font-size: 16px; }
+    .nav-chips { justify-content: flex-start; }
+    .nav-chip.is-current span { display: none; }
+    .paper summary { grid-template-columns: 1fr auto; }
+    .paper-badge { justify-self: start; grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="이슈 바로가기">
+  <div class="wrap nav-in">
+    <a class="nav-mark" href="#top">The Undercurrent</a>
+    <div class="nav-chips" id="nav-chips"></div>
+  </div>
+  <div class="nav-progress" id="nav-progress"></div>
+</nav>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <div class="cover-top">
+      <strong id="ed-date"></strong>
+      <span><span id="ed-day"></span>, <span id="ed-count"></span>, 발행인 ezitsu</span>
+    </div>
+    <h1 class="wordmark" id="wordmark"><span>The</span> <span>Undercurrent</span></h1>
+    <p class="tagline">뉴스 다음에 오는 것, 업계의 진짜 반응. 매일 아침 읽는 AI 동향 브리핑입니다.</p>
+  </div>
+  <svg class="currents" id="currents" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#1420B4"/><path fill="#4F5CFF"/><path fill="#FFFFFF"/><path fill="#FFE14A"/>
+  </svg>
+  <div class="wrap cover-main">
+    <a class="cover-lead" id="cover-lead" href="#">
+      <span class="cover-flag">오늘의 1위</span>
+      <p class="cover-title" id="cover-title"></p>
+      <p class="cover-sub" id="cover-sub"></p>
+      <span class="cover-go">현장 반응 읽기
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+    <ol class="cover-lines" id="cover-lines" start="2"></ol>
+  </div>
+</header>
+
+<section class="overview wrap" aria-label="오늘의 개요">
+  <div class="overview-grid">
+    <div data-reveal>
+      <h2 class="sec-title">Today's Rundown</h2>
+      <p class="sec-sub">중요도 순으로 확인한 게시물의 출처별 답글·댓글 수를 표시합니다. 막대를 누르면 해당 이슈로 이동합니다.</p>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--x)"></i>X</span>
+        <span><i style="background:var(--reddit)"></i>Reddit</span>
+        <span><i style="background:var(--hn)"></i>Hacker News</span>
+      </div>
+      <ol class="board-list" id="board-list"></ol>
+      <div id="board-table" hidden></div>
+      <div class="board-foot">
+        <span id="ed-window"></span>
+        <button class="text-btn" type="button" id="board-toggle" aria-expanded="false" aria-controls="board-table">표로 보기</button>
+      </div>
+    </div>
+    <div data-reveal>
+      <h2 class="sec-title">Loud vs. Important</h2>
+      <p class="sec-sub">많이 언급된다고 중요한 것은 아닙니다. 위쪽일수록 중요하고, 오른쪽일수록 시끄러운 이슈입니다.</p>
+      <div class="map-box" id="map"></div>
+    </div>
+  </div>
+</section>
+
+<main class="feed wrap" id="feed"></main>
+
+<section class="person" id="person" hidden aria-labelledby="person-title"></section>
+
+<footer class="colophon">
+  <div class="wrap colophon-in">
+    <strong>The Undercurrent</strong>
+    <div>
+      <p>뉴스 출처는 각 기사에 표시했습니다. X는 Nitter 공개 타임라인, Reddit은 Redlib 공개 게시물 목록, Hacker News는 원문 토론을 확인했습니다.</p>
+      <p>중요도는 파급 범위, 실무 관련성, 반응 규모를 합산한 100점 척도입니다. 반응 수는 표본에 표시된 답글과 댓글을 확인 시점에 합산했습니다. 0은 확인한 표본이 없음을 뜻할 수 있습니다.</p>
+      <p>발행인 ezitsu<!--__ARCHIVE__--></p>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   데이터: 이번 호 (build_edition.py 가 채워 넣는다)
+   ===================================================================== */
+const SOURCES = [
+  { key: 'x', name: 'X', color: 'var(--x)' },
+  { key: 'reddit', name: 'Reddit', color: 'var(--reddit)' },
+  { key: 'hn', name: 'Hacker News', color: 'var(--hn)' },
+];
+const EDITION = {"date": "2026-12-10", "window": "12월 10일 13시대(KST) 확인. 반응 수는 표본 게시물의 X 답글과 Reddit·Hacker News 댓글 합계입니다.", "issues": [{"id": "ai-energy", "short": "ChatGPT 전력·물 사용량 공개", "category": "인프라", "score": 93, "title": "OpenAI, ChatGPT 요청당 전력·물 사용량 공개", "leadSub": "요청당 전력 사용량은 중앙값 0.33Wh, 평균 2.9Wh였습니다. 데이터센터 냉각과 발전에 쓰인 물도 따로 공개했습니다.", "verdict": "일상적인 요청의 크기는 중앙값으로, 전체 소비 규모를 추정할 때는 평균과 요청 건수로 봐야 합니다.", "news": "OpenAI가 ChatGPT와 Codex 요청의 전력·물 사용량과 온실가스 배출 추정치를 공개했습니다. 전력은 요청당 중앙값 0.33Wh, 평균 2.9Wh였습니다. 데이터센터 현장의 물 소비는 중앙값 0.002mL, 평균 0.97mL였고, 미국 사업장에서 발전에 쓰인 물의 소비는 중앙값 0.91mL, 평균 11mL였습니다. 회사는 소수의 오래 걸리는 작업이 평균 전력을 끌어올린다고 설명했습니다. 발표의 대표 수치에는 모델 훈련, API 트래픽, 데이터센터 건설, 칩 제조가 빠져 있습니다.", "sources": [{"label": "OpenAI 보고서", "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"}], "mentions": {"x": 877, "reddit": 14, "hn": 237}, "voices": {"x": {"gist": "OpenAI의 보고서 발표 글에 답글 877개가 표시됐습니다. 답글 내용은 집계하지 않았습니다.", "quotes": [], "links": [{"label": "발표 글", "url": "https://nitter.tiekoetter.is/OpenAI/status/2130769873542205743#m"}]}, "reddit": {"gist": "r/singularity에 보고서를 공유한 글에 댓글 14개가 표시됐습니다.", "quotes": [], "links": [{"label": "r/singularity 게시물 목록", "url": "https://safereddit.com/r/singularity/"}]}, "hn": {"gist": "토론에서는 전력망의 평균 발전 구성을 적용할지, 추가 수요에 대응하는 발전원을 기준으로 추정할지가 쟁점이었습니다. 두 방식은 발전에 따른 간접 물 소비 추정치를 다르게 만듭니다.", "quotes": [], "links": [{"label": "Hacker News 토론", "url": "https://news.ycombinator.com/item?id=50828791"}, {"label": "전력망 산정 방식에 관한 댓글", "url": "https://news.ycombinator.com/item?id=50828996"}]}}}, {"id": "mazda-astra", "short": "마쓰다, AI 에이전트로 공력 설계", "category": "응용", "score": 84, "title": "마쓰다와 OpenAI, 시뮬레이션에서 CX-5 공기저항 9.3% 감소", "leadSub": "차 앞부분만 개선했을 때는 차량 전체의 공기저항이 오히려 늘었습니다. 이후 팀을 나눠 차량 전체를 최적화했습니다.", "verdict": "설계안을 많이 만드는 능력만큼 어떤 설계안을 정밀 시뮬레이션으로 검증할지 결정하는 일이 중요해졌습니다.", "news": "OpenAI와 마쓰다는 Codex의 Astra로 자동차 부품과 공력 설계를 탐색했습니다. 그릴과 보닛 사이 패널만 고쳤을 때 앞부분의 흐름은 개선됐지만 차량 전체 저항은 증가했습니다. 에이전트들이 스포일러와 뒤쪽 모서리 변경을 앞부분·바퀴 주변 변경과 조합한 뒤 수행한 OpenFOAM 시뮬레이션에서는 기준 CX-5 대비 저항이 9.3% 낮게 추정됐습니다. 별도 실험에서는 시뮬레이션을 근사하는 모델을 써 네 시간 동안 설계 시도 1,200건 이상을 탐색했습니다.", "sources": [{"label": "OpenAI·마쓰다 연구", "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"}], "mentions": {"x": 409, "reddit": 38, "hn": 0}, "voices": {"x": {"gist": "OpenAI의 공동 연구 발표 글에 답글 409개가 표시됐습니다.", "quotes": [], "links": [{"label": "발표 글", "url": "https://nitter.tiekoetter.is/OpenAI/status/2130698932653363576#m"}]}, "reddit": {"gist": "r/singularity의 두 글은 공력 개선 수치와 별도 벤치마크에서 내부 모델이 Astra를 앞선 결과를 각각 소개했습니다. 두 글의 표시 댓글은 24개와 14개였습니다.", "quotes": [], "links": [{"label": "r/singularity 게시물 목록", "url": "https://safereddit.com/r/singularity/"}]}, "hn": {"gist": "이번에 확인한 범위에서 관련 반응을 찾지 못했습니다.", "quotes": [], "links": []}}}, {"id": "ideogram-dev", "short": "Ideogram 4.6 Dev 가중치 공개", "category": "모델", "score": 79, "title": "Ideogram, 이미지 생성·편집 모델 4.6 Dev 가중치 공개", "leadSub": "90억 파라미터 모델이며, 가중치의 상업적 이용 허용 범위는 연매출 100만 달러 미만 기업입니다.", "verdict": "로컬 실행과 미세조정이 가능해졌고, 제품에 넣을 때는 가중치 라이선스가 적용됩니다.", "news": "Ideogram이 이미지 생성과 편집용 확산 모델 4.6 Dev를 Hugging Face에 공개했습니다. 개발사는 자연어와 JSON 입력을 지원한다고 발표했습니다. 모델 카드에는 Diffusers 실행 방법이 있고, 코드에는 Apache 2.0, 가중치에는 별도 라이선스가 적용됩니다. 가중치 라이선스는 비상업적 이용과 연매출 100만 달러 미만 기업의 상업적 이용을 허용합니다.", "sources": [{"label": "Hugging Face 모델 카드", "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"}], "mentions": {"x": 211, "reddit": 22, "hn": 0}, "voices": {"x": {"gist": "Ideogram의 모델 공개 글에 답글 211개가 표시됐습니다.", "quotes": [], "links": [{"label": "발표 글", "url": "https://nitter.tiekoetter.is/ideogram_ai/status/2130708995627507861#m"}]}, "reddit": {"gist": "r/LocalLLaMA에 모델 카드가 공유됐고 댓글 22개가 표시됐습니다.", "quotes": [], "links": [{"label": "r/LocalLLaMA 게시물 목록", "url": "https://safereddit.com/r/LocalLLaMA/"}]}, "hn": {"gist": "이번에 확인한 범위에서 관련 반응을 찾지 못했습니다.", "quotes": [], "links": []}}}, {"id": "claude-explore", "short": "Claude, 팀용 아티팩트 탐색 출시", "category": "제품", "score": 75, "title": "Claude, 동료가 만든 아티팩트를 찾는 Explore 공개", "leadSub": "팀과 기업은 내부 공유물을 찾을 수 있고, 별도의 공개 페이지에서는 아티팩트 사례를 볼 수 있습니다.", "verdict": "발견과 재사용이 쉬워지면서 아티팩트를 서비스 밖에서도 편집하고 공유할 수 있는 형식에 관심이 모였습니다.", "news": "Anthropic이 Claude 웹과 데스크톱 앱에 Explore 베타를 도입했습니다. Team·Enterprise 사용자는 조직에서 공유한 대시보드나 계산기 같은 아티팩트를 탐색할 수 있습니다. 공개 페이지도 제공되며 EU와 영국에서는 공개 페이지를 사용할 수 없습니다. Enterprise에서 Explore는 기본적으로 꺼져 있습니다.", "sources": [{"label": "Anthropic 제품 공지", "url": "https://claude.com/resources/articles/explore-artifacts"}], "mentions": {"x": 0, "reddit": 0, "hn": 61}, "voices": {"x": {"gist": "이번에 확인한 범위에서 관련 반응을 찾지 못했습니다.", "quotes": [], "links": []}, "reddit": {"gist": "이번에 확인한 범위에서 관련 반응을 찾지 못했습니다.", "quotes": [], "links": []}, "hn": {"gist": "Hacker News에서는 아티팩트를 일반 파일처럼 내려받아 편집하고 공유할 수 있는 형식이 필요하다는 의견과, 상태를 문서 안에 담는 HTML 구현 사례가 나왔습니다.", "quotes": [], "links": [{"label": "Hacker News 토론", "url": "https://news.ycombinator.com/item?id=50829443"}, {"label": "파일 형식 제안 댓글", "url": "https://news.ycombinator.com/item?id=50832238"}]}}}]};
+const ISSUES = EDITION.issues;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =====================================================================
+   유틸
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, html = '') => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (html) n.innerHTML = html;
+  return n;
+};
+const num = v => v.toLocaleString('ko-KR');
+const kfmt = v => v >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, '') + '만' : v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, '') + '천' : String(v);
+const total = m => m.x + m.reddit + m.hn;
+/* 출처 링크: 문자열(링크 없음) 또는 {label, url} */
+const linkHTML = s => typeof s === 'string' ? `<span>${s}</span>` : `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`;
+
+const STANCE = {
+  pos: { label: '긍정', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="var(--pos)"/><path d="M4 7h6M7 4v6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  mid: { label: '회의', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="#8A8F9E"/><path d="M4.5 7h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  neg: { label: '부정', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="var(--neg)"/><path d="M4.8 4.8l4.4 4.4M9.2 4.8l-4.4 4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+};
+
+/* 툴팁 */
+const tip = $('#tip');
+function showTip(html, x, y) {
+  tip.innerHTML = html;
+  tip.classList.add('is-on');
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 14, top = y - h - 12;
+  if (left + w > window.innerWidth - 8) left = Math.max(8, x - w - 14);
+  if (top < 8) top = y + 16;
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+}
+function hideTip() { tip.classList.remove('is-on'); }
+function bindTip(node, htmlFn) {
+  node.addEventListener('pointermove', e => showTip(htmlFn(), e.clientX, e.clientY));
+  node.addEventListener('pointerleave', hideTip);
+  node.addEventListener('focus', () => { const r = node.getBoundingClientRect(); showTip(htmlFn(), r.left + r.width / 2, r.top); });
+  node.addEventListener('blur', hideTip);
+}
+
+/* 화면에 들어오면 .in 을 붙인다 (데이터가 그려지는 연출의 방아쇠) */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    if (e.target.matches('[data-count]')) countUp(e.target);
+    revealIO.unobserve(e.target);
+  });
+}, { rootMargin: '0px 0px -12% 0px' });
+const reveal = node => { node.setAttribute('data-reveal', ''); revealIO.observe(node); return node; };
+
+function countUp(node) {
+  const end = +node.dataset.count;
+  if (REDUCED) { node.textContent = num(end); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => {
+    const p = Math.min(1, (t - t0) / dur);
+    node.textContent = num(Math.round(end * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* =====================================================================
+   표지
+   ===================================================================== */
+function renderCover() {
+  const d = new Date(EDITION.date + 'T00:00:00');
+  const day = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  $('#ed-date').textContent = EDITION.date + ' Edition';
+  $('#ed-day').textContent = day + '요일 아침 발행';
+  $('#ed-count').textContent = '오늘의 이슈 ' + ISSUES.length + '건';
+  $('#ed-window').textContent = EDITION.window || '';
+
+  const lead = ISSUES[0];
+  $('#cover-lead').href = '#' + lead.id;
+  $('#cover-title').innerHTML = lead.title.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  $('#cover-sub').textContent = lead.leadSub || lead.verdict;
+  const lines = $('#cover-lines');
+  ISSUES.slice(1).forEach((iss, i) => {
+    lines.appendChild(el('li', { style: `--i:${i}` }, `<a href="#${iss.id}"><b>${i + 2}</b><span>${iss.short}<small>${iss.category}, 언급 ${kfmt(total(iss.mentions))}건</small></span></a>`));
+  });
+
+  // 워드마크를 화면 폭에 꼭 맞춘다
+  const wm = $('#wordmark');
+  const fit = () => {
+    const box = wm.parentElement.clientWidth - parseFloat(getComputedStyle(wm.parentElement).paddingLeft) * 2;
+    wm.style.fontSize = '100px';
+    const stacked = getComputedStyle(wm.firstElementChild).display === 'block';
+    const w = stacked ? Math.max(...[...wm.children].map(s => { s.style.display = 'inline-block'; const v = s.getBoundingClientRect().width; s.style.display = ''; return v; })) : (() => { wm.style.display = 'inline-block'; const v = wm.getBoundingClientRect().width; wm.style.display = ''; return v; })();
+    wm.style.fontSize = Math.min(260, Math.floor(100 * box / w * 0.985)) + 'px';
+  };
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); document.body.classList.add('is-ready'); });
+  setTimeout(() => document.body.classList.add('is-ready'), 1200);
+}
+
+/* 표지의 물결: 수면 아래로 흐르는 네 겹의 흐름 */
+function runCurrents() {
+  const svg = $('#currents');
+  const paths = [...svg.querySelectorAll('path')];
+  const W = 1000, H = 160, N = 90;
+  const layers = [
+    { base: 40, amp: 16, k: 0.9, sp: 0.00016, th: 150, ph: 0.0 },
+    { base: 58, amp: 20, k: 1.2, sp: -0.00022, th: 40, ph: 1.7 },
+    { base: 92, amp: 16, k: 1.5, sp: 0.00030, th: 16, ph: 3.1 },
+    { base: 118, amp: 13, k: 1.9, sp: -0.00038, th: 9, ph: 4.6 },
+  ];
+  const draw = t => {
+    layers.forEach((L, i) => {
+      const top = [], bot = [];
+      for (let n = 0; n <= N; n++) {
+        const x = n / N, px = x * W;
+        const y = L.base + L.amp * Math.sin(x * Math.PI * 2 * L.k + t * L.sp * 6.283 + L.ph) + L.amp * .35 * Math.sin(x * Math.PI * 2 * L.k * 1.7 - t * L.sp * 9 + L.ph * 2);
+        const th = i === 0 ? H : L.th * (0.65 + 0.35 * Math.sin(x * 6.283 * 0.8 + t * L.sp * 4 + L.ph));
+        top.push(`${px.toFixed(1)},${y.toFixed(1)}`);
+        bot.push(`${px.toFixed(1)},${(i === 0 ? H : y + Math.max(2, th)).toFixed(1)}`);
+      }
+      paths[i].setAttribute('d', 'M' + top.join('L') + 'L' + bot.reverse().join('L') + 'Z');
+    });
+  };
+  draw(0);
+  if (REDUCED) return;
+  let on = true;
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) requestAnimationFrame(loop); }).observe(svg);
+  const loop = t => { if (!on) return; draw(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
+/* =====================================================================
+   고정 내비게이션
+   ===================================================================== */
+function renderNav() {
+  const chips = $('#nav-chips');
+  ISSUES.forEach((iss, i) => chips.appendChild(el('a', { class: 'nav-chip', href: '#' + iss.id, 'data-target': iss.id, title: iss.short }, `<b>${i + 1}</b><span>${iss.short}</span>`)));
+  if (EDITION.person) chips.appendChild(el('a', { class: 'nav-chip', href: '#person', 'data-target': 'person', title: 'Person of the Day' }, `<b>P</b><span>Person of the Day</span>`));
+  const nav = $('#nav'), bar = $('#nav-progress'), cover = $('#top');
+  const onScroll = () => {
+    nav.classList.toggle('is-on', scrollY > cover.offsetHeight - 60);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const all = [...chips.children];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      all.forEach(c => {
+        const cur = c.dataset.target === e.target.id;
+        c.classList.toggle('is-current', cur);
+        if (cur) chips.scrollTo({ left: c.offsetLeft - chips.clientWidth / 2 + c.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
+      });
+    });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  ISSUES.forEach(i => io.observe(document.getElementById(i.id)));
+  if (EDITION.person) io.observe($('#person'));
+}
+
+/* =====================================================================
+   Today's Rundown
+   ===================================================================== */
+function renderBoard() {
+  const list = $('#board-list');
+  const maxTotal = Math.max(...ISSUES.map(i => total(i.mentions)));
+  ISSUES.forEach((iss, idx) => {
+    const li = el('li');
+    const a = el('a', { class: 'board-row', href: '#' + iss.id });
+    a.innerHTML = `<span class="board-rank">${idx + 1}</span><span class="board-title">${iss.short}</span>`;
+    const wrap = el('span', { class: 'board-bar-wrap' });
+    const stack = el('span', { class: 'stack', style: `--i:${idx}`, role: 'img', 'aria-label': `${iss.short} 언급량: ` + SOURCES.map(s => `${s.name} ${num(iss.mentions[s.key])}건`).join(', ') });
+    stack.style.width = Math.max(3, total(iss.mentions) / maxTotal * 76) + '%';
+    SOURCES.forEach(s => {
+      if (!iss.mentions[s.key]) return;
+      const seg = el('span');
+      seg.style.background = s.color;
+      seg.style.flex = iss.mentions[s.key] + ' 0 0';
+      seg.style.minWidth = '2px';
+      stack.appendChild(seg);
+    });
+    bindTip(a, () => `<b>${iss.short}</b>${SOURCES.map(t => `<div class="row"><i style="background:${t.color}"></i>${t.name} ${num(iss.mentions[t.key])}건</div>`).join('')}`);
+    wrap.appendChild(stack);
+    wrap.appendChild(el('span', { class: 'board-total' }, kfmt(total(iss.mentions)) + '건'));
+    a.appendChild(wrap);
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+  $('#board-table').innerHTML = `<table class="data-table"><thead><tr><th>이슈</th><th>중요도</th><th>X</th><th>Reddit</th><th>Hacker News</th></tr></thead><tbody>${
+    ISSUES.map((i, n) => `<tr><td>${n + 1}. ${i.short}</td><td>${i.score}</td><td>${num(i.mentions.x)}</td><td>${num(i.mentions.reddit)}</td><td>${num(i.mentions.hn)}</td></tr>`).join('')
+  }</tbody></table>`;
+  const btn = $('#board-toggle');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    $('#board-table').hidden = open;
+    list.hidden = !open;
+    btn.textContent = open ? '표로 보기' : '막대로 보기';
+  });
+}
+
+/* =====================================================================
+   Loud vs. Important: 언급량(가로, 로그) × 중요도(세로)
+   ===================================================================== */
+function renderMap() {
+  const holder = $('#map');
+  const pts = ISSUES.map((iss, i) => ({ iss, rank: i + 1, m: Math.max(1, total(iss.mentions)), s: iss.score }));
+  const draw = () => {
+    const W = Math.max(holder.clientWidth - 36, 240), H = W < 420 ? 300 : 360;
+    const m = { t: 16, r: 18, b: 40, l: 38 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const lo = Math.log10(Math.min(...pts.map(p => p.m)) * 0.6), hi = Math.log10(Math.max(...pts.map(p => p.m)) * 1.6);
+    const sLo = Math.floor((Math.min(...pts.map(p => p.s)) - 8) / 10) * 10, sHi = 100;
+    const xs = v => m.l + (Math.log10(v) - lo) / (hi - lo) * iw;
+    const ys = v => m.t + ih - (v - sLo) / (sHi - sLo) * ih;
+    let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="이슈별 언급량과 중요도. ${pts.map(p => `${p.rank}위 ${p.iss.short}: 중요도 ${p.s}, 언급 ${num(p.m)}건`).join('. ')}">`;
+    for (let v = sLo; v <= sHi; v += 10) {
+      svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v === sLo ? '#B4B8C4' : '#E7E8EC'}"/>`;
+      svg += `<text x="${m.l - 8}" y="${ys(v) + 4}" text-anchor="end" font-size="11" fill="#4A4E5C">${v}</text>`;
+    }
+    [100, 300, 1000, 3000, 10000, 30000, 100000, 300000].filter(v => Math.log10(v) >= lo && Math.log10(v) <= hi).forEach(v => {
+      svg += `<line x1="${xs(v)}" x2="${xs(v)}" y1="${m.t}" y2="${m.t + ih}" stroke="#E7E8EC"/>`;
+      svg += `<text x="${xs(v)}" y="${m.t + ih + 16}" text-anchor="middle" font-size="11" fill="#4A4E5C">${kfmt(v)}</text>`;
+    });
+    svg += `<text x="${m.l + iw}" y="${H - 6}" text-anchor="end" font-size="11" fill="#4A4E5C">확인한 답글·댓글 (건, 로그 눈금)</text>`;
+    svg += `<text x="${m.l}" y="${m.t - 4}" font-size="11" fill="#4A4E5C">중요도</text>`;
+    svg += `<text x="${m.l + 8}" y="${m.t + 18}" font-size="12" font-weight="600" fill="#8A8F9E">조용하지만 중요</text>`;
+    svg += `<text x="${m.l + iw - 8}" y="${m.t + ih - 10}" text-anchor="end" font-size="12" font-weight="600" fill="#8A8F9E">시끄럽지만 덜 중요</text>`;
+    const showLabel = W >= 440;
+    pts.forEach((p, i) => {
+      const cx = xs(p.m), cy = ys(p.s), left = cx > m.l + iw * 0.62;
+      svg += `<g class="map-dot" data-i="${i}" style="--i:${i}" tabindex="0" role="link" aria-label="${p.rank}위 ${p.iss.short}로 이동">`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="24" fill="transparent"/><circle cx="${cx}" cy="${cy}" r="15" fill="var(--klein)" stroke="#fff" stroke-width="2"/>`;
+      svg += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Hahmlet, serif" pointer-events="none">${p.rank}</text>`;
+      if (showLabel) svg += `<text x="${cx + (left ? -22 : 22)}" y="${cy + 4}" text-anchor="${left ? 'end' : 'start'}" font-size="12" font-weight="600" fill="#000" pointer-events="none">${p.iss.short}</text>`;
+      svg += `</g>`;
+    });
+    holder.innerHTML = svg + '</svg>';
+    holder.querySelectorAll('.map-dot').forEach(g => {
+      const p = pts[+g.dataset.i];
+      bindTip(g, () => `<b>${p.rank}위 ${p.iss.short}</b>중요도 ${p.s}<br>언급 ${num(p.m)}건`);
+      const go = () => document.getElementById(p.iss.id).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    });
+  };
+  draw();
+  let lastW = holder.clientWidth;
+  new ResizeObserver(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; draw(); } }).observe(holder);
+}
+
+/* =====================================================================
+   차트: 반응 온도
+   ===================================================================== */
+
+/* =====================================================================
+   차트: 가로 막대
+   ===================================================================== */
+function hbarChart(cfg) {
+  const box = reveal(el('div', { class: 'chart-box' }));
+  box.innerHTML = `<h3 class="block-title">${cfg.title}</h3><p class="block-sub">${cfg.sub || ''}</p>`;
+  const ul = el('ul', { class: 'hbar' });
+  cfg.rows.forEach((r, i) => {
+    const li = el('li');
+    const valTxt = cfg.unit === '원' ? num(r.value) + '원' : r.value + (cfg.unit || '');
+    li.innerHTML = `<span class="lbl">${r.label}</span>`;
+    const track = el('span', { class: 'track' });
+    const bar = el('span', { class: 'bar' + (r.hl ? ' hl' : ''), style: `--i:${i}`, tabindex: '0', 'aria-label': `${r.label} ${valTxt}` });
+    bar.style.width = `max(3px, calc(${(r.value / cfg.max) * 100}% - 60px))`;
+    bindTip(bar, () => `<b>${r.label}</b>${valTxt}`);
+    track.appendChild(bar);
+    track.appendChild(el('span', { class: 'val' }, valTxt));
+    li.appendChild(track);
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  if (cfg.note) box.appendChild(el('p', { class: 'note' }, cfg.note));
+  return box;
+}
+
+/* =====================================================================
+   차트: 선 (십자선 + 툴팁)
+   ===================================================================== */
+function lineChart(cfg) {
+  const box = reveal(el('div', { class: 'chart-box' }));
+  box.innerHTML = `<h3 class="block-title">${cfg.title}</h3><p class="block-sub">${cfg.sub || ''}</p>
+    <div class="legend" aria-hidden="true">${cfg.series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+  const unit = cfg.unit || '';
+  const holder = el('div', { role: 'img', 'aria-label': cfg.title + '. ' + cfg.series.map(s => `${s.name}: ` + s.values.map((v, i) => `${cfg.x[i]} ${v}${unit}`).join(', ')).join('. ') });
+  box.appendChild(holder);
+
+  const draw = () => {
+    const W = Math.max(holder.clientWidth, 240);
+    const H = 240;
+    const longest = Math.max(...cfg.series.map(s => s.name.length));
+    const m = { t: 10, r: 16 + longest * 12, b: 30, l: 34 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const yMin = cfg.yMin ?? 0, yMax = cfg.yMax;
+    const xs = i => m.l + (i / (cfg.x.length - 1)) * iw;
+    const ys = v => m.t + ih - ((v - yMin) / (yMax - yMin)) * ih;
+    let svg = `<svg class="chart-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+    for (let k = 0; k <= 4; k++) {
+      const t = yMin + (yMax - yMin) / 4 * k;
+      svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(t)}" y2="${ys(t)}" stroke="${k === 0 ? '#B4B8C4' : '#E7E8EC'}"/>`;
+      svg += `<text x="${m.l - 8}" y="${ys(t) + 4}" text-anchor="end" font-size="11" fill="#4A4E5C" style="font-variant-numeric:tabular-nums">${Math.round(t)}</text>`;
+    }
+    const every = Math.ceil(cfg.x.length / Math.max(2, Math.floor(iw / 64)));
+    cfg.x.forEach((lab, i) => {
+      if (i % every === 0) svg += `<text x="${xs(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#4A4E5C">${lab}</text>`;
+    });
+    cfg.series.forEach(s => {
+      const d = s.values.map((v, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join('');
+      svg += `<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+    const ends = cfg.series.map(s => ({ s, y: ys(s.values[s.values.length - 1]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    svg += '<g class="end">';
+    ends.forEach(({ s, y }) => {
+      const last = s.values.length - 1;
+      svg += `<circle cx="${xs(last)}" cy="${ys(s.values[last])}" r="4.5" fill="${s.color}" stroke="#fff" stroke-width="2"/>`;
+      svg += `<text x="${xs(last) + 9}" y="${y + 4}" font-size="12" font-weight="600" fill="#000">${s.name}</text>`;
+    });
+    svg += '</g>';
+    svg += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" stroke="#000" opacity="0"/>`;
+    svg += cfg.series.map((s, k) => `<circle class="dot" data-k="${k}" r="5.5" fill="${s.color}" stroke="#fff" stroke-width="2" opacity="0"/>`).join('');
+    svg += `<rect class="hit" x="${m.l - 10}" y="${m.t}" width="${iw + 20}" height="${ih}" fill="transparent" tabindex="0" style="cursor:crosshair;outline:none"/></svg>`;
+    holder.innerHTML = svg;
+
+    const hit = holder.querySelector('.hit'), xh = holder.querySelector('.xh'), dots = holder.querySelectorAll('.dot');
+    let cur = -1;
+    const rect = () => holder.querySelector('svg').getBoundingClientRect();
+    const focusIdx = (i, cx, cy) => {
+      cur = i;
+      xh.setAttribute('x1', xs(i)); xh.setAttribute('x2', xs(i)); xh.setAttribute('opacity', '.35');
+      dots.forEach((d, k) => { d.setAttribute('cx', xs(i)); d.setAttribute('cy', ys(cfg.series[k].values[i])); d.setAttribute('opacity', '1'); });
+      showTip(`<b>${cfg.x[i]}</b>` + cfg.series.map(s => `<div class="row"><i style="background:${s.color}"></i>${s.name} ${s.values[i]}${unit}${s.raw ? ` (${num(s.raw[i])}건)` : ''}</div>`).join(''), cx, cy);
+    };
+    const clear = () => { xh.setAttribute('opacity', '0'); dots.forEach(d => d.setAttribute('opacity', '0')); hideTip(); cur = -1; };
+    hit.addEventListener('pointermove', e => {
+      const i = Math.max(0, Math.min(cfg.x.length - 1, Math.round((e.clientX - rect().left - m.l) / iw * (cfg.x.length - 1))));
+      focusIdx(i, e.clientX, e.clientY);
+    });
+    hit.addEventListener('pointerleave', clear);
+    hit.addEventListener('blur', clear);
+    hit.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const i = Math.max(0, Math.min(cfg.x.length - 1, (cur < 0 ? 0 : cur + (e.key === 'ArrowRight' ? 1 : -1))));
+      focusIdx(i, rect().left + xs(i), rect().top + m.t);
+    });
+    hit.addEventListener('focus', () => { const i = cur < 0 ? cfg.x.length - 1 : cur; focusIdx(i, rect().left + xs(i), rect().top + m.t); });
+  };
+  requestAnimationFrame(draw);
+  let lastW = 0;
+  new ResizeObserver(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; draw(); } }).observe(holder);
+  return box;
+}
+
+const chartOf = cfg => cfg.type === 'line' ? lineChart(cfg) : hbarChart(cfg);
+
+/* =====================================================================
+   모델 성능 지표: Artificial Analysis Intelligence Index + Arena 점수
+   ===================================================================== */
+function scoreCard(name, d, modelLabel) {
+  const card = reveal(el('div', { class: 'score-card' }));
+  if (!d || d.pending) {
+    card.innerHTML = `<h4>${name}</h4><p class="score-fig is-pending">아직 등재되지 않았습니다</p><p class="score-note">${(d && d.note) || '등재되면 다음 호에서 다시 다룹니다.'}</p>`;
+    return card;
+  }
+  const rows = [{ label: modelLabel, value: d.value, hl: true }, ...(d.compare || [])].sort((a, b) => b.value - a.value);
+  const vals = rows.map(r => r.value), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo || 1) * 0.12;
+  const pos = v => ((v - (lo - pad)) / ((hi + pad) - (lo - pad)) * 100).toFixed(1);
+  card.innerHTML = `<h4>${name}</h4>
+    <p class="score-fig" data-count="${d.value}">${num(d.value)}</p>
+    <p class="score-note">${d.note || ''}</p>
+    <ul class="strip">${rows.map((r, i) => `<li class="${r.hl ? 'hl' : ''}"><span>${r.label}</span><span class="rail"><span class="dot" style="left:${pos(r.value)}%;--i:${i}" tabindex="0" data-tip="${r.label}: ${num(r.value)}"></span></span><span class="v">${num(r.value)}</span></li>`).join('')}</ul>
+    ${d.url ? `<a class="score-link" href="${d.url}" target="_blank" rel="noopener">${name}에서 보기</a>` : ''}`;
+  card.querySelectorAll('.dot').forEach(dot => bindTip(dot, () => `<b>${name}</b>${dot.dataset.tip}`));
+  return card;
+}
+function scoresBlock(iss) {
+  const ms = iss.modelScores;
+  const block = el('section', { class: 'block' });
+  block.innerHTML = `<h3 class="block-title">독립 성능 지표</h3><p class="block-sub">회사 발표가 아닌 제3자 평가 기준입니다${ms.asOf ? ` (${ms.asOf})` : ''}. 점은 비교 모델과의 상대 위치입니다.</p>`;
+  const grid = el('div', { class: 'scores' });
+  grid.appendChild(scoreCard((ms.aa && ms.aa.label) || 'Artificial Analysis Intelligence Index', ms.aa, ms.model));
+  grid.appendChild(scoreCard((ms.arena && ms.arena.label) || 'Arena 점수' + (ms.arena && ms.arena.board ? ` (${ms.arena.board})` : ''), ms.arena, ms.model));
+  block.appendChild(grid);
+  return block;
+}
+
+/* =====================================================================
+   이슈 렌더링
+   ===================================================================== */
+function quoteHTML(q, extra = '') {
+  const st = STANCE[q.stance];
+  return `<blockquote class="quote${extra}"><p>${q.text}</p>
+    <footer><span class="stance">${st.icon}${st.label}</span><b>${q.who}</b><span>${q.role}</span><span>${q.metric}</span>${q.url ? `<a href="${q.url}" target="_blank" rel="noopener">원문</a>` : ''}</footer></blockquote>`;
+}
+function voicesHTML(iss) {
+  const full = !iss.compact;
+  return SOURCES.map(s => {
+    const v = iss.voices[s.key];
+    const subtitle = { x: '영향력 있는 의견과 토론', reddit: '커뮤니티 평판', hn: '원문 토론' }[s.key];
+    let h = `<div class="voice-col" style="--c:${s.color}"><h4>${s.name}<small>${subtitle}</small></h4>`;
+    if (v.gist) h += `<p class="voice-gist">${v.gist}</p>`;
+    if (v.debate) h += `<div class="debate"><strong>주된 토론</strong><ol>${v.debate.map(d => `<li>${d}</li>`).join('')}</ol></div>`;
+    if (v.links?.length) h += '<p class="news-src">' + v.links.map(linkHTML).join('') + '</p>';
+    v.quotes.forEach((q, i) => { h += quoteHTML(q, full && i >= 2 ? ' more' : ''); });
+    return h + '</div>';
+  }).join('');
+}
+function paperHTML(p, pid) {
+  return `<details class="paper">
+    <summary><span class="paper-badge">논문</span>
+      <span class="paper-title">${p.title}<small>${p.meta}</small></span>
+      <span class="paper-toggle" aria-hidden="true">+</span></summary>
+    <div class="paper-body"><div class="paper-grid"${p.chart ? '' : ' style="grid-template-columns:minmax(0,1fr)"'}>
+      <div>
+        <h5>핵심 내용</h5>
+        <ul>${p.points.map(t => `<li>${t}</li>`).join('')}</ul>
+        <p class="why"><b>왜 중요한가.</b> ${p.why}</p>
+        ${p.url ? `<a class="paper-link" href="${p.url}" target="_blank" rel="noopener">arXiv에서 원문 보기</a>` : ''}
+      </div>
+      <div id="${pid}"></div>
+    </div></div>
+  </details>`;
+}
+
+function renderIssue(iss, idx) {
+  const art = el('article', { class: 'issue' + (iss.compact ? ' issue--compact' : ''), id: iss.id, 'aria-labelledby': iss.id + '-h' });
+  art.innerHTML = `
+    <header class="issue-head">
+      <div class="issue-num" aria-label="${idx + 1}위">${idx + 1}</div>
+      <div>
+        <div class="issue-kicker">
+          <span class="chip">${iss.category}</span>
+          <span class="stat">중요도 <b data-count="${iss.score}">${iss.score}</b></span>
+          <span class="stat">언급 <b data-count="${total(iss.mentions)}">${num(total(iss.mentions))}</b>건</span>
+        </div>
+        <h2 id="${iss.id}-h">${iss.title}</h2>
+        ${iss.leadSub ? `<p class="lead-sub">${iss.leadSub}</p>` : ''}
+      </div>
+    </header>
+    <div class="verdict"><span class="verdict-tag">현장 한 줄</span><p>${iss.verdict}</p></div>
+    <div class="issue-main">
+      <div><p class="news">${iss.news}</p><p class="news-src">뉴스 출처 ${iss.sources.map(linkHTML).join('')}</p></div>
+
+    </div>`;
+  reveal(art.querySelector('.issue-num'));
+  reveal(art.querySelector('.issue-kicker'));
+  reveal(art.querySelector('.verdict'));
+
+  const vb = el('section', { class: 'block' });
+  vb.innerHTML = `<h3 class="block-title">업계의 목소리</h3><p class="block-sub">X의 공개 발표와 Reddit·Hacker News에서 확인한 반응입니다.</p>`;
+  const voices = el('div', { class: 'voices', tabindex: '0', 'aria-label': '출처별 의견' }, voicesHTML(iss));
+  vb.appendChild(voices);
+  vb.appendChild(el('p', { class: 'swipe-hint' }, '옆으로 넘기면 Reddit과 Hacker News 의견이 이어집니다.'));
+  if (voices.querySelector('.more')) {
+    const b = el('button', { class: 'text-btn more-btn', type: 'button', 'aria-expanded': 'false' }, '의견 더 보기');
+    b.addEventListener('click', () => {
+      const open = voices.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? '의견 접기' : '의견 더 보기';
+    });
+    vb.appendChild(b);
+  }
+  art.appendChild(vb);
+
+  if (iss.modelScores) art.appendChild(scoresBlock(iss));
+
+  if (iss.charts && iss.charts.length) {
+    const cb = el('section', { class: 'block' });
+    const grid = el('div', { class: 'charts' });
+    iss.charts.forEach(c => grid.appendChild(chartOf(c)));
+    cb.appendChild(grid);
+    art.appendChild(cb);
+  }
+
+  if (iss.paper) {
+    const pid = iss.id + '-paper-chart';
+    const pb = el('section', { class: 'block' }, paperHTML(iss.paper, pid));
+    art.appendChild(pb);
+    const det = pb.querySelector('details');
+    let drawn = false;
+    det.addEventListener('toggle', () => {
+      if (det.open && !drawn && iss.paper.chart) { drawn = true; pb.querySelector('#' + pid).appendChild(chartOf(iss.paper.chart)); }
+    });
+  }
+  return art;
+}
+
+/* =====================================================================
+   Person of the Day
+   ===================================================================== */
+function renderPerson() {
+  const p = EDITION.person;
+  if (!p) return;
+  const sec = $('#person');
+  sec.hidden = false;
+  const rel = ISSUES.findIndex(i => i.id === p.issueId);
+  sec.innerHTML = `<div class="wrap">
+    <h2 class="sec-title" id="person-title">Person of the Day</h2>
+    <p class="sec-sub">이번 호에서 X의 논의를 가장 크게 움직인 한 사람과 그 한마디입니다.</p>
+    <div class="person-grid">
+      <div>
+        <blockquote class="person-quote" data-reveal><p>${p.tweet.text}</p></blockquote>
+        ${p.tweet.original ? `<p class="person-orig" lang="en">${p.tweet.original}</p>` : ''}
+        <p class="person-meta">
+          <span>${p.tweet.date || ''}</span><span>${p.tweet.metric || ''}</span>
+          ${p.tweet.url ? `<a href="${p.tweet.url}" target="_blank" rel="noopener">X에서 원문 보기</a>` : ''}
+          ${rel >= 0 ? `<a href="#${p.issueId}">관련 이슈: ${rel + 1}위 ${ISSUES[rel].short}</a>` : ''}
+        </p>
+        <p class="person-impact"><b>왜 파급력이 컸나.</b> ${p.impact}</p>
+      </div>
+      <aside class="person-card">
+        <h3 class="person-name">${p.name}</h3>
+        <p class="person-handle">${p.handle}</p>
+        <p class="person-role">${p.role}</p>
+        <ul class="bio">${p.bio.map(b => `<li><b>${b.when}</b><span>${b.what}</span></li>`).join('')}</ul>
+        ${p.sources && p.sources.length ? `<p class="bio-src">이력 출처: ${p.sources.map(linkHTML).join(', ')}</p>` : ''}
+      </aside>
+    </div></div>`;
+  revealIO.observe(sec.querySelector('.person-quote'));
+}
+
+/* =====================================================================
+   시작
+   ===================================================================== */
+renderCover();
+runCurrents();
+renderBoard();
+renderMap();
+ISSUES.forEach((iss, i) => $('#feed').appendChild(renderIssue(iss, i)));
+renderPerson();
+renderNav();
+document.querySelectorAll('.overview [data-reveal]').forEach(n => revealIO.observe(n));
+</script>
+</body>
+</html>
