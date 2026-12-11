@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Undercurrent | 2026-12-11 Edition</title>
+<meta name="description" content="통화용 Live 1은 88개 언어를 지원합니다. 파일 전사용 Transcribe 1은 녹음 한 건을 최대 8시간까지 처리합니다. 오늘의 AI 이슈 4건과 현장 반응.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Undercurrent">
+<meta property="og:title" content="The Undercurrent | Google, 실시간 통화와 장시간 녹음용 Gemini 전사 모델 공개">
+<meta property="og:description" content="통화용 Live 1은 88개 언어를 지원합니다. 파일 전사용 Transcribe 1은 녹음 한 건을 최대 8시간까지 처리합니다. 오늘의 AI 이슈 4건과 현장 반응.">
+<meta property="og:image" content="https://ezitsu.github.io/undercurrent/2026-12-11.og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F4F7;
+    --surface: #FFFFFF;
+    --ink: #000000;
+    --ink-2: #4A4E5C;
+    --hair: #DADDE4;
+    --klein: #1D2BE0;
+    --klein-deep: #1420B4;
+    --klein-lite: #4F5CFF;
+    --signal: #FFE14A;
+    /* 출처 정체성 (검증 완료: 3색 all-pairs) */
+    --x: #6A3CE0;
+    --reddit: #F2561D;
+    --hn: #00A383;
+    /* 반응 온도 (발산형: 파랑 ↔ 빨강, 회색 중립) */
+    --pos: #2370CD;
+    --neu: #C9CCD4;
+    --neg: #DC3C3D;
+    /* 순서형 램프 */
+    --ord-1: #84B9F3;
+    --ord-2: #2370CD;
+    --ord-3: #0E3D7E;
+    --display: "Hahmlet", "Noto Serif KR", serif;
+    --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--klein); outline-offset: 3px; }
+  .cover :focus-visible, .person :focus-visible { outline-color: var(--signal); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+  .cover .wrap { max-width: 1480px; }
+
+  /* ================= 표지 ================= */
+  .cover {
+    background: var(--klein);
+    color: #FFFFFF;
+    padding: 22px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 24px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  .cover-top strong { font-family: var(--display); font-weight: 700; font-size: 19px; }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 900;
+    line-height: .86;
+    letter-spacing: -0.045em;
+    margin: 18px 0 0;
+    font-size: 120px; /* JS가 화면 폭에 꼭 맞게 다시 잡는다 */
+    white-space: nowrap;
+  }
+  .wordmark span { display: inline-block; }
+  .tagline { margin: 18px 0 0; font-size: 18px; max-width: 34em; color: #DADDFF; }
+  .currents { display: block; width: 100%; height: clamp(90px, 13vw, 170px); margin-top: 10px; }
+  .cover-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    padding-top: 8px;
+    padding-bottom: clamp(36px, 6vw, 72px);
+    align-items: start;
+  }
+  .cover-lead { text-decoration: none; display: block; }
+  .cover-flag {
+    display: inline-block;
+    background: var(--signal);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .cover-title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(34px, 5.2vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  .cover-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .cover-title .w > span { display: inline-block; }
+  .cover-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; margin: 18px 0 0; max-width: 30em; color: #E6E8FF; }
+  .cover-go {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 22px; font-weight: 700; font-size: 16px;
+    border-bottom: 2px solid var(--signal); padding-bottom: 3px;
+  }
+  .cover-go svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+  .cover-lead:hover .cover-go svg { transform: translateY(4px); }
+  .cover-lines { list-style: none; margin: 0; padding: 0; border-top: 2px solid #FFFFFF; }
+  .cover-lines a {
+    display: grid; grid-template-columns: 44px 1fr; align-items: baseline; gap: 8px;
+    padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.28);
+    text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.4;
+    transition: padding-left .25s var(--ease), color .2s;
+  }
+  .cover-lines a:hover { padding-left: 8px; color: var(--signal); }
+  .cover-lines b { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--signal); }
+  .cover-lines small { display: block; font-weight: 400; font-size: 13px; color: #C7CBFF; }
+
+  /* ================= 고정 내비게이션 ================= */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(243, 244, 247, .92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--ink);
+    transform: translateY(-110%);
+    transition: transform .35s var(--ease);
+  }
+  .nav.is-on { transform: none; }
+  .nav-in { display: flex; align-items: center; gap: 16px; height: 52px; }
+  .nav-mark { font-family: var(--display); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+  .nav-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; padding: 4px 2px; }
+  .nav-chips::-webkit-scrollbar { display: none; }
+  .nav-chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+    height: 34px; min-width: 34px; padding: 0 11px; justify-content: center;
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: background .2s, color .2s;
+  }
+  .nav-chip b { font-family: var(--display); font-weight: 900; font-size: 16px; }
+  .nav-chip span { display: none; }
+  .nav-chip.is-current { background: var(--ink); color: var(--signal); }
+  .nav-chip.is-current span { display: inline; color: #FFFFFF; }
+  .nav-chip:hover { background: var(--signal); color: var(--ink); }
+  .nav-chip:hover span { color: var(--ink); }
+  .nav-progress { position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: var(--klein); transform-origin: left; transform: scaleX(0); }
+
+  /* ================= 판 읽기 (개요) ================= */
+  .overview { padding-top: clamp(36px, 6vw, 72px); padding-bottom: clamp(28px, 4vw, 48px); }
+  .overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .sec-title { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+  .sec-sub { margin: 8px 0 18px; font-size: 15px; color: var(--ink-2); max-width: 34em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .board-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .board-row {
+    display: grid; grid-template-columns: 46px 1fr; gap: 3px 10px;
+    padding: 12px 8px 12px 4px; border-bottom: 1px solid var(--hair);
+    text-decoration: none; transition: background .15s, padding-left .25s var(--ease);
+  }
+  .board-row:hover { background: var(--signal); padding-left: 12px; }
+  .board-rank { grid-row: span 2; font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; }
+  .board-title { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .board-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .stack { display: flex; gap: 2px; height: 10px; flex: 0 0 auto; }
+  .stack > span { display: block; height: 100%; }
+  .stack > span:first-child { border-radius: 4px 0 0 4px; }
+  .stack > span:last-child { border-radius: 0 4px 4px 0; }
+  .board-total { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .board-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+  .text-btn { font: inherit; font-weight: 600; color: var(--klein); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); }
+  .data-table th, .data-table td { padding: 8px 4px; border-bottom: 1px solid var(--hair); text-align: right; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table th { font-weight: 600; color: var(--ink-2); }
+  .map-box { background: var(--surface); padding: 18px 18px 10px; }
+  .map-box svg { display: block; width: 100%; overflow: visible; }
+  .map-dot { cursor: pointer; }
+  .map-dot circle { transition: r .2s var(--ease), fill .2s; }
+  .map-dot:hover circle, .map-dot:focus circle { fill: var(--ink); }
+  .map-dot:focus { outline: none; }
+
+  /* ================= 이슈 ================= */
+  .feed { padding-bottom: 40px; }
+  .issue { border-top: 8px solid var(--ink); padding: clamp(22px, 3vw, 36px) 0 clamp(48px, 7vw, 96px); scroll-margin-top: 52px; }
+  .issue-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: start; }
+  .issue-num {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(120px, 17vw, 240px); line-height: .78; letter-spacing: -0.06em;
+    color: var(--klein); min-width: .62em;
+  }
+  .issue-kicker { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 15px; margin-bottom: 12px; }
+  .chip { display: inline-block; padding: 2px 12px; background: var(--ink); color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .stat b { font-family: var(--display); font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .issue h2 {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(28px, 4vw, 54px); line-height: 1.14; letter-spacing: -0.035em;
+    margin: 0; max-width: 17em;
+  }
+  .lead-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5; margin: 14px 0 0; max-width: 32em; color: var(--ink-2); }
+  .verdict {
+    margin: clamp(22px, 3vw, 36px) 0 0;
+    background: var(--signal);
+    padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.8vw, 36px);
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 22px; align-items: baseline;
+  }
+  .verdict-tag { font-weight: 700; font-size: 14px; background: var(--ink); color: var(--signal); padding: 3px 10px; white-space: nowrap; }
+  .verdict p { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.42; letter-spacing: -0.02em; }
+  .issue-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(22px, 3vw, 34px); align-items: start; }
+  .news { margin: 0; }
+  .news-src { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .news-src a { font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
+  .news-src a:hover { color: var(--klein); }
+  .block-title { font-family: var(--display); font-weight: 700; font-size: 21px; margin: 0 0 4px; line-height: 1.3; letter-spacing: -0.02em; }
+  .block-sub { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+  .block { margin-top: clamp(30px, 4vw, 48px); }
+
+  /* 반응 온도 */
+  .temperature { margin-top: 24px; }
+  .temp-row { display: grid; grid-template-columns: minmax(94px, 1fr) minmax(0, 3fr); align-items: baseline; gap: 8px 12px; margin-bottom: 14px; }
+  .temp-name { font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .temp-name i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .temp-bar { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; }
+  .temp-bar > span { min-width: 0; }
+  .temp-bar .pos { background: var(--pos); color: #FFFFFF; }
+  .temp-bar .neu { background: var(--neu); color: var(--ink); }
+  .temp-bar .neg { background: var(--neg); color: #FFFFFF; }
+  .temp-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 0; color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .temp-sample { color: var(--ink-2); font-size: 13px; }
+  .temp-sample summary { cursor: pointer; }
+  .temp-sample ol { display: flex; flex-wrap: wrap; gap: 4px 17px; padding-left: 20px; }
+
+  /* 업계의 목소리 */
+  .voices { display: grid; grid-template-columns: repeat(var(--voice-count), minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .voice-col { background: var(--surface); border-top: 6px solid var(--c); padding: 16px 18px 6px; }
+  .voice-col h4 { margin: 0 0 4px; font-family: var(--display); font-size: 22px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .voice-col h4 small { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .voice-gist { margin: 0 0 14px; font-size: 15px; color: var(--ink-2); }
+  .voice-gist b { color: var(--ink); }
+  .quote { margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid var(--hair); }
+  .quote:last-child { border-bottom: 0; }
+  .quote p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
+  .quote footer { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+  .quote footer b { color: var(--ink); font-weight: 600; }
+  .quote footer a { color: var(--klein); font-weight: 600; }
+  .stance { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ink); }
+  .stance svg { width: 14px; height: 14px; }
+  .debate { margin: 0 0 16px; padding: 12px 14px; background: var(--paper); }
+  .debate strong { display: block; font-size: 13px; margin-bottom: 4px; }
+  .debate ol { margin: 0; padding-left: 18px; font-size: 14px; }
+  .debate li { margin: 3px 0; }
+  .more { display: none; }
+  .voices.is-open .more { display: block; }
+  .more-btn { margin-top: 10px; }
+  .swipe-hint { display: none; font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 차트 */
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .charts:has(> :only-child) { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+  .chart-box { min-width: 0; }
+  .chart-svg { display: block; width: 100%; overflow: visible; }
+  .hbar { margin: 0; padding: 0; list-style: none; }
+  .hbar li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .hbar .lbl { line-height: 1.3; }
+  .hbar .track { display: flex; align-items: center; gap: 8px; }
+  .hbar .bar { flex-shrink: 0; height: 18px; border-radius: 0 4px 4px 0; background: #B9BDC9; cursor: default; transform-origin: left; }
+  .hbar .bar.hl { background: var(--klein); }
+  .hbar .val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chart-select { display: block; width: max-content; max-width: 100%; margin: 0 0 12px; font-weight: 700; }
+  .chart-select select { display: block; max-width: 100%; margin-top: 4px; padding: 6px 10px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 4px; }
+  .video-embed { display: block; width: min(100%, 720px); aspect-ratio: 16 / 9; border: 0; margin-top: 12px; }
+  .appendix { padding-bottom: clamp(32px, 6vw, 72px); scroll-margin-top: 60px; }
+  .appendix-list { padding-left: 1.35em; }
+  .appendix-list li { margin-bottom: 12px; }
+  .note { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 모델 성능 지표 */
+  .scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .score-card { background: var(--surface); padding: 18px 20px 16px; border-top: 6px solid var(--klein); }
+  .score-card h4 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .score-fig { font-family: var(--display); font-weight: 900; font-size: clamp(54px, 7vw, 84px); line-height: 1; letter-spacing: -0.04em; margin: 6px 0 2px; color: var(--klein); }
+  .score-fig.is-pending { font-size: 26px; line-height: 1.3; color: var(--ink-2); letter-spacing: -0.02em; margin: 14px 0 8px; }
+  .score-note { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
+  .strip { list-style: none; margin: 0; padding: 0; }
+  .strip li { display: grid; grid-template-columns: 128px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
+  .strip .rail { position: relative; height: 16px; }
+  .strip .rail::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--hair); }
+  .strip .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #B9BDC9; box-shadow: 0 0 0 2px var(--surface); cursor: default; }
+  .strip .hl .dot { background: var(--klein); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  .strip .hl { font-weight: 700; }
+  .strip .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 논문 펼치기 */
+  .paper { border: 2px solid var(--ink); background: var(--surface); }
+  .paper summary { list-style: none; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; transition: background .2s; }
+  .paper summary:hover { background: var(--signal); }
+  .paper summary::-webkit-details-marker { display: none; }
+  .paper-badge { font-family: var(--display); font-weight: 900; font-size: 15px; background: var(--ink); color: var(--signal); padding: 4px 10px; white-space: nowrap; }
+  .paper-title { font-weight: 700; font-size: 16px; line-height: 1.35; }
+  .paper-title small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .paper-toggle { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 20px; font-weight: 700; line-height: 1; transition: transform .3s var(--ease), background .2s; }
+  .paper[open] .paper-toggle { transform: rotate(45deg); background: var(--signal); }
+  .paper[open] summary { border-bottom: 2px solid var(--ink); }
+  .paper-body { padding: 20px 20px 24px; }
+  .paper-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; }
+  .paper-body h5 { font-size: 15px; margin: 0 0 6px; }
+  .paper-body ul { margin: 0; padding-left: 18px; font-size: 16px; }
+  .paper-body li { margin: 4px 0; }
+  .why { margin: 14px 0 0; padding: 12px 14px; background: var(--signal); font-size: 15px; font-weight: 500; }
+  .paper-link { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 짧은 형태(하위 이슈) */
+  .issue--compact .issue-num { font-size: clamp(88px, 11vw, 150px); }
+  .issue--compact h2 { font-size: clamp(24px, 3vw, 38px); }
+
+  /* ================= Person of the Day ================= */
+  .person { background: var(--ink); color: #FFFFFF; padding: clamp(40px, 7vw, 96px) 0; scroll-margin-top: 52px; }
+  .person .sec-title { color: var(--signal); }
+  .person .sec-sub { color: #B9BDC9; }
+  .person-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-top: clamp(18px, 3vw, 32px); align-items: start; }
+  .person-quote { margin: 0; position: relative; }
+  .person-quote::before { content: "\201C"; font-family: var(--display); font-weight: 900; font-size: clamp(120px, 16vw, 220px); line-height: .6; color: var(--klein-lite); display: block; height: .42em; }
+  .person-quote p { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.3vw, 44px); line-height: 1.32; letter-spacing: -0.03em; margin: 0; }
+  .person-orig { margin: 16px 0 0; font-size: 15px; color: #B9BDC9; max-width: 40em; font-style: italic; }
+  .person-meta { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: #B9BDC9; align-items: center; }
+  .person-meta a { color: var(--signal); font-weight: 700; text-underline-offset: 3px; }
+  .person-impact { margin: 22px 0 0; padding: 14px 16px; border-left: 4px solid var(--signal); background: rgba(255,255,255,.07); font-size: 16px; }
+  .person-impact b { color: var(--signal); }
+  .person-card { border-top: 6px solid var(--signal); padding-top: 16px; }
+  .person-name { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+  .person-handle { margin: 4px 0 0; font-size: 15px; color: var(--signal); font-weight: 600; }
+  .person-role { margin: 10px 0 0; font-size: 16px; }
+  .person-facts { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px 12px; margin: 16px 0 0; font-size: 15px; }
+  .person-facts dt { font-weight: 700; color: var(--signal); }
+  .person-facts dd { margin: 0; }
+  .person-facts a { color: var(--signal); text-underline-offset: 3px; }
+  .person-career { margin: 22px 0 0; font-size: 16px; }
+  .bio { list-style: none; margin: 8px 0 0; padding: 0; }
+  .bio li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.22); font-size: 15px; line-height: 1.5; }
+  .bio b { white-space: nowrap; font-family: var(--display); font-weight: 700; color: var(--signal); font-variant-numeric: tabular-nums; }
+  .bio a { color: var(--signal); white-space: nowrap; text-underline-offset: 3px; }
+  .bio-src { margin: 14px 0 0; font-size: 12px; color: #9498A6; }
+  .bio-src a { color: #D5D8E2; }
+
+  /* ================= 콜로폰 ================= */
+  .colophon { padding: 28px 0 56px; font-size: 14px; color: var(--ink-2); }
+  .colophon-in { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; }
+  .colophon strong { font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+  .colophon p { margin: 0 0 4px; }
+  .edition-archive { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hair); }
+  .edition-archive h2 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .edition-archive ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .edition-archive a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 4px; color: var(--klein); font-weight: 700; text-decoration: none; }
+  .edition-archive a:hover { text-decoration: underline; }
+  .edition-archive a[aria-current] { border-color: var(--klein); background: var(--klein); color: white; }
+
+  /* 툴팁 */
+  .tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: #FFFFFF; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; max-width: 240px; opacity: 0; transition: opacity .1s; font-variant-numeric: tabular-nums; }
+  .tip.is-on { opacity: 1; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip .row { display: flex; align-items: center; gap: 6px; }
+  .tip .row i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  /* ================= 움직임 (원하지 않는 사용자는 꺼짐) ================= */
+  @media (prefers-reduced-motion: no-preference) {
+    /* 표지: 한 번의 등장 연출 */
+    .cover-title .w > span { transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 45ms + 250ms); }
+    .is-ready .cover-title .w > span { transform: none; }
+    .wordmark span { opacity: 0; transform: translateY(18%); transition: opacity .8s, transform .9s var(--ease); }
+    .wordmark span + span { transition-delay: .12s; }
+    .is-ready .wordmark span { opacity: 1; transform: none; }
+    .cover-lines li { opacity: 0; transform: translateX(14px); transition: opacity .6s, transform .7s var(--ease); transition-delay: calc(var(--i) * 70ms + 700ms); }
+    .is-ready .cover-lines li { opacity: 1; transform: none; }
+    /* 스크롤로 들어올 때: 데이터가 그려진다 */
+    [data-reveal] .stack, [data-reveal] .temp-bar { clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .stack, [data-reveal].in .temp-bar { clip-path: inset(0); }
+    [data-reveal] .hbar .bar { transform: scaleX(0); transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .hbar .bar { transform: none; }
+    [data-reveal] .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s var(--ease); }
+    [data-reveal].in .ln { stroke-dashoffset: 0; }
+    [data-reveal] .end, [data-reveal] .strip .dot { opacity: 0; transition: opacity .5s 1s; }
+    [data-reveal] .strip .dot { transform: scale(.2); transition: opacity .4s, transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 80ms + 150ms); }
+    [data-reveal].in .end, [data-reveal].in .strip .dot { opacity: 1; transform: none; }
+    [data-reveal] .map-dot { opacity: 0; transition: opacity .5s; transition-delay: calc(var(--i, 0) * 110ms + 200ms); }
+    [data-reveal].in .map-dot { opacity: 1; }
+    .issue-num[data-reveal] { transform: translateY(24px); opacity: 0; transition: transform .9s var(--ease), opacity .6s; }
+    .issue-num[data-reveal].in { transform: none; opacity: 1; }
+    .verdict[data-reveal] { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--ease); }
+    .verdict[data-reveal].in { clip-path: inset(0); }
+    .person-quote[data-reveal] p { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .9s var(--ease); }
+    .person-quote[data-reveal].in p { opacity: 1; transform: none; }
+    .paper[open] .paper-body { animation: unfold .35s var(--ease); }
+    @keyframes unfold { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav { transition: none; } }
+
+  /* ================= 반응형 ================= */
+  @media (max-width: 900px) {
+    .cover-main, .overview-grid, .issue-main, .person-grid, .paper-grid { grid-template-columns: minmax(0, 1fr); }
+    .charts, .scores { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wordmark { white-space: normal; }
+    .wordmark span { display: block; }
+    .issue-head { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .issue-num { font-size: 112px; }
+    .issue--compact .issue-num { font-size: 84px; }
+    .verdict { grid-template-columns: minmax(0, 1fr); }
+    .verdict-tag { justify-self: start; }
+    /* 의견: 옆으로 넘기는 카드 */
+    .voices--multiple { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
+    .voices::-webkit-scrollbar { display: none; }
+    .voices--multiple .voice-col { flex: 0 0 86%; scroll-snap-align: center; }
+    .swipe-hint { display: block; }
+    .hbar li { grid-template-columns: 112px 1fr; }
+    .strip li { grid-template-columns: 104px 1fr 44px; }
+    .temp-row { grid-template-columns: minmax(0, 1fr); }
+    .colophon-in { grid-template-columns: 1fr; }
+    .nav-mark { font-size: 16px; }
+    .nav-chips { justify-content: flex-start; }
+    .nav-chip.is-current span { display: none; }
+    .paper summary { grid-template-columns: 1fr auto; }
+    .paper-badge { justify-self: start; grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="이슈 바로가기">
+  <div class="wrap nav-in">
+    <a class="nav-mark" href="#top">The Undercurrent</a>
+    <div class="nav-chips" id="nav-chips"></div>
+  </div>
+  <div class="nav-progress" id="nav-progress"></div>
+</nav>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <div class="cover-top">
+      <strong id="ed-date"></strong>
+      <span><span id="ed-day"></span>, <span id="ed-count"></span>, 발행인 ezitsu</span>
+    </div>
+    <h1 class="wordmark" id="wordmark"><span>The</span> <span>Undercurrent</span></h1>
+    <p class="tagline">뉴스 다음에 오는 것, 업계의 진짜 반응. 매일 아침 읽는 AI 동향 브리핑입니다.</p>
+  </div>
+  <svg class="currents" id="currents" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#1420B4"/><path fill="#4F5CFF"/><path fill="#FFFFFF"/><path fill="#FFE14A"/>
+  </svg>
+  <div class="wrap cover-main">
+    <a class="cover-lead" id="cover-lead" href="#">
+      <span class="cover-flag">오늘의 1위</span>
+      <p class="cover-title" id="cover-title"></p>
+      <p class="cover-sub" id="cover-sub"></p>
+      <span class="cover-go">현장 반응 읽기
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+    <ol class="cover-lines" id="cover-lines" start="2"></ol>
+  </div>
+</header>
+
+<section class="overview wrap" aria-label="오늘의 개요">
+  <div class="overview-grid">
+    <div data-reveal>
+      <h2 class="sec-title">Today's Rundown</h2>
+      <p class="sec-sub">중요도 순으로 확인한 게시물의 출처별 답글·댓글 수를 표시합니다. 막대를 누르면 해당 이슈로 이동합니다.</p>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--x)"></i>X</span>
+        <span><i style="background:var(--reddit)"></i>Reddit</span>
+        <span><i style="background:var(--hn)"></i>Hacker News</span>
+      </div>
+      <ol class="board-list" id="board-list"></ol>
+      <div id="board-table" hidden></div>
+      <div class="board-foot">
+        <span id="ed-window"></span>
+        <button class="text-btn" type="button" id="board-toggle" aria-expanded="false" aria-controls="board-table">표로 보기</button>
+      </div>
+    </div>
+    <div data-reveal>
+      <h2 class="sec-title">Loud vs. Important</h2>
+      <p class="sec-sub">많이 언급된다고 중요한 것은 아닙니다. 위쪽일수록 중요하고, 오른쪽일수록 시끄러운 이슈입니다.</p>
+      <div class="map-box" id="map"></div>
+    </div>
+  </div>
+</section>
+
+<main class="feed wrap" id="feed"></main>
+
+<section class="appendix wrap" id="appendix" hidden aria-labelledby="appendix-title"></section>
+
+<section class="person" id="person" hidden aria-labelledby="person-title"></section>
+
+<footer class="colophon">
+  <div class="wrap colophon-in">
+    <strong>The Undercurrent</strong>
+    <div>
+      <p>뉴스 출처는 각 기사에 표시했습니다. X는 Nitter 공개 타임라인, Reddit은 Redlib, Hacker News는 원문 토론을 확인했습니다.</p>
+      <p>중요도는 파급 범위, 실무 관련성, 반응 규모를 합산한 100점 척도입니다. 반응 수는 표본에 표시된 답글과 댓글을 확인 시점에 합산했습니다.</p>
+      <p>발행인 ezitsu</p>
+      <nav class="edition-archive" aria-labelledby="edition-archive-title">
+        <h2 id="edition-archive-title">최근 7일 발행본</h2>
+        <ul><li><a href="2026-12-11.html" aria-current="page"><time datetime="2026-12-11">2026-12-11</time></a></li><li><a href="2026-12-10.html"><time datetime="2026-12-10">2026-12-10</time></a></li><li><a href="2026-12-09.html"><time datetime="2026-12-09">2026-12-09</time></a></li></ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   데이터: 이번 호 (build_edition.py 가 채워 넣는다)
+   ===================================================================== */
+const SOURCES = [
+  { key: 'x', name: 'X', color: 'var(--x)' },
+  { key: 'reddit', name: 'Reddit', color: 'var(--reddit)' },
+  { key: 'hn', name: 'Hacker News', color: 'var(--hn)' },
+];
+const EDITION = {"date": "2026-12-11", "window": "12월 11일 오전(KST) 확인. 반응 수는 공개 글에 표시된 답글·댓글의 표본입니다.", "issues": [{"id": "gemini-transcribe", "short": "Gemini 전사 모델 2종", "category": "모델", "score": 93, "title": "Google, 실시간 통화와 장시간 녹음용 Gemini 전사 모델 공개", "leadSub": "통화용 Live 1은 88개 언어를 지원합니다. 파일 전사용 Transcribe 1은 녹음 한 건을 최대 8시간까지 처리합니다.", "verdict": "도입 판단에는 평균 오류율과 함께 실제 통화의 소음, 억양, 언어 전환, 화자 구분을 봐야 합니다.", "news": "Google이 실시간 음성 스트리밍용 Gemini Transcribe Live 1과 녹음 파일용 Gemini Transcribe 1을 Gemini API와 AI Studio에 내놨습니다. 두 모델은 이름과 전문 용어를 최대 1,000개 등록할 수 있습니다. 파일 전사 모델은 93개 언어와 단어별 타임스탬프를 지원합니다. Google이 공개한 최대 8명 화자 구분은 15분 미만의 녹음 조건입니다. 발표에 인용된 Artificial Analysis의 비실시간 단어 오류율은 이전 모델 2.6%, 새 모델 2.2%였습니다.", "sources": [{"label": "Google 발표", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"}, {"label": "Artificial Analysis 음성 전사 평가", "url": "https://artificialanalysis.ai/speech-to-text/streaming"}], "mentions": {"x": 128, "reddit": 0, "hn": 222}, "voices": {"x": {"gist": "DeepMind 발표 답글은 실제 음성 조건을 물었습니다. @4buck_s는 타갈로그어와 영어를 섞는 Taglish, @petrusenko_max는 여러 사람이 겹쳐 말하는 경우의 오류율을 질문했습니다. @Hashim__Syed는 최대 8시간 파일 처리와 15분 미만 화자 구분 조건의 차이를 짚었습니다.", "links": [{"label": "혼용 언어 질문", "url": "https://nitter.tiekoetter.is/4buck_s/status/2131091206360715568"}, {"label": "동시 발화 질문", "url": "https://nitter.tiekoetter.is/petrusenko_max/status/2131100928623489382"}, {"label": "화자 구분 조건 질문", "url": "https://nitter.tiekoetter.is/Hashim__Syed/status/2131084903718789159"}]}, "hn": {"gist": "Hacker News에서는 무료 로컬 전사로 충분하다는 의견과, 지방의회 회의처럼 이름과 전문 용어를 정확히 알아들어야 할 때 사용자 어휘 목록이 중요하다는 경험담이 나왔습니다. 회의를 기록하고 요약하는 편의와 녹음의 동의·보관 범위를 함께 논의했습니다.", "links": [{"label": "로컬 전사 비용 비교", "url": "https://news.ycombinator.com/item?id=50841140"}, {"label": "지방의회 전사 경험", "url": "https://news.ycombinator.com/item?id=50841557"}, {"label": "녹음 장기 보관 우려", "url": "https://news.ycombinator.com/item?id=50841594"}]}}, "xThreads": [{"label": "Google DeepMind 발표 타래", "url": "https://nitter.tiekoetter.is/GoogleDeepMind/status/2131074195765227562"}], "reactions": {"x": [{"stance": "pos", "url": "https://nitter.tiekoetter.is/jeissonabc29/status/2131134118830252140"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/Eniiggman/status/2131100793709191532"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/tenignull/status/2131075644624953635"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/4buck_s/status/2131091206360715568"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/roman_vaisman/status/2131079495176360177"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/petrusenko_max/status/2131100928623489382"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/Sumohax0r/status/2131088616176976157"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/liberal_gorus/status/2131108004670079007"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/tmullins69/status/2131081812634165678"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/legendeIA/status/2131124497898229845"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/DC_CowboyHouse/status/2131086497558458393"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/seghiri_tarek/status/2131082707887133056"}, {"stance": "neg", "url": "https://nitter.tiekoetter.is/revmarsonal/status/2131082403837825177"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/danielnitu/status/2131099041278657023"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/HenryMichaelso4/status/2131075386448740400"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/Forhanix/status/2131164553409138961"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/jacalulu/status/2131105506395930863"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/dtfiori/status/2131083308805271571"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/Hashim__Syed/status/2131084903718789159"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/ChanduBodd/status/2131077781400465833"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/ronchumaceiro/status/2131096113427992895"}], "hn": [{"stance": "neg", "url": "https://news.ycombinator.com/item?id=50841594"}, {"stance": "neg", "url": "https://news.ycombinator.com/item?id=50841140"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50841557"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50843727"}, {"stance": "neg", "url": "https://news.ycombinator.com/item?id=50841978"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50842398"}, {"stance": "pos", "url": "https://news.ycombinator.com/item?id=50843358"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50844291"}, {"stance": "pos", "url": "https://news.ycombinator.com/item?id=50844118"}, {"stance": "pos", "url": "https://news.ycombinator.com/item?id=50841275"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50843834"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50842822"}]}, "charts": [{"title": "Gemini 파일 전사 단어 오류율", "sub": "Artificial Analysis 비실시간 평가 · 낮을수록 좋음", "unit": "%", "max": 3, "rows": [{"label": "Transcribe 1", "value": 2.2, "detail": "신규 모델", "hl": true}, {"label": "3.5 Transcribe", "value": 2.6, "detail": "이전 모델", "hl": false}], "note": "Google 발표가 인용한 같은 비실시간 평가입니다. 통화 환경의 스트리밍 오류율은 별도 평가입니다."}], "chartSource": {"label": "Google 발표의 평가 수치", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"}, "video": {"title": "영상 · 소음이 있는 전화 전사 데모", "description": "전화 대역의 음성과 배경 대화가 섞인 상황에서 Google이 공개한 실시간 모델의 동작을 볼 수 있습니다.", "media": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/gemini_transcribe_live_1_contact_center_v8_final_full.mp4", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"}}, {"id": "alphafold-kinome", "short": "AlphaFold Kinome 예측 공개", "category": "연구", "score": 90, "title": "DeepMind, AlphaFold Kinome으로 단백질 신호 관계 예측", "leadSub": "EMBL-EBI와 함께 사람과 모델 생물 5종의 예측 1억 5천만 건 이상을 공개했습니다.", "verdict": "연구자가 실험으로 확인할 후보를 줄이는 데 쓰이는 모델입니다. 후보 순위와 예측 신뢰도가 핵심입니다.", "news": "Google DeepMind는 단백질 구조 예측을 바탕으로 어떤 인산화효소(키나아제)가 특정 단백질 부위와 관련될지 순위를 매기는 AlphaFold Kinome을 공개했습니다. 개발팀이 공개한 사람 대상 평가에서 알려진 효소는 모델의 상위 12개 후보 안에 드는 것이 전형적이었고, 비교한 펩타이드 실험 기반 순위에서는 상위 33개였습니다. 예측은 AlphaFold Database에서 비상업적 연구에 제공됩니다. 실제 세포 안의 신호는 두 단백질이 같은 장소와 시점에 존재하는지에도 좌우됩니다.", "sources": [{"label": "Google DeepMind 발표", "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"}, {"label": "AlphaFold Database", "url": "https://alphafold.ebi.ac.uk/"}], "mentions": {"x": 392, "reddit": 42, "hn": 39}, "voices": {"x": {"gist": "Demis Hassabis는 이 작업을 가상 세포를 향한 진전으로 설명했습니다. @karlmehta는 단백질의 모양과 신호 관계를 각각 파악하는 차이를 강조했고, Hassabis의 타래에서는 컴퓨터가 추천한 후보를 실제로 확인하는 단계가 다음 병목이 될 수 있다는 질문이 나왔습니다.", "links": [{"label": "Hassabis의 글", "url": "https://nitter.tiekoetter.is/demishassabis/status/2131052223035810213"}, {"label": "신호 관계에 대한 의견", "url": "https://nitter.tiekoetter.is/karlmehta/status/2131054695581962735"}, {"label": "검증 병목 질문", "url": "https://nitter.tiekoetter.is/DakicDejan/status/2131054941854966222"}]}, "reddit": {"gist": "r/singularity에서 한 독자는 데이터 공개에 기대를 보였습니다. 다른 독자는 예측의 규모 외에도 실제 연구에서 어떤 시간이 절약되고 어떤 결과가 개선됐는지 정량적으로 알고 싶다고 했습니다.", "links": [{"label": "공개 데이터 반응", "url": "https://safereddit.com/r/singularity/comments/1yhk1dd/#19tx0h0n5bjmq"}, {"label": "연구 성과의 측정 질문", "url": "https://safereddit.com/r/singularity/comments/1yhk1dd/#19tx0itf9rrj9"}]}, "hn": {"gist": "Hacker News의 한 참여자는 계속 변하는 세포에 대한 정적인 관계 지도라는 점을 짚었습니다. 다른 참여자는 구조 예측을 대규모로 검증하기는 까다로운 데 비해 인산화 상태는 상대적으로 관찰할 수 있다며 검증 가능성에 주목했습니다.", "links": [{"label": "정적 지도와 동적 세포의 차이", "url": "https://news.ycombinator.com/item?id=50841456"}, {"label": "검증 가능성을 짚은 댓글", "url": "https://news.ycombinator.com/item?id=50838882"}]}}, "xThreads": [{"label": "DeepMind 발표 타래", "url": "https://nitter.tiekoetter.is/GoogleDeepMind/status/2131026645905551768"}, {"label": "Hassabis 타래", "url": "https://nitter.tiekoetter.is/demishassabis/status/2131052223035810213"}], "reactions": {"x": [{"stance": "pos", "url": "https://nitter.tiekoetter.is/karlmehta/status/2131054695581962735"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/Thunder_x01/status/2131029475332604358"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/giacomomasseron/status/2131027996723302493"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/Murat_PL/status/2131095126764048773"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/winston13111/status/2131034919547850980"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/Kurozora_kun/status/2131077871959437779"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/TheElliottSmith/status/2131053282789576887"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/GlitchyMagic_/status/2131053609773150562"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/SeanMcGuireMD/status/2131100076843884882"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/G4295269998080/status/2131054484876832956"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/DakicDejan/status/2131054941854966222"}], "hn": [{"stance": "pos", "url": "https://news.ycombinator.com/item?id=50838946"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50838882"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50841456"}, {"stance": "pos", "url": "https://news.ycombinator.com/item?id=50838918"}, {"stance": "pos", "url": "https://news.ycombinator.com/item?id=50839057"}]}, "charts": [{"title": "알려진 효소가 들어오는 후보 범위", "sub": "공개된 인간 단백질 부위 평가 · 작은 숫자는 짧은 후보 목록을 뜻함", "unit": "위 이내", "max": 35, "rows": [{"label": "AlphaFold Kinome", "value": 12, "detail": "알려진 효소의 전형적인 순위", "hl": true}, {"label": "펩타이드 실험", "value": 33, "detail": "비교 기준의 전형적인 순위", "hl": false}], "note": "연구팀이 발표한 평가 결과입니다. 후보 순위는 실제 세포에서의 기능 검증과 적용 범위에 따라 해석해야 합니다."}], "chartSource": {"label": "DeepMind 평가 설명", "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"}}, {"id": "qwen-svg", "short": "Qwen-SVG, 수정 가능한 생성물", "category": "생성 AI", "score": 85, "title": "Qwen-SVG, 이미지·움직임·음성을 편집 가능한 코드로", "leadSub": "Qwen 팀은 그래픽, 움직임, 자막, 오디오를 한 파일에서 다루는 샘플과 데모를 공개했습니다.", "verdict": "디자이너가 원하는 수정 단위를 출력에 남길 수 있는지가 중요한 실용성 기준입니다.", "news": "Qwen 팀의 Qwen-SVG 데모는 도형과 텍스트를 SVG 요소로 표현하고, 움직임에는 변환과 타이밍 규칙을 사용합니다. 소리는 파일에 수치로 저장하고 브라우저에서 복원하는 방식입니다. 팀은 하나의 샘플에서 그림·동작·자막·음성을 함께 시연했습니다. GitHub에 렌더링 예시와 일부 소스 파일이 올라왔으며, 데모가 보여주는 범위는 복잡한 현실 장면 전체를 포괄하기에는 아직 제한적이라고 팀이 설명했습니다.", "sources": [{"label": "Qwen-SVG 프로젝트와 데모", "url": "https://github.com/QwenLM/Qwen-SVG"}], "mentions": {"x": 302, "reddit": 0, "hn": 87}, "voices": {"x": {"gist": "Qwen 타래에서는 로고의 색만 수정하거나 벡터 도형을 손으로 고칠 수 있다는 점에 기대가 나왔습니다. @jaeger_design은 도형이 이름 있는 그룹으로 유지돼야 Figma에서 편집을 이어갈 수 있다고 짚었습니다. 모델 가중치 공개 일정을 물은 답글도 있었습니다.", "links": [{"label": "로고 색 변경 활용", "url": "https://nitter.tiekoetter.is/Thunder_x01/status/2130971580607959287"}, {"label": "디자인 도구로 가져오기 위한 조건", "url": "https://nitter.tiekoetter.is/jaeger_design/status/2131032614253555902"}, {"label": "가중치 공개 질문", "url": "https://nitter.tiekoetter.is/StudiosPet/status/2131058937676083227"}]}, "hn": {"gist": "텍스트에서 곧바로 단순한 도형과 글자를 얻고 싶은 개발자는 이미지 생성 후 벡터 변환을 하는 과정에서 디테일이 손실된다고 설명했습니다. 다른 참여자는 이미지에서 벡터로 바꾸는 별도 작업에는 Baidu의 Unlimited SVG가 더 좋아 보인다고 평가했습니다. 두 의견이 비교한 작업의 입력이 다릅니다.", "links": [{"label": "텍스트에서 SVG가 필요한 사례", "url": "https://news.ycombinator.com/item?id=50841223"}, {"label": "이미지 벡터화 비교", "url": "https://news.ycombinator.com/item?id=50837882"}]}}, "xThreads": [{"label": "Qwen 공개 타래", "url": "https://nitter.tiekoetter.is/Alibaba_Qwen/status/2130971078004724007"}], "reactions": {"x": [{"stance": "pos", "url": "https://nitter.tiekoetter.is/txtnurcahyo/status/2130987140230136060"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/jimmycheng722/status/2130974409443983774"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/Thunder_x01/status/2130971580607959287"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/ElectronDev/status/2130977040153362606"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/theredarmy2436/status/2130988400073158954"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/gnotnuk/status/2131021179464888671"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/StudiosPet/status/2131058937676083227"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/codyavant/status/2130997973991453007"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/qiwiview/status/2131001037012304012"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/salarzai_/status/2130989040396882422"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/kobez_01/status/2131054584944840975"}, {"stance": "pos", "url": "https://nitter.tiekoetter.is/TAAFTResearch/status/2130979790169751855"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/stevedekorte/status/2131016274855739424"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/jaeger_design/status/2131032614253555902"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/aicomputeradar/status/2130996510028435962"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/RamyWafaa/status/2131048320491811291"}, {"stance": "neu", "url": "https://nitter.tiekoetter.is/Sunburst0217/status/2131058889869459754"}], "hn": [{"stance": "pos", "url": "https://news.ycombinator.com/item?id=50839403"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50840858"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50841531"}, {"stance": "pos", "url": "https://news.ycombinator.com/item?id=50837836"}, {"stance": "neg", "url": "https://news.ycombinator.com/item?id=50837882"}, {"stance": "pos", "url": "https://news.ycombinator.com/item?id=50837795"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50838069"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50837703"}]}}, {"id": "zaya-diffusion", "short": "ZAYA 확산 언어 모델 공개", "category": "오픈 모델", "score": 78, "title": "Zyphra, 초안과 검증에 같은 가중치를 쓰는 ZAYA 공개", "leadSub": "개발사는 전체 88억·활성 13억 파라미터 모델의 가중치와 실행 도구를 공개했습니다.", "verdict": "서버 처리량과 내 장비에서의 체감 속도는 평가 조건이 다릅니다. 필요한 메모리와 양자화 성능을 함께 봐야 합니다.", "news": "Zyphra의 ZAYA1.5-8B-Diffusion은 여러 토큰을 한 번에 초안으로 만들고 그 초안을 순차적으로 검증하는 데 같은 가중치를 사용합니다. 회사는 이 방식의 디코딩이 자체 순차 방식 대비 최대 2.1배 빠르다고 보고했습니다. 자체 공개 수치는 SWE-bench Verified 61.1%와 NVIDIA B200 한 장의 단일 요청 기준 초당 약 1,200 디코딩 토큰입니다. 128개 동시 요청 환경의 초당 2만 5천 토큰 이상은 합산 처리량입니다. 모델 카드는 Apache 2.0 가중치와 관련 실행 안내를 제공합니다.", "sources": [{"label": "Zyphra 기술 발표", "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"}, {"label": "Hugging Face 모델 카드", "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion"}], "mentions": {"x": 0, "reddit": 13, "hn": 10}, "voices": {"reddit": {"gist": "r/LocalLLaMA에서는 llama.cpp와 CPU 실행을 물었고, NPU 같은 기기 내 하드웨어에서의 성능이 더 흥미롭다는 의견도 나왔습니다. 더 큰 Qwen 모델의 다른 환경 속도와 비교해 ZAYA 최적화 여지를 묻는 글도 있었습니다. 비교에 쓰인 하드웨어와 부하 조건이 달랐습니다.", "links": [{"label": "llama.cpp 질문", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txkfwr05l6o"}, {"label": "NPU 사용 의견", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txmandroz28"}, {"label": "속도 비교 질문", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txngq83elc1"}]}, "hn": {"gist": "Hacker News에서는 양자화했을 때 한 자릿수 GB VRAM에서 동작하는지, 활성 파라미터 수가 작아도 전체 가중치가 차지하는 로컬 메모리 부담을 어떻게 봐야 하는지가 쟁점이었습니다. 자체 코딩·분석 벤치마크에 넣어 비교해보겠다는 의견도 나왔습니다.", "links": [{"label": "양자화·VRAM 질문", "url": "https://news.ycombinator.com/item?id=50845111"}, {"label": "전체 가중치 메모리 질문", "url": "https://news.ycombinator.com/item?id=50845370"}, {"label": "사용자 벤치마크 계획", "url": "https://news.ycombinator.com/item?id=50845817"}]}}, "reactions": {"reddit": [{"stance": "neu", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txkfwr05l6o"}, {"stance": "neu", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txmandroz28"}, {"stance": "pos", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txmdpgilz0l"}, {"stance": "pos", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txmjfi5c60w"}, {"stance": "neu", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txlv209g51c"}, {"stance": "neg", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txngq83elc1"}, {"stance": "neu", "url": "https://safereddit.com/r/LocalLLaMA/comments/1yhurum/#19txnunekhm68"}], "hn": [{"stance": "neu", "url": "https://news.ycombinator.com/item?id=50845057"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50845817"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50845111"}, {"stance": "neu", "url": "https://news.ycombinator.com/item?id=50845370"}, {"stance": "pos", "url": "https://news.ycombinator.com/item?id=50844916"}]}}], "appendix": {"title": "Lovable은 에이전트가 만든 초안을 어떻게 평가하나", "byline": "Latent Space × Syntax.fm · Lovable 공동창업자·CTO Fabian Hedin · 12월 11일 한국 시간 공개", "points": [{"title": "병렬 탐색 뒤에 결과를 합치는 단계가 있습니다.", "text": "Hedin은 에이전트와 작업 컴퓨터를 복제해 같은 문제를 여러 방향으로 탐색시키고, 마지막에 사용자에게 줄 해법 하나로 합치는 구조를 설명했습니다. 100개는 구조를 설명한 예시였습니다.", "link": {"label": "11:05부터", "url": "https://www.youtube.com/watch?v=BSh9_j5MtOA&t=665s"}}, {"title": "첫 화면의 완성도를 따로 평가합니다.", "text": "디자인팀은 생성 결과의 첫 화면을 평가해, 사용자가 디자인 방향을 정하지 않았을 때 기본 선택이 일관되게 나오도록 했습니다. 새 모델이 나올 때는 실제 Lovable 환경에서 A/B 테스트를 한다고 설명했습니다.", "link": {"label": "19:36부터", "url": "https://www.youtube.com/watch?v=BSh9_j5MtOA&t=1176s"}}, {"title": "빌드 도구는 입출력과 테스트로 비교합니다.", "text": "Vite를 자사 실행 환경에 맞춰 최적화한 사례에서, 진행진은 동일한 입출력과 기존 테스트 케이스가 검증 기준을 제공한다고 짚었습니다. Hedin은 작은 메모리 차이도 실행량이 많으면 운영비에 영향을 준다고 설명했습니다.", "link": {"label": "30:45부터", "url": "https://www.youtube.com/watch?v=BSh9_j5MtOA&t=1845s"}}], "sources": [{"label": "에피소드", "url": "https://latent.space/p/lovable/"}, {"label": "공개 대본(VTT)", "url": "https://rss.beehiiv.com/podcasts/transcriptions/01a26195-7b62-7fe4-a5bd-c036bdddd958.vtt"}, {"label": "전체 영상", "url": "https://www.youtube.com/watch?v=BSh9_j5MtOA"}]}, "person": {"name": "Demis Hassabis", "handle": "@demishassabis", "role": "Google DeepMind 공동창업자·CEO", "issueId": "alphafold-kinome", "profile": [{"label": "나이", "value": "만 50세 (2026년 12월 11일 기준)", "source": {"label": "노벨위원회 생년월일", "url": "https://www.nobelprize.org/prizes/chemistry/2024/hassabis/facts/"}}, {"label": "국적", "value": "영국", "source": {"label": "Britannica 인물 소개", "url": "https://www.britannica.com/biography/Demis-Hassabis"}}, {"label": "학력", "value": "케임브리지대 컴퓨터과학 학사, 유니버시티 칼리지 런던(UCL) 인지신경과학 박사", "source": {"label": "Britannica 이력", "url": "https://www.britannica.com/biography/Demis-Hassabis"}}], "tweet": {"text": "AlphaFold 3를 바탕으로 질병 이해를 앞당기고, 가상 세포를 만들겠다는 오랜 목표에 한 걸음 가까워졌습니다.", "original": "It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell.", "date": "12월 11일 00:43 KST", "url": "https://nitter.tiekoetter.is/demishassabis/status/2131052223035810213"}, "impact": "Hassabis가 말한 목표는 가상 세포입니다. 이번 성과가 구체적으로 보여준 것은 단백질 신호 관계의 후보를 좁힐 수 있다는 점입니다. 구조 예측에서 상호작용 예측으로 연구 범위를 넓혀온 이력이 이 차이를 설명합니다.", "bio": [{"when": "1998년", "what": "게임 스튜디오 Elixir Studios를 설립했습니다.", "source": {"label": "Britannica", "url": "https://www.britannica.com/biography/Demis-Hassabis"}}, {"when": "2014년", "what": "공동창업한 DeepMind가 Google에 인수된 뒤 CEO를 맡았습니다.", "source": {"label": "Britannica", "url": "https://www.britannica.com/biography/Demis-Hassabis"}}, {"when": "2016년", "what": "AlphaGo 논문 공동저자입니다. 신경망과 탐색을 결합해 바둑 프로그램의 성능을 높였고, AlphaGo는 같은 해 이세돌과의 대국에서 4승을 거뒀습니다.", "source": {"label": "AlphaGo 논문", "url": "https://www.nature.com/articles/nature16961"}}, {"when": "2021년", "what": "AlphaFold2 논문 공동저자입니다. 아미노산 서열에서 단백질 구조를 예측하는 정확도를 높여, 실험할 구조 가설을 세우는 데 쓸 수 있게 했습니다.", "source": {"label": "AlphaFold2 논문", "url": "https://www.nature.com/articles/s41586-021-03819-2"}}, {"when": "2024년", "what": "단백질 구조 예측 공로로 John Jumper와 함께 노벨 화학상 절반을 공동 수상했습니다.", "source": {"label": "노벨위원회", "url": "https://www.nobelprize.org/prizes/chemistry/2024/hassabis/facts/"}}]}};
+const ISSUES = EDITION.issues;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =====================================================================
+   유틸
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, html = '') => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (html) n.innerHTML = html;
+  return n;
+};
+const num = v => v.toLocaleString('ko-KR');
+const kfmt = v => v >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, '') + '만' : v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, '') + '천' : String(v);
+const total = m => m.x + m.reddit + m.hn;
+/* 출처 링크: 문자열(링크 없음) 또는 {label, url} */
+const linkHTML = s => typeof s === 'string' ? `<span>${s}</span>` : `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`;
+
+const STANCE = {
+  pos: { label: '긍정', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="var(--pos)"/><path d="M4 7h6M7 4v6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  mid: { label: '회의', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="#8A8F9E"/><path d="M4.5 7h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  neg: { label: '부정', icon: '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="var(--neg)"/><path d="M4.8 4.8l4.4 4.4M9.2 4.8l-4.4 4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+};
+
+/* 툴팁 */
+const tip = $('#tip');
+function showTip(html, x, y) {
+  tip.innerHTML = html;
+  tip.classList.add('is-on');
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 14, top = y - h - 12;
+  if (left + w > window.innerWidth - 8) left = Math.max(8, x - w - 14);
+  if (top < 8) top = y + 16;
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+}
+function hideTip() { tip.classList.remove('is-on'); }
+function bindTip(node, htmlFn) {
+  node.addEventListener('pointermove', e => showTip(htmlFn(), e.clientX, e.clientY));
+  node.addEventListener('pointerleave', hideTip);
+  node.addEventListener('focus', () => { const r = node.getBoundingClientRect(); showTip(htmlFn(), r.left + r.width / 2, r.top); });
+  node.addEventListener('blur', hideTip);
+}
+
+/* 화면에 들어오면 .in 을 붙인다 (데이터가 그려지는 연출의 방아쇠) */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    if (e.target.matches('[data-count]')) countUp(e.target);
+    revealIO.unobserve(e.target);
+  });
+}, { rootMargin: '0px 0px -12% 0px' });
+const reveal = node => { node.setAttribute('data-reveal', ''); revealIO.observe(node); return node; };
+
+function countUp(node) {
+  const end = +node.dataset.count;
+  if (REDUCED) { node.textContent = num(end); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => {
+    const p = Math.min(1, (t - t0) / dur);
+    node.textContent = num(Math.round(end * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* =====================================================================
+   표지
+   ===================================================================== */
+function renderCover() {
+  const d = new Date(EDITION.date + 'T00:00:00');
+  const day = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  $('#ed-date').textContent = EDITION.date + ' Edition';
+  $('#ed-day').textContent = day + '요일 아침 발행';
+  $('#ed-count').textContent = '오늘의 이슈 ' + ISSUES.length + '건';
+  $('#ed-window').textContent = EDITION.window || '';
+
+  const lead = ISSUES[0];
+  $('#cover-lead').href = '#' + lead.id;
+  $('#cover-title').innerHTML = lead.title.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  $('#cover-sub').textContent = lead.leadSub || lead.verdict;
+  const lines = $('#cover-lines');
+  ISSUES.slice(1).forEach((iss, i) => {
+    lines.appendChild(el('li', { style: `--i:${i}` }, `<a href="#${iss.id}"><b>${i + 2}</b><span>${iss.short}<small>${iss.category}, 언급 ${kfmt(total(iss.mentions))}건</small></span></a>`));
+  });
+
+  // 워드마크를 화면 폭에 꼭 맞춘다
+  const wm = $('#wordmark');
+  const fit = () => {
+    const box = wm.parentElement.clientWidth - parseFloat(getComputedStyle(wm.parentElement).paddingLeft) * 2;
+    wm.style.fontSize = '100px';
+    const stacked = getComputedStyle(wm.firstElementChild).display === 'block';
+    const w = stacked ? Math.max(...[...wm.children].map(s => { s.style.display = 'inline-block'; const v = s.getBoundingClientRect().width; s.style.display = ''; return v; })) : (() => { wm.style.display = 'inline-block'; const v = wm.getBoundingClientRect().width; wm.style.display = ''; return v; })();
+    wm.style.fontSize = Math.min(260, Math.floor(100 * box / w * 0.985)) + 'px';
+  };
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); document.body.classList.add('is-ready'); });
+  setTimeout(() => document.body.classList.add('is-ready'), 1200);
+}
+
+/* 표지의 물결: 수면 아래로 흐르는 네 겹의 흐름 */
+function runCurrents() {
+  const svg = $('#currents');
+  const paths = [...svg.querySelectorAll('path')];
+  const W = 1000, H = 160, N = 90;
+  const layers = [
+    { base: 40, amp: 16, k: 0.9, sp: 0.00016, th: 150, ph: 0.0 },
+    { base: 58, amp: 20, k: 1.2, sp: -0.00022, th: 40, ph: 1.7 },
+    { base: 92, amp: 16, k: 1.5, sp: 0.00030, th: 16, ph: 3.1 },
+    { base: 118, amp: 13, k: 1.9, sp: -0.00038, th: 9, ph: 4.6 },
+  ];
+  const draw = t => {
+    layers.forEach((L, i) => {
+      const top = [], bot = [];
+      for (let n = 0; n <= N; n++) {
+        const x = n / N, px = x * W;
+        const y = L.base + L.amp * Math.sin(x * Math.PI * 2 * L.k + t * L.sp * 6.283 + L.ph) + L.amp * .35 * Math.sin(x * Math.PI * 2 * L.k * 1.7 - t * L.sp * 9 + L.ph * 2);
+        const th = i === 0 ? H : L.th * (0.65 + 0.35 * Math.sin(x * 6.283 * 0.8 + t * L.sp * 4 + L.ph));
+        top.push(`${px.toFixed(1)},${y.toFixed(1)}`);
+        bot.push(`${px.toFixed(1)},${(i === 0 ? H : y + Math.max(2, th)).toFixed(1)}`);
+      }
+      paths[i].setAttribute('d', 'M' + top.join('L') + 'L' + bot.reverse().join('L') + 'Z');
+    });
+  };
+  draw(0);
+  if (REDUCED) return;
+  let on = true;
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) requestAnimationFrame(loop); }).observe(svg);
+  const loop = t => { if (!on) return; draw(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
+/* =====================================================================
+   고정 내비게이션
+   ===================================================================== */
+function renderNav() {
+  const chips = $('#nav-chips');
+  ISSUES.forEach((iss, i) => chips.appendChild(el('a', { class: 'nav-chip', href: '#' + iss.id, 'data-target': iss.id, title: iss.short }, `<b>${i + 1}</b><span>${iss.short}</span>`)));
+  if (EDITION.appendix) chips.appendChild(el('a', { class: 'nav-chip', href: '#appendix', 'data-target': 'appendix', title: '팟캐스트 부록' }, '<span>팟캐스트 부록</span>'));
+  if (EDITION.person) chips.appendChild(el('a', { class: 'nav-chip', href: '#person', 'data-target': 'person', title: '오늘의 인물' }, `<b>P</b><span>오늘의 인물</span>`));
+  const nav = $('#nav'), bar = $('#nav-progress'), cover = $('#top');
+  const onScroll = () => {
+    nav.classList.toggle('is-on', scrollY > cover.offsetHeight - 60);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const all = [...chips.children];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      all.forEach(c => {
+        const cur = c.dataset.target === e.target.id;
+        c.classList.toggle('is-current', cur);
+        if (cur) chips.scrollTo({ left: c.offsetLeft - chips.clientWidth / 2 + c.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
+      });
+    });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  ISSUES.forEach(i => io.observe(document.getElementById(i.id)));
+  if (EDITION.appendix) io.observe($('#appendix'));
+  if (EDITION.person) io.observe($('#person'));
+}
+
+/* =====================================================================
+   Today's Rundown
+   ===================================================================== */
+function renderBoard() {
+  const list = $('#board-list');
+  const maxTotal = Math.max(...ISSUES.map(i => total(i.mentions)));
+  ISSUES.forEach((iss, idx) => {
+    const li = el('li');
+    const a = el('a', { class: 'board-row', href: '#' + iss.id });
+    a.innerHTML = `<span class="board-rank">${idx + 1}</span><span class="board-title">${iss.short}</span>`;
+    const wrap = el('span', { class: 'board-bar-wrap' });
+    const stack = el('span', { class: 'stack', style: `--i:${idx}`, role: 'img', 'aria-label': `${iss.short} 언급량: ` + SOURCES.map(s => `${s.name} ${num(iss.mentions[s.key])}건`).join(', ') });
+    stack.style.width = Math.max(3, total(iss.mentions) / maxTotal * 76) + '%';
+    SOURCES.forEach(s => {
+      if (!iss.mentions[s.key]) return;
+      const seg = el('span');
+      seg.style.background = s.color;
+      seg.style.flex = iss.mentions[s.key] + ' 0 0';
+      seg.style.minWidth = '2px';
+      stack.appendChild(seg);
+    });
+    bindTip(a, () => `<b>${iss.short}</b>${SOURCES.map(t => `<div class="row"><i style="background:${t.color}"></i>${t.name} ${num(iss.mentions[t.key])}건</div>`).join('')}`);
+    wrap.appendChild(stack);
+    wrap.appendChild(el('span', { class: 'board-total' }, kfmt(total(iss.mentions)) + '건'));
+    a.appendChild(wrap);
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+  $('#board-table').innerHTML = `<table class="data-table"><thead><tr><th>이슈</th><th>중요도</th><th>X</th><th>Reddit</th><th>Hacker News</th></tr></thead><tbody>${
+    ISSUES.map((i, n) => `<tr><td>${n + 1}. ${i.short}</td><td>${i.score}</td><td>${num(i.mentions.x)}</td><td>${num(i.mentions.reddit)}</td><td>${num(i.mentions.hn)}</td></tr>`).join('')
+  }</tbody></table>`;
+  const btn = $('#board-toggle');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    $('#board-table').hidden = open;
+    list.hidden = !open;
+    btn.textContent = open ? '표로 보기' : '막대로 보기';
+  });
+}
+
+/* =====================================================================
+   Loud vs. Important: 언급량(가로, 로그) × 중요도(세로)
+   ===================================================================== */
+function renderMap() {
+  const holder = $('#map');
+  const pts = ISSUES.map((iss, i) => ({ iss, rank: i + 1, m: Math.max(1, total(iss.mentions)), s: iss.score }));
+  const draw = () => {
+    const W = Math.max(holder.clientWidth - 36, 240), H = W < 420 ? 300 : 360;
+    const m = { t: 16, r: 18, b: 40, l: 38 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const lo = Math.log10(Math.min(...pts.map(p => p.m)) * 0.6), hi = Math.log10(Math.max(...pts.map(p => p.m)) * 1.6);
+    const sLo = Math.floor((Math.min(...pts.map(p => p.s)) - 8) / 10) * 10, sHi = 100;
+    const xs = v => m.l + (Math.log10(v) - lo) / (hi - lo) * iw;
+    const ys = v => m.t + ih - (v - sLo) / (sHi - sLo) * ih;
+    let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="이슈별 언급량과 중요도. ${pts.map(p => `${p.rank}위 ${p.iss.short}: 중요도 ${p.s}, 언급 ${num(p.m)}건`).join('. ')}">`;
+    for (let v = sLo; v <= sHi; v += 10) {
+      svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v === sLo ? '#B4B8C4' : '#E7E8EC'}"/>`;
+      svg += `<text x="${m.l - 8}" y="${ys(v) + 4}" text-anchor="end" font-size="11" fill="#4A4E5C">${v}</text>`;
+    }
+    [100, 300, 1000, 3000, 10000, 30000, 100000, 300000].filter(v => Math.log10(v) >= lo && Math.log10(v) <= hi).forEach(v => {
+      svg += `<line x1="${xs(v)}" x2="${xs(v)}" y1="${m.t}" y2="${m.t + ih}" stroke="#E7E8EC"/>`;
+      svg += `<text x="${xs(v)}" y="${m.t + ih + 16}" text-anchor="middle" font-size="11" fill="#4A4E5C">${kfmt(v)}</text>`;
+    });
+    svg += `<text x="${m.l + iw}" y="${H - 6}" text-anchor="end" font-size="11" fill="#4A4E5C">확인한 답글·댓글 (건, 로그 눈금)</text>`;
+    svg += `<text x="${m.l}" y="${m.t - 4}" font-size="11" fill="#4A4E5C">중요도</text>`;
+    svg += `<text x="${m.l + 8}" y="${m.t + 18}" font-size="12" font-weight="600" fill="#8A8F9E">조용하지만 중요</text>`;
+    svg += `<text x="${m.l + iw - 8}" y="${m.t + ih - 10}" text-anchor="end" font-size="12" font-weight="600" fill="#8A8F9E">시끄럽지만 덜 중요</text>`;
+    const showLabel = W >= 440;
+    pts.forEach((p, i) => {
+      const cx = xs(p.m), cy = ys(p.s), left = cx > m.l + iw * 0.62;
+      svg += `<g class="map-dot" data-i="${i}" style="--i:${i}" tabindex="0" role="link" aria-label="${p.rank}위 ${p.iss.short}로 이동">`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="24" fill="transparent"/><circle cx="${cx}" cy="${cy}" r="15" fill="var(--klein)" stroke="#fff" stroke-width="2"/>`;
+      svg += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Hahmlet, serif" pointer-events="none">${p.rank}</text>`;
+      if (showLabel) svg += `<text x="${cx + (left ? -22 : 22)}" y="${cy + 4}" text-anchor="${left ? 'end' : 'start'}" font-size="12" font-weight="600" fill="#000" pointer-events="none">${p.iss.short}</text>`;
+      svg += `</g>`;
+    });
+    holder.innerHTML = svg + '</svg>';
+    holder.querySelectorAll('.map-dot').forEach(g => {
+      const p = pts[+g.dataset.i];
+      bindTip(g, () => `<b>${p.rank}위 ${p.iss.short}</b>중요도 ${p.s}<br>언급 ${num(p.m)}건`);
+      const go = () => document.getElementById(p.iss.id).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    });
+  };
+  draw();
+  let lastW = holder.clientWidth;
+  new ResizeObserver(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; draw(); } }).observe(holder);
+}
+
+/* =====================================================================
+   차트: 반응 온도
+   ===================================================================== */
+
+/* =====================================================================
+   차트: 가로 막대
+   ===================================================================== */
+function hbarChart(cfg) {
+  const box = reveal(el('div', { class: 'chart-box' }));
+  box.innerHTML = `<h4 class="block-title">${cfg.title}</h4>${cfg.sub ? `<p class="block-sub">${cfg.sub}</p>` : ''}`;
+  const ul = el('ul', { class: 'hbar' });
+  cfg.rows.forEach((r, i) => {
+    const li = el('li');
+    const valTxt = cfg.unit === '원' ? num(r.value) + '원' : r.value + (cfg.unit || '');
+    li.innerHTML = `<span class="lbl">${r.label}</span>`;
+    const track = el('span', { class: 'track' });
+    const bar = el('span', { class: 'bar' + (r.hl ? ' hl' : ''), style: `--i:${i}`, tabindex: '0', 'aria-label': `${r.label} ${valTxt}` });
+    bar.style.width = `max(2px, calc((100% - 64px) * ${r.value / cfg.max}))`;
+    bindTip(bar, () => `<b>${r.label}</b>${valTxt}${r.detail ? ` · ${r.detail}` : ''}`);
+    track.appendChild(bar);
+    track.appendChild(el('span', { class: 'val' }, valTxt));
+    li.appendChild(track);
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  if (cfg.note) box.appendChild(el('p', { class: 'note' }, cfg.note));
+  return box;
+}
+
+/* =====================================================================
+   차트: 선 (십자선 + 툴팁)
+   ===================================================================== */
+function lineChart(cfg) {
+  const box = reveal(el('div', { class: 'chart-box' }));
+  box.innerHTML = `<h3 class="block-title">${cfg.title}</h3><p class="block-sub">${cfg.sub || ''}</p>
+    <div class="legend" aria-hidden="true">${cfg.series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+  const unit = cfg.unit || '';
+  const holder = el('div', { role: 'img', 'aria-label': cfg.title + '. ' + cfg.series.map(s => `${s.name}: ` + s.values.map((v, i) => `${cfg.x[i]} ${v}${unit}`).join(', ')).join('. ') });
+  box.appendChild(holder);
+
+  const draw = () => {
+    const W = Math.max(holder.clientWidth, 240);
+    const H = 240;
+    const longest = Math.max(...cfg.series.map(s => s.name.length));
+    const m = { t: 10, r: 16 + longest * 12, b: 30, l: 34 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const yMin = cfg.yMin ?? 0, yMax = cfg.yMax;
+    const xs = i => m.l + (i / (cfg.x.length - 1)) * iw;
+    const ys = v => m.t + ih - ((v - yMin) / (yMax - yMin)) * ih;
+    let svg = `<svg class="chart-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+    for (let k = 0; k <= 4; k++) {
+      const t = yMin + (yMax - yMin) / 4 * k;
+      svg += `<line x1="${m.l}" x2="${m.l + iw}" y1="${ys(t)}" y2="${ys(t)}" stroke="${k === 0 ? '#B4B8C4' : '#E7E8EC'}"/>`;
+      svg += `<text x="${m.l - 8}" y="${ys(t) + 4}" text-anchor="end" font-size="11" fill="#4A4E5C" style="font-variant-numeric:tabular-nums">${Math.round(t)}</text>`;
+    }
+    const every = Math.ceil(cfg.x.length / Math.max(2, Math.floor(iw / 64)));
+    cfg.x.forEach((lab, i) => {
+      if (i % every === 0) svg += `<text x="${xs(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#4A4E5C">${lab}</text>`;
+    });
+    cfg.series.forEach(s => {
+      const d = s.values.map((v, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join('');
+      svg += `<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+    const ends = cfg.series.map(s => ({ s, y: ys(s.values[s.values.length - 1]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    svg += '<g class="end">';
+    ends.forEach(({ s, y }) => {
+      const last = s.values.length - 1;
+      svg += `<circle cx="${xs(last)}" cy="${ys(s.values[last])}" r="4.5" fill="${s.color}" stroke="#fff" stroke-width="2"/>`;
+      svg += `<text x="${xs(last) + 9}" y="${y + 4}" font-size="12" font-weight="600" fill="#000">${s.name}</text>`;
+    });
+    svg += '</g>';
+    svg += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" stroke="#000" opacity="0"/>`;
+    svg += cfg.series.map((s, k) => `<circle class="dot" data-k="${k}" r="5.5" fill="${s.color}" stroke="#fff" stroke-width="2" opacity="0"/>`).join('');
+    svg += `<rect class="hit" x="${m.l - 10}" y="${m.t}" width="${iw + 20}" height="${ih}" fill="transparent" tabindex="0" style="cursor:crosshair;outline:none"/></svg>`;
+    holder.innerHTML = svg;
+
+    const hit = holder.querySelector('.hit'), xh = holder.querySelector('.xh'), dots = holder.querySelectorAll('.dot');
+    let cur = -1;
+    const rect = () => holder.querySelector('svg').getBoundingClientRect();
+    const focusIdx = (i, cx, cy) => {
+      cur = i;
+      xh.setAttribute('x1', xs(i)); xh.setAttribute('x2', xs(i)); xh.setAttribute('opacity', '.35');
+      dots.forEach((d, k) => { d.setAttribute('cx', xs(i)); d.setAttribute('cy', ys(cfg.series[k].values[i])); d.setAttribute('opacity', '1'); });
+      showTip(`<b>${cfg.x[i]}</b>` + cfg.series.map(s => `<div class="row"><i style="background:${s.color}"></i>${s.name} ${s.values[i]}${unit}${s.raw ? ` (${num(s.raw[i])}건)` : ''}</div>`).join(''), cx, cy);
+    };
+    const clear = () => { xh.setAttribute('opacity', '0'); dots.forEach(d => d.setAttribute('opacity', '0')); hideTip(); cur = -1; };
+    hit.addEventListener('pointermove', e => {
+      const i = Math.max(0, Math.min(cfg.x.length - 1, Math.round((e.clientX - rect().left - m.l) / iw * (cfg.x.length - 1))));
+      focusIdx(i, e.clientX, e.clientY);
+    });
+    hit.addEventListener('pointerleave', clear);
+    hit.addEventListener('blur', clear);
+    hit.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const i = Math.max(0, Math.min(cfg.x.length - 1, (cur < 0 ? 0 : cur + (e.key === 'ArrowRight' ? 1 : -1))));
+      focusIdx(i, rect().left + xs(i), rect().top + m.t);
+    });
+    hit.addEventListener('focus', () => { const i = cur < 0 ? cfg.x.length - 1 : cur; focusIdx(i, rect().left + xs(i), rect().top + m.t); });
+  };
+  requestAnimationFrame(draw);
+  let lastW = 0;
+  new ResizeObserver(() => { if (holder.clientWidth !== lastW) { lastW = holder.clientWidth; draw(); } }).observe(holder);
+  return box;
+}
+
+const chartOf = cfg => cfg.type === 'line' ? lineChart(cfg) : hbarChart(cfg);
+
+function selectableChart(charts) {
+  const block = el('div');
+  const label = el('label', { class: 'chart-select' }, '비교 지표');
+  const select = el('select');
+  charts.forEach((chart, i) => select.appendChild(el('option', { value: i }, chart.title)));
+  label.appendChild(select);
+  block.appendChild(label);
+  const panel = el('div', { 'aria-live': 'polite' });
+  const draw = () => { panel.replaceChildren(chartOf(charts[Number(select.value)])); };
+  select.addEventListener('change', draw);
+  block.appendChild(panel);
+  draw();
+  return block;
+}
+
+/* =====================================================================
+   모델 성능 지표: Artificial Analysis Intelligence Index + Arena 점수
+   ===================================================================== */
+function scoreCard(name, d, modelLabel) {
+  const card = reveal(el('div', { class: 'score-card' }));
+  if (!d || d.pending) {
+    card.innerHTML = `<h4>${name}</h4><p class="score-fig is-pending">아직 등재되지 않았습니다</p><p class="score-note">${(d && d.note) || '등재되면 다음 호에서 다시 다룹니다.'}</p>`;
+    return card;
+  }
+  const rows = [{ label: modelLabel, value: d.value, hl: true }, ...(d.compare || [])].sort((a, b) => b.value - a.value);
+  const vals = rows.map(r => r.value), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo || 1) * 0.12;
+  const pos = v => ((v - (lo - pad)) / ((hi + pad) - (lo - pad)) * 100).toFixed(1);
+  card.innerHTML = `<h4>${name}</h4>
+    <p class="score-fig" data-count="${d.value}">${num(d.value)}</p>
+    <p class="score-note">${d.note || ''}</p>
+    <ul class="strip">${rows.map((r, i) => `<li class="${r.hl ? 'hl' : ''}"><span>${r.label}</span><span class="rail"><span class="dot" style="left:${pos(r.value)}%;--i:${i}" tabindex="0" data-tip="${r.label}: ${num(r.value)}"></span></span><span class="v">${num(r.value)}</span></li>`).join('')}</ul>
+    ${d.url ? `<a class="score-link" href="${d.url}" target="_blank" rel="noopener">${name}에서 보기</a>` : ''}`;
+  card.querySelectorAll('.dot').forEach(dot => bindTip(dot, () => `<b>${name}</b>${dot.dataset.tip}`));
+  return card;
+}
+function scoresBlock(iss) {
+  const ms = iss.modelScores;
+  const block = el('section', { class: 'block' });
+  block.innerHTML = `<h3 class="block-title">독립 성능 지표</h3><p class="block-sub">회사 발표가 아닌 제3자 평가 기준입니다${ms.asOf ? ` (${ms.asOf})` : ''}. 점은 비교 모델과의 상대 위치입니다.</p>`;
+  const grid = el('div', { class: 'scores' });
+  grid.appendChild(scoreCard((ms.aa && ms.aa.label) || 'Artificial Analysis Intelligence Index', ms.aa, ms.model));
+  grid.appendChild(scoreCard((ms.arena && ms.arena.label) || 'Arena 점수' + (ms.arena && ms.arena.board ? ` (${ms.arena.board})` : ''), ms.arena, ms.model));
+  block.appendChild(grid);
+  return block;
+}
+
+/* =====================================================================
+   이슈 렌더링
+   ===================================================================== */
+function quoteHTML(q, extra = '') {
+  const st = STANCE[q.stance];
+  return `<blockquote class="quote${extra}"><p>${q.text}</p>
+    <footer><span class="stance">${st.icon}${st.label}</span><b>${q.who}</b><span>${q.role}</span>${q.url ? `<a href="${q.url}" target="_blank" rel="noopener">원문</a>` : ''}</footer></blockquote>`;
+}
+function voicesHTML(iss, sources) {
+  const full = !iss.compact;
+  return sources.map(s => {
+    const v = iss.voices[s.key];
+    let h = `<div class="voice-col" style="--c:${s.color}"><h4>${s.name}</h4>`;
+    if (v.gist) h += `<p class="voice-gist">${v.gist}</p>`;
+    if (v.debate) h += `<div class="debate"><strong>주된 토론</strong><ol>${v.debate.map(d => `<li>${d}</li>`).join('')}</ol></div>`;
+    if (v.links?.length) h += '<p class="news-src">' + v.links.map(linkHTML).join('') + '</p>';
+    v.quotes?.forEach((q, i) => { h += quoteHTML(q, full && i >= 2 ? ' more' : ''); });
+    return h + '</div>';
+  }).join('');
+}
+
+function renderTemperature(reactions, xThreads) {
+  const sources = SOURCES.filter(({ key }) => (reactions?.[key]?.length ?? 0) >= 5);
+  if (!sources.length) return null;
+  const labels = { pos: '긍정', neu: '중립', neg: '부정' };
+  const block = el('section', { class: 'temperature' }, `<h4 class="block-title">반응 온도</h4>
+    <p class="block-sub">X는 공개 자료에서 확인한 주요 게시물의 타래에서, Reddit과 Hacker News는 원문 토론에 표시된 순서에서 관련 반응을 읽었습니다. 작성자당 한 건을 분류해 표본이 5건 이상인 출처에 비율을 표시합니다.</p>`);
+  sources.forEach(({ key, name, color }) => {
+    const sample = reactions[key];
+    const counts = { pos: 0, neu: 0, neg: 0 };
+    sample.forEach(({ stance }) => { counts[stance] += 1; });
+    const groups = Object.entries(counts).map(([stance, count]) => ({
+      stance, count, label: labels[stance],
+      percent: (100 * count / sample.length).toLocaleString('ko-KR', { maximumFractionDigits: 1 })
+    }));
+    const nameHTML = `<span class="temp-name"><i style="background:${color}" aria-hidden="true"></i>${name} · ${sample.length}개</span>`;
+    const segments = groups.filter(g => g.count > 0).map(g => `<span class="${g.stance}" style="flex:${g.count} 1 0"></span>`).join('');
+    const values = groups.map(g => `<span>${g.label} ${g.percent}% (${g.count}개)</span>`).join('');
+    const threadLinks = key === 'x' && xThreads?.length
+      ? `<p class="news-src">검토한 X 타래 ${xThreads.map(linkHTML).join('')}</p>`
+      : '';
+    const links = sample.map(({ stance, url }, i) =>
+      `<li>${linkHTML({ label: `#${i + 1} ${labels[stance]}`, url })}</li>`).join('');
+    block.appendChild(el('div', { class: 'temp-row' }, `${nameHTML}<div>
+      <div class="temp-bar" aria-hidden="true">${segments}</div><p class="temp-key">${values}</p>
+      <details class="temp-sample"><summary>분류한 원문</summary>${threadLinks}<ol>${links}</ol></details>
+    </div>`));
+  });
+  block.appendChild(el('p', { class: 'block-sub' }, '긍정은 지지·유용성 평가, 부정은 비판·우려, 중립은 질문·보충 설명·엇갈린 평가입니다. 비율은 확인한 표본에 한합니다.'));
+  return block;
+}
+function paperHTML(p, pid) {
+  return `<details class="paper">
+    <summary><span class="paper-badge">논문</span>
+      <span class="paper-title">${p.title}<small>${p.meta}</small></span>
+      <span class="paper-toggle" aria-hidden="true">+</span></summary>
+    <div class="paper-body"><div class="paper-grid"${p.chart ? '' : ' style="grid-template-columns:minmax(0,1fr)"'}>
+      <div>
+        <h5>핵심 내용</h5>
+        <ul>${p.points.map(t => `<li>${t}</li>`).join('')}</ul>
+        <p class="why"><b>왜 중요한가.</b> ${p.why}</p>
+        ${p.url ? `<a class="paper-link" href="${p.url}" target="_blank" rel="noopener">arXiv에서 원문 보기</a>` : ''}
+      </div>
+      <div id="${pid}"></div>
+    </div></div>
+  </details>`;
+}
+
+function renderIssue(iss, idx) {
+  const art = el('article', { class: 'issue' + (iss.compact ? ' issue--compact' : ''), id: iss.id, 'aria-labelledby': iss.id + '-h' });
+  art.innerHTML = `
+    <header class="issue-head">
+      <div class="issue-num" aria-label="${idx + 1}위">${idx + 1}</div>
+      <div>
+        <div class="issue-kicker">
+          <span class="chip">${iss.category}</span>
+          <span class="stat">중요도 <b data-count="${iss.score}">${iss.score}</b></span>
+          <span class="stat">언급 <b data-count="${total(iss.mentions)}">${num(total(iss.mentions))}</b>건</span>
+        </div>
+        <h2 id="${iss.id}-h">${iss.title}</h2>
+        ${iss.leadSub ? `<p class="lead-sub">${iss.leadSub}</p>` : ''}
+      </div>
+    </header>
+    <div class="verdict"><span class="verdict-tag">현장 한 줄</span><p>${iss.verdict}</p></div>
+    <div class="issue-main">
+      <div><p class="news">${iss.news}</p><p class="news-src">뉴스 출처 ${iss.sources.map(linkHTML).join('')}</p></div>
+
+    </div>`;
+  reveal(art.querySelector('.issue-num'));
+  reveal(art.querySelector('.issue-kicker'));
+  reveal(art.querySelector('.verdict'));
+
+  const voiceSources = SOURCES.filter(({ key }) => {
+    const voice = iss.voices?.[key];
+    return voice?.gist || voice?.debate?.length || voice?.quotes?.length;
+  });
+  if (voiceSources.length) {
+    const multiple = voiceSources.length > 1;
+    const vb = el('section', { class: 'block' }, '<h3 class="block-title">업계의 목소리</h3>');
+    const voices = el('div', {
+      class: multiple ? 'voices voices--multiple' : 'voices',
+      style: `--voice-count:${voiceSources.length}`,
+      ...(multiple ? { tabindex: '0', 'aria-label': '출처별 의견' } : {})
+    }, voicesHTML(iss, voiceSources));
+    vb.appendChild(voices);
+    if (multiple) vb.appendChild(el('p', { class: 'swipe-hint' }, '옆으로 넘기면 다른 출처의 의견을 볼 수 있습니다.'));
+    if (voices.querySelector('.more')) {
+      const b = el('button', { class: 'text-btn more-btn', type: 'button', 'aria-expanded': 'false' }, '의견 더 보기');
+      b.addEventListener('click', () => {
+        const open = voices.classList.toggle('is-open');
+        b.setAttribute('aria-expanded', String(open));
+        b.textContent = open ? '의견 접기' : '의견 더 보기';
+      });
+      vb.appendChild(b);
+    }
+    const temperature = renderTemperature(iss.reactions, iss.xThreads);
+    if (temperature) vb.appendChild(temperature);
+    art.appendChild(vb);
+  }
+
+  if (iss.modelScores) art.appendChild(scoresBlock(iss));
+
+  if (iss.charts && iss.charts.length) {
+    const cb = el('section', { class: 'block' });
+    cb.innerHTML = '<h3 class="block-title">수치로 보기</h3>';
+    cb.appendChild(iss.charts.length > 1 ? selectableChart(iss.charts) : chartOf(iss.charts[0]));
+    if (iss.chartSource) cb.appendChild(el('p', { class: 'news-src' }, linkHTML(iss.chartSource)));
+    art.appendChild(cb);
+  }
+
+  if (iss.video) {
+    const v = iss.video;
+    const block = el('section', { class: 'block' }, `<h3 class="block-title">${v.title}</h3><p class="block-sub">${v.description}</p>`);
+    const video = v.media
+      ? el('video', { class: 'video-embed', 'aria-label': v.title, src: v.media, controls: '', preload: 'none', playsinline: '' })
+      : el('iframe', { class: 'video-embed', title: v.title, src: v.embed, loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin', allowfullscreen: '' });
+    block.appendChild(video);
+    block.appendChild(el('p', { class: 'news-src' }, linkHTML({ label: '영상 원출처', url: v.url })));
+    art.appendChild(block);
+  }
+
+  if (iss.paper) {
+    const pid = iss.id + '-paper-chart';
+    const pb = el('section', { class: 'block' }, paperHTML(iss.paper, pid));
+    art.appendChild(pb);
+    const det = pb.querySelector('details');
+    let drawn = false;
+    det.addEventListener('toggle', () => {
+      if (det.open && !drawn && iss.paper.chart) { drawn = true; pb.querySelector('#' + pid).appendChild(chartOf(iss.paper.chart)); }
+    });
+  }
+  return art;
+}
+
+/* =====================================================================
+   팟캐스트 부록과 오늘의 인물
+   ===================================================================== */
+function renderAppendix() {
+  const p = EDITION.appendix;
+  if (!p) return;
+  const sec = $('#appendix');
+  sec.hidden = false;
+  sec.innerHTML = `<h2 class="sec-title" id="appendix-title">팟캐스트 부록</h2>
+    <h3 class="block-title">${p.title}</h3>
+    <p class="block-sub">${p.byline}</p>
+    <ol class="appendix-list">${p.points.map(point => `<li><b>${point.title}</b> ${point.text} ${linkHTML(point.link)}</li>`).join('')}</ol>
+    <p class="news-src">${p.sources.map(linkHTML).join('')}</p>`;
+}
+
+function renderPerson() {
+  const p = EDITION.person;
+  if (!p) return;
+  const sec = $('#person');
+  sec.hidden = false;
+  const rel = ISSUES.findIndex(i => i.id === p.issueId);
+  sec.innerHTML = `<div class="wrap">
+    <h2 class="sec-title" id="person-title">오늘의 인물</h2>
+    <div class="person-grid">
+      <div>
+        <blockquote class="person-quote" data-reveal><p>${p.tweet.text}</p></blockquote>
+        ${p.tweet.original ? `<p class="person-orig" lang="en">${p.tweet.original}</p>` : ''}
+        <p class="person-meta">
+          <span>${p.tweet.date || ''}</span>
+          ${p.tweet.url ? `<a href="${p.tweet.url}" target="_blank" rel="noopener">발언 원문</a>` : ''}
+          ${rel >= 0 ? `<a href="#${p.issueId}">관련 이슈: ${rel + 1}위 ${ISSUES[rel].short}</a>` : ''}
+        </p>
+        <p class="person-impact"><b>주목한 이유</b> ${p.impact}</p>
+      </div>
+      <aside class="person-card">
+        <h3 class="person-name">${p.name}</h3>
+        <p class="person-handle">${p.handle}</p>
+        <p class="person-role">${p.role}</p>
+        ${p.profile?.length ? `<dl class="person-facts">${p.profile.map(f => `<dt>${f.label}</dt><dd>${f.value}${f.source ? ' ' + linkHTML(f.source) : ''}</dd>`).join('')}</dl>` : ''}
+        <h4 class="person-career">주요 경력</h4>
+        <ul class="bio">${p.bio.map(b => `<li><b>${b.when}</b><span>${b.what}${b.source ? ' ' + linkHTML(b.source) : ''}</span></li>`).join('')}</ul>
+        ${p.sources && p.sources.length ? `<p class="bio-src">이력 출처: ${p.sources.map(linkHTML).join(', ')}</p>` : ''}
+      </aside>
+    </div></div>`;
+  revealIO.observe(sec.querySelector('.person-quote'));
+}
+
+/* =====================================================================
+   시작
+   ===================================================================== */
+renderCover();
+runCurrents();
+renderBoard();
+renderMap();
+ISSUES.forEach((iss, i) => $('#feed').appendChild(renderIssue(iss, i)));
+renderAppendix();
+renderPerson();
+renderNav();
+document.querySelectorAll('.overview [data-reveal]').forEach(n => revealIO.observe(n));
+</script>
+</body>
+</html>
