@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Undercurrent | 2026-12-15 Edition</title>
+<meta name="description" content="말로 영상을 편집한 스티브 웨이와 사용량 제한을 물은 사람들. 딥시크 플래시의 응답 시간과 청구서, 해커 뉴스의 실측 기록.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Undercurrent">
+<meta property="og:title" content="The Undercurrent | “키보드에서 해방되세요” “사용량 제한에서도요”">
+<meta property="og:description" content="말로 영상을 편집한 스티브 웨이와 사용량 제한을 물은 사람들. 딥시크 플래시의 응답 시간과 청구서, 해커 뉴스의 실측 기록.">
+<meta property="og:image" content="https://ezitsu.github.io/undercurrent/2026-12-15.og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F4F7;
+    --surface: #FFFFFF;
+    --ink: #000000;
+    --ink-2: #4A4E5C;
+    --hair: #DADDE4;
+    --klein: #1D2BE0;
+    --klein-deep: #1420B4;
+    --klein-lite: #4F5CFF;
+    --signal: #FFE14A;
+    /* 출처 정체성 (검증 완료: 3색 all-pairs) */
+    --x: #6A3CE0;
+    --reddit: #F2561D;
+    --hn: #00A383;
+    /* 반응 온도 (발산형: 파랑 ↔ 빨강, 회색 중립) */
+    --pos: #2370CD;
+    --neu: #C9CCD4;
+    --neg: #DC3C3D;
+    /* 순서형 램프 */
+    --ord-1: #84B9F3;
+    --ord-2: #2370CD;
+    --ord-3: #0E3D7E;
+    --display: "Hahmlet", "Noto Serif KR", serif;
+    --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--klein); outline-offset: 3px; }
+  .cover :focus-visible, .person :focus-visible { outline-color: var(--signal); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+  .cover .wrap { max-width: 1480px; }
+
+  /* ================= 표지 ================= */
+  .cover {
+    background: var(--klein);
+    color: #FFFFFF;
+    padding: 22px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 24px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  .cover-top strong { font-family: var(--display); font-weight: 700; font-size: 19px; }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 900;
+    line-height: .86;
+    letter-spacing: -0.045em;
+    margin: 18px 0 0;
+    font-size: 120px; /* JS가 화면 폭에 꼭 맞게 다시 잡는다 */
+    white-space: nowrap;
+  }
+  .wordmark span { display: inline-block; }
+  .tagline { margin: 18px 0 0; font-size: 18px; max-width: 34em; color: #DADDFF; }
+  .currents { display: block; width: 100%; height: clamp(90px, 13vw, 170px); margin-top: 10px; }
+  .cover-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    padding-top: 8px;
+    padding-bottom: clamp(36px, 6vw, 72px);
+    align-items: start;
+  }
+  .cover-lead { text-decoration: none; display: block; }
+  .cover-flag {
+    display: inline-block;
+    background: var(--signal);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .cover-title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(34px, 5.2vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  .cover-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .cover-title .w > span { display: inline-block; }
+  .cover-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; margin: 18px 0 0; max-width: 30em; color: #E6E8FF; }
+  .cover-go {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 22px; font-weight: 700; font-size: 16px;
+    border-bottom: 2px solid var(--signal); padding-bottom: 3px;
+  }
+  .cover-go svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+  .cover-lead:hover .cover-go svg { transform: translateY(4px); }
+  .cover-lines { list-style: none; margin: 0; padding: 0; border-top: 2px solid #FFFFFF; }
+  .cover-lines a {
+    display: grid; grid-template-columns: 44px 1fr; align-items: baseline; gap: 8px;
+    padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.28);
+    text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.4;
+    transition: padding-left .25s var(--ease), color .2s;
+  }
+  .cover-lines a:hover { padding-left: 8px; color: var(--signal); }
+  .cover-lines b { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--signal); }
+  .cover-lines small { display: block; font-weight: 400; font-size: 13px; color: #C7CBFF; }
+
+  /* ================= 고정 내비게이션 ================= */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(243, 244, 247, .92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--ink);
+    transform: translateY(-110%);
+    transition: transform .35s var(--ease);
+  }
+  .nav.is-on { transform: none; }
+  .nav-in { display: flex; align-items: center; gap: 16px; height: 52px; }
+  .nav-mark { font-family: var(--display); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+  .nav-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; padding: 4px 2px; }
+  .nav-chips::-webkit-scrollbar { display: none; }
+  .nav-chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+    height: 34px; min-width: 34px; padding: 0 11px; justify-content: center;
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: background .2s, color .2s;
+  }
+  .nav-chip b { font-family: var(--display); font-weight: 900; font-size: 16px; }
+  .nav-chip span { display: none; }
+  .nav-chip.is-current { background: var(--ink); color: var(--signal); }
+  .nav-chip.is-current span { display: inline; color: #FFFFFF; }
+  .nav-chip:hover { background: var(--signal); color: var(--ink); }
+  .nav-chip:hover span { color: var(--ink); }
+  .nav-progress { position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: var(--klein); transform-origin: left; transform: scaleX(0); }
+
+  /* ================= 판 읽기 (개요) ================= */
+  .overview { padding-top: clamp(36px, 6vw, 72px); padding-bottom: clamp(28px, 4vw, 48px); }
+  .overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .sec-title { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+  .sec-sub { margin: 8px 0 18px; font-size: 15px; color: var(--ink-2); max-width: 34em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .board-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .board-row {
+    display: grid; grid-template-columns: 46px 1fr; gap: 3px 10px;
+    padding: 12px 8px 12px 4px; border-bottom: 1px solid var(--hair);
+    text-decoration: none; transition: background .15s, padding-left .25s var(--ease);
+  }
+  .board-row:hover { background: var(--signal); padding-left: 12px; }
+  .board-rank { grid-row: span 2; font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; }
+  .board-title { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .board-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .stack { display: flex; gap: 2px; height: 10px; flex: 0 0 auto; }
+  .stack > span { display: block; height: 100%; }
+  .stack > span:first-child { border-radius: 4px 0 0 4px; }
+  .stack > span:last-child { border-radius: 0 4px 4px 0; }
+  .board-total { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .board-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+  .text-btn { font: inherit; font-weight: 600; color: var(--klein); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); }
+  .data-table th, .data-table td { padding: 8px 4px; border-bottom: 1px solid var(--hair); text-align: right; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table th { font-weight: 600; color: var(--ink-2); }
+  .map-box { background: var(--surface); padding: 18px 18px 10px; }
+  .map-box svg { display: block; width: 100%; overflow: visible; }
+  .map-dot { cursor: pointer; }
+  .map-dot circle { transition: r .2s var(--ease), fill .2s; }
+  .map-dot:hover circle, .map-dot:focus circle { fill: var(--ink); }
+  .map-dot:focus { outline: none; }
+
+  /* ================= 이슈 ================= */
+  .feed { padding-bottom: 40px; }
+  .issue { border-top: 8px solid var(--ink); padding: clamp(22px, 3vw, 36px) 0 clamp(48px, 7vw, 96px); scroll-margin-top: 52px; }
+  .issue-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: start; }
+  .issue-num {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(120px, 17vw, 240px); line-height: .78; letter-spacing: -0.06em;
+    color: var(--klein); min-width: .62em;
+  }
+  .issue-kicker { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 15px; margin-bottom: 12px; }
+  .chip { display: inline-block; padding: 2px 12px; background: var(--ink); color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .stat b { font-family: var(--display); font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .issue h2 {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(28px, 4vw, 54px); line-height: 1.14; letter-spacing: -0.035em;
+    margin: 0; max-width: 17em;
+  }
+  .lead-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5; margin: 14px 0 0; max-width: 32em; color: var(--ink-2); }
+  .verdict {
+    margin: clamp(22px, 3vw, 36px) 0 0;
+    background: var(--signal);
+    padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.8vw, 36px);
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 22px; align-items: baseline;
+  }
+  .verdict-tag { font-weight: 700; font-size: 14px; background: var(--ink); color: var(--signal); padding: 3px 10px; white-space: nowrap; }
+  .verdict p { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.42; letter-spacing: -0.02em; }
+  .issue-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(22px, 3vw, 34px); align-items: start; }
+  .news { margin: 0; }
+  .news-src { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .news-src a { font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
+  .news-src a:hover { color: var(--klein); }
+  .block-title { font-family: var(--display); font-weight: 700; font-size: 21px; margin: 0 0 4px; line-height: 1.3; letter-spacing: -0.02em; }
+  .block-sub { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+  .block { margin-top: clamp(30px, 4vw, 48px); }
+
+  /* 반응 온도 */
+  .temperature { margin-top: 24px; }
+  .temp-row { display: grid; grid-template-columns: minmax(94px, 1fr) minmax(0, 3fr); align-items: baseline; gap: 8px 12px; margin-bottom: 14px; }
+  .temp-name { font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .temp-name i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .temp-bar { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; }
+  .temp-bar > span { min-width: 0; }
+  .temp-bar .pos { background: var(--pos); color: #FFFFFF; }
+  .temp-bar .neu { background: var(--neu); color: var(--ink); }
+  .temp-bar .neg { background: var(--neg); color: #FFFFFF; }
+  .temp-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 0; color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .temp-sample { color: var(--ink-2); font-size: 13px; }
+  .temp-sample summary { cursor: pointer; }
+  .temp-sample ol { display: flex; flex-wrap: wrap; gap: 4px 17px; padding-left: 20px; }
+
+  /* 업계의 목소리 */
+  .voices { display: grid; grid-template-columns: repeat(var(--voice-count), minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .voice-col { background: var(--surface); border-top: 6px solid var(--c); padding: 16px 18px 6px; }
+  .voice-col h4 { margin: 0 0 4px; font-family: var(--display); font-size: 22px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .voice-col h4 small { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .voice-gist { margin: 0 0 14px; font-size: 15px; color: var(--ink-2); }
+  .voice-gist b { color: var(--ink); }
+  .quote { margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid var(--hair); }
+  .quote:last-child { border-bottom: 0; }
+  .quote p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
+  .quote footer { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+  .quote footer b { color: var(--ink); font-weight: 600; }
+  .quote footer a { color: var(--klein); font-weight: 600; }
+  .stance { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ink); }
+  .stance svg { width: 14px; height: 14px; }
+  .debate { margin: 0 0 16px; padding: 12px 14px; background: var(--paper); }
+  .debate strong { display: block; font-size: 13px; margin-bottom: 4px; }
+  .debate ol { margin: 0; padding-left: 18px; font-size: 14px; }
+  .debate li { margin: 3px 0; }
+  .more { display: none; }
+  .voices.is-open .more { display: block; }
+  .more-btn { margin-top: 10px; }
+  .swipe-hint { display: none; font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 차트 */
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .charts:has(> :only-child) { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+  .chart-box { min-width: 0; }
+  .chart-svg { display: block; width: 100%; overflow: visible; }
+  .hbar { margin: 0; padding: 0; list-style: none; }
+  .hbar li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .hbar .lbl { line-height: 1.3; }
+  .hbar .track { display: flex; align-items: center; gap: 8px; }
+  .hbar .bar { flex-shrink: 0; height: 18px; border-radius: 0 4px 4px 0; background: #B9BDC9; cursor: default; transform-origin: left; }
+  .hbar .bar.hl { background: var(--klein); }
+  .hbar .val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chart-select { display: block; width: max-content; max-width: 100%; margin: 0 0 12px; font-weight: 700; }
+  .chart-select select { display: block; max-width: 100%; margin-top: 4px; padding: 6px 10px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 4px; }
+  .video-embed { display: block; width: min(100%, 720px); aspect-ratio: 16 / 9; border: 0; margin-top: 12px; }
+  .appendix { padding-bottom: clamp(32px, 6vw, 72px); scroll-margin-top: 60px; }
+  .appendix-list { padding-left: 1.35em; }
+  .appendix-list li { margin-bottom: 12px; }
+  .note { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 모델 성능 지표 */
+  .scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .score-card { background: var(--surface); padding: 18px 20px 16px; border-top: 6px solid var(--klein); }
+  .score-card h4 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .score-fig { font-family: var(--display); font-weight: 900; font-size: clamp(54px, 7vw, 84px); line-height: 1; letter-spacing: -0.04em; margin: 6px 0 2px; color: var(--klein); }
+  .score-fig.is-pending { font-size: 26px; line-height: 1.3; color: var(--ink-2); letter-spacing: -0.02em; margin: 14px 0 8px; }
+  .score-note { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
+  .strip { list-style: none; margin: 0; padding: 0; }
+  .strip li { display: grid; grid-template-columns: 128px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
+  .strip .rail { position: relative; height: 16px; }
+  .strip .rail::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--hair); }
+  .strip .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #B9BDC9; box-shadow: 0 0 0 2px var(--surface); cursor: default; }
+  .strip .hl .dot { background: var(--klein); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  .strip .hl { font-weight: 700; }
+  .strip .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 논문 펼치기 */
+  .paper { border: 2px solid var(--ink); background: var(--surface); }
+  .paper summary { list-style: none; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; transition: background .2s; }
+  .paper summary:hover { background: var(--signal); }
+  .paper summary::-webkit-details-marker { display: none; }
+  .paper-badge { font-family: var(--display); font-weight: 900; font-size: 15px; background: var(--ink); color: var(--signal); padding: 4px 10px; white-space: nowrap; }
+  .paper-title { font-weight: 700; font-size: 16px; line-height: 1.35; }
+  .paper-title small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .paper-toggle { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 20px; font-weight: 700; line-height: 1; transition: transform .3s var(--ease), background .2s; }
+  .paper[open] .paper-toggle { transform: rotate(45deg); background: var(--signal); }
+  .paper[open] summary { border-bottom: 2px solid var(--ink); }
+  .paper-body { padding: 20px 20px 24px; }
+  .paper-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; }
+  .paper-body h5 { font-size: 15px; margin: 0 0 6px; }
+  .paper-body ul { margin: 0; padding-left: 18px; font-size: 16px; }
+  .paper-body li { margin: 4px 0; }
+  .why { margin: 14px 0 0; padding: 12px 14px; background: var(--signal); font-size: 15px; font-weight: 500; }
+  .paper-link { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 짧은 형태(하위 이슈) */
+  .issue--compact .issue-num { font-size: clamp(88px, 11vw, 150px); }
+  .issue--compact h2 { font-size: clamp(24px, 3vw, 38px); }
+
+  /* ================= Person of the Day ================= */
+  .person { background: var(--ink); color: #FFFFFF; padding: clamp(40px, 7vw, 96px) 0; scroll-margin-top: 52px; }
+  .person .sec-title { color: var(--signal); }
+  .person .sec-sub { color: #B9BDC9; }
+  .person-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-top: clamp(18px, 3vw, 32px); align-items: start; }
+  .person-quote { margin: 0; position: relative; }
+  .person-quote::before { content: "\201C"; font-family: var(--display); font-weight: 900; font-size: clamp(120px, 16vw, 220px); line-height: .6; color: var(--klein-lite); display: block; height: .42em; }
+  .person-quote p { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.3vw, 44px); line-height: 1.32; letter-spacing: -0.03em; margin: 0; }
+  .person-orig { margin: 16px 0 0; font-size: 15px; color: #B9BDC9; max-width: 40em; font-style: italic; }
+  .person-meta { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: #B9BDC9; align-items: center; }
+  .person-meta a { color: var(--signal); font-weight: 700; text-underline-offset: 3px; }
+  .person-impact { margin: 22px 0 0; padding: 14px 16px; border-left: 4px solid var(--signal); background: rgba(255,255,255,.07); font-size: 16px; }
+  .person-impact b { color: var(--signal); }
+  .person-card { border-top: 6px solid var(--signal); padding-top: 16px; }
+  .person-name { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+  .person-handle { margin: 4px 0 0; font-size: 15px; color: var(--signal); font-weight: 600; }
+  .person-role { margin: 10px 0 0; font-size: 16px; }
+  .person-facts { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px 12px; margin: 16px 0 0; font-size: 15px; }
+  .person-facts dt { font-weight: 700; color: var(--signal); }
+  .person-facts dd { margin: 0; }
+  .person-facts a { color: var(--signal); text-underline-offset: 3px; }
+  .person-career { margin: 22px 0 0; font-size: 16px; }
+  .bio { list-style: none; margin: 8px 0 0; padding: 0; }
+  .bio li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.22); font-size: 15px; line-height: 1.5; }
+  .bio b { white-space: nowrap; font-family: var(--display); font-weight: 700; color: var(--signal); font-variant-numeric: tabular-nums; }
+  .bio a { color: var(--signal); white-space: nowrap; text-underline-offset: 3px; }
+  .bio-src { margin: 14px 0 0; font-size: 12px; color: #9498A6; }
+  .bio-src a { color: #D5D8E2; }
+
+  /* ================= 콜로폰 ================= */
+  .colophon { padding: 28px 0 56px; font-size: 14px; color: var(--ink-2); }
+  .colophon-in { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; }
+  .colophon strong { font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+  .colophon p { margin: 0 0 4px; }
+  .edition-archive { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hair); }
+  .edition-archive h2 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .edition-archive ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .edition-archive a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 4px; color: var(--klein); font-weight: 700; text-decoration: none; }
+  .edition-archive a:hover { text-decoration: underline; }
+  .edition-archive a[aria-current] { border-color: var(--klein); background: var(--klein); color: white; }
+
+  /* 툴팁 */
+  .tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: #FFFFFF; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; max-width: 240px; opacity: 0; transition: opacity .1s; font-variant-numeric: tabular-nums; }
+  .tip.is-on { opacity: 1; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip .row { display: flex; align-items: center; gap: 6px; }
+  .tip .row i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  /* ================= 움직임 (원하지 않는 사용자는 꺼짐) ================= */
+  @media (prefers-reduced-motion: no-preference) {
+    /* 표지: 한 번의 등장 연출 */
+    .cover-title .w > span { transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 45ms + 250ms); }
+    .is-ready .cover-title .w > span { transform: none; }
+    .wordmark span { opacity: 0; transform: translateY(18%); transition: opacity .8s, transform .9s var(--ease); }
+    .wordmark span + span { transition-delay: .12s; }
+    .is-ready .wordmark span { opacity: 1; transform: none; }
+    .cover-lines li { opacity: 0; transform: translateX(14px); transition: opacity .6s, transform .7s var(--ease); transition-delay: calc(var(--i) * 70ms + 700ms); }
+    .is-ready .cover-lines li { opacity: 1; transform: none; }
+    /* 스크롤로 들어올 때: 데이터가 그려진다 */
+    [data-reveal] .stack, [data-reveal] .temp-bar { clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .stack, [data-reveal].in .temp-bar { clip-path: inset(0); }
+    [data-reveal] .hbar .bar { transform: scaleX(0); transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .hbar .bar { transform: none; }
+    [data-reveal] .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s var(--ease); }
+    [data-reveal].in .ln { stroke-dashoffset: 0; }
+    [data-reveal] .end, [data-reveal] .strip .dot { opacity: 0; transition: opacity .5s 1s; }
+    [data-reveal] .strip .dot { transform: scale(.2); transition: opacity .4s, transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 80ms + 150ms); }
+    [data-reveal].in .end, [data-reveal].in .strip .dot { opacity: 1; transform: none; }
+    [data-reveal] .map-dot { opacity: 0; transition: opacity .5s; transition-delay: calc(var(--i, 0) * 110ms + 200ms); }
+    [data-reveal].in .map-dot { opacity: 1; }
+    .issue-num[data-reveal] { transform: translateY(24px); opacity: 0; transition: transform .9s var(--ease), opacity .6s; }
+    .issue-num[data-reveal].in { transform: none; opacity: 1; }
+    .verdict[data-reveal] { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--ease); }
+    .verdict[data-reveal].in { clip-path: inset(0); }
+    .person-quote[data-reveal] p { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .9s var(--ease); }
+    .person-quote[data-reveal].in p { opacity: 1; transform: none; }
+    .paper[open] .paper-body { animation: unfold .35s var(--ease); }
+    @keyframes unfold { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav { transition: none; } }
+
+  /* ================= 반응형 ================= */
+  @media (max-width: 900px) {
+    .cover-main, .overview-grid, .issue-main, .person-grid, .paper-grid { grid-template-columns: minmax(0, 1fr); }
+    .charts, .scores { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wordmark { white-space: normal; }
+    .wordmark span { display: block; }
+    .issue-head { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .issue-num { font-size: 112px; }
+    .issue--compact .issue-num { font-size: 84px; }
+    .verdict { grid-template-columns: minmax(0, 1fr); }
+    .verdict-tag { justify-self: start; }
+    /* 의견: 옆으로 넘기는 카드 */
+    .voices--multiple { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
+    .voices::-webkit-scrollbar { display: none; }
+    .voices--multiple .voice-col { flex: 0 0 86%; scroll-snap-align: center; }
+    .swipe-hint { display: block; }
+    .hbar li { grid-template-columns: 112px 1fr; }
+    .strip li { grid-template-columns: 104px 1fr 44px; }
+    .temp-row { grid-template-columns: minmax(0, 1fr); }
+    .colophon-in { grid-template-columns: 1fr; }
+    .nav-mark { font-size: 16px; }
+    .nav-chips { justify-content: flex-start; }
+    .nav-chip.is-current span { display: none; }
+    .paper summary { grid-template-columns: 1fr auto; }
+    .paper-badge { justify-self: start; grid-column: 1 / -1; }
+  }
+  #ed-window {display:block;padding-top:24px;color:var(--ink-2);font-size:14px;}
+  .news {max-width:48em;line-height:1.87;word-break:keep-all;overflow-wrap:anywhere}
+  .news + .news {margin-top:1em}
+  .voice-col,.temp-sample,.detail,.bio,.news-src{overflow-wrap:anywhere;min-width:0}
+  .voice-gist{font-size:16px}
+  .screenings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:28px 0}
+  .screenings figure{margin:0}
+  .screenings video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#161616}
+  .screenings figcaption,.inset{font-size:16px;line-height:1.7}
+  .screenings b{display:block;margin:10px 0 4px}
+  .screenings.single{display:block;max-width:660px}
+  .inset{background:white;padding:clamp(15px,3vw,32px);font-variant-numeric:tabular-nums;max-width:860px;border-top:4px solid var(--klein);word-break:keep-all;overflow-wrap:anywhere}
+  .inset h3{font-size:clamp(20px,3vw,26px)}
+  .inset table{width:100%;border-collapse:collapse;font-size:clamp(13px,2vw,16px);margin:18px 0}
+  .inset th,.inset td{text-align:right;border-bottom:1px solid var(--hair);padding:8px 3px}
+  .inset th:first-child{text-align:left;width:39%}
+  .inset td:last-child{color:var(--klein);font-weight:700}
+  .inset input{width:min(60%,360px);accent-color:var(--klein);margin-left:16px;vertical-align:middle;height:36px}
+  .inset label{font-weight:bold}
+  .switches{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+  .switches button{border:1px solid var(--klein);font:inherit;font-size:14px;background:white;color:var(--klein);padding:9px 12px;cursor:pointer}
+  .switches button[aria-pressed=true]{background:var(--klein);color:white}
+  .measures strong{float:right}
+  .measures .rail{height:14px;margin:4px 0 12px;background:var(--paper)}
+  .measures .rail div{background:#656c86;height:100%}
+  .measures>div:last-of-type .rail div{background:var(--klein)}
+  .appendix audio{display:block;max-width:100%;margin-top:1em}
+  .appendix-list,.person-impact{line-height:1.86;max-width:48em}
+  .voice-col .news-src{margin-bottom:16px}
+  @media(max-width:820px){
+   .screenings{grid-template-columns:1fr}
+   .voices.voices--multiple{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}
+   .voices.voices--multiple .voice-col{width:auto;max-width:none}
+   .swipe-hint{display:none}
+   .switches button{font-size:13px;flex:1 1 45%;padding:10px 3px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="이슈 바로가기">
+  <div class="wrap nav-in">
+    <a class="nav-mark" href="#top">The Undercurrent</a>
+    <div class="nav-chips" id="nav-chips"></div>
+  </div>
+  <div class="nav-progress" id="nav-progress"></div>
+</nav>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <div class="cover-top">
+      <strong id="ed-date"></strong>
+      <span><span id="ed-day"></span>, <span id="ed-count"></span>, 발행인 ezitsu</span>
+    </div>
+    <h1 class="wordmark" id="wordmark"><span>The</span> <span>Undercurrent</span></h1>
+    <p class="tagline">X와 Reddit, Hacker News에서 오늘 가장 흥미로웠던 대화들</p>
+  </div>
+  <svg class="currents" id="currents" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#1420B4"/><path fill="#4F5CFF"/><path fill="#FFFFFF"/><path fill="#FFE14A"/>
+  </svg>
+  <div class="wrap cover-main">
+    <a class="cover-lead" id="cover-lead" href="#">
+      <span class="cover-flag">오늘의 이야기</span>
+      <p class="cover-title" id="cover-title"></p>
+      <p class="cover-sub" id="cover-sub"></p>
+      <span class="cover-go">현장 반응 읽기
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+    <ol class="cover-lines" id="cover-lines" start="2"></ol>
+  </div>
+</header>
+
+<div class="wrap" id="ed-window"></div>
+<main class="feed wrap" id="feed"></main>
+
+<section class="appendix wrap" id="appendix" hidden aria-labelledby="appendix-title"></section>
+
+<section class="person" id="person" hidden aria-labelledby="person-title"></section>
+
+<footer class="colophon">
+  <div class="wrap colophon-in">
+    <strong>The Undercurrent</strong>
+    <div>
+      <p>자료와 원문은 각 기사에 표시했습니다. X는 Nitter 공개 타임라인과 답글, Reddit은 SafeReddit, Hacker News는 원문 토론을 확인했습니다.</p>
+      <p>인용문은 원문의 일부를 한국어로 옮겼습니다. 반응 분류와 기사 해석은 편집자의 판단입니다.</p>
+      <p>발행인 ezitsu</p>
+      <nav class="edition-archive" aria-labelledby="edition-archive-title">
+        <h2 id="edition-archive-title">최근 7일 발행본</h2>
+        <ul><li><a href="2026-12-15.html" aria-current="page"><time datetime="2026-12-15">2026-12-15</time></a></li><li><a href="2026-12-14.html"><time datetime="2026-12-14">2026-12-14</time></a></li><li><a href="2026-12-12.html"><time datetime="2026-12-12">2026-12-12</time></a></li><li><a href="2026-12-11.html"><time datetime="2026-12-11">2026-12-11</time></a></li><li><a href="2026-12-10.html"><time datetime="2026-12-10">2026-12-10</time></a></li><li><a href="2026-12-09.html"><time datetime="2026-12-09">2026-12-09</time></a></li></ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+/* =====================================================================
+   데이터: 이번 호 (build_edition.py 가 채워 넣는다)
+   ===================================================================== */
+const SOURCES = [
+  { key: 'x', name: 'X', color: 'var(--x)' },
+  { key: 'reddit', name: 'Reddit', color: 'var(--reddit)' },
+  { key: 'hn', name: 'Hacker News', color: 'var(--hn)' },
+];
+const EDITION = {
+  "date": "2026-12-15",
+  "issues": [
+    {
+      "title": "“키보드에서 해방되세요” “사용량 제한에서도요”",
+      "short": "스티브 웨이의 편집실",
+      "leadSub": "스티브 웨이가 목소리만으로 영상을 편집하자 레딧에선 중고 맥북을 모으자는 얘기까지 나왔다. 맥북을 마련해도 정작 편집할 시간은 얼마나 될까.",
+      "news": [
+        "“15분 50초로 옮겨 줘.” 스티브 웨이가 모니터를 보며 말한다. 영상 편집 프로그램의 재생 위치가 바뀐다. 이번에는 소리다. “스티브 목소리를 2만큼 키워 보자.”",
+        "배우 겸 코미디언인 웨이는 근이영양증으로 손을 움직이기 어렵다. 처음으로 스카이다이브를 써 본 날, 그는 옆에 앉은 오랜 친구 대니 커츠먼에게 이런 말을 했다. “몸이 약해지기 시작했을 때 이게 있었다면, 그렇게 괴로워하면서 나 자신을 탓하지는 않았을 거야.”",
+        "오픈AI가 14일(현지 시간) 공개한 스카이다이브는 맥 화면을 보면서 마우스를 움직이고 글자를 입력한다. 하려는 일을 다 설명하기도 전에 커서가 먼저 움직인다. 가다가 엉뚱한 곳으로 빠지면 말로든 글로든 그 자리에서 방향을 바꿔 줄 수 있다.",
+        "그레그 브록먼은 X에 키보드와 마우스에서 해방되라고 썼다. 10분 뒤 @huge_icons가 같은 말투로 받아쳤다. “사용량 제한에서도 해방되세요.”",
+        "스카이다이브는 아무것도 클릭하지 않고 사용자의 말을 듣기만 할 때도 챗GPT·코덱스 공용 한도를 쓴다. 오픈AI에 따르면 프로 100 이용자가 이 기능에 한도를 다 쓰면 일주일에 다섯 시간쯤 쓸 수 있다. 월요일부터 금요일까지 하루 한 시간씩. 웨이의 영상을 본 레딧 이용자 parkskier426은 컴퓨터를 쓰려면 이 기능이 꼭 필요한 사람에게는 한도를 따로 두자고 제안했다."
+      ],
+      "voices": {
+        "x": {
+          "gist": "웨이의 친구 대니 커츠먼은 “사랑해”라고 답했다. 스티븐 스폰은 팔로워를 잃을까 걱정하면서도 영상을 공유했다. 브록먼의 글 밑에선 하루 종일 컴퓨터에 말을 거는 게 더 불편하다는 사람들도 있었다.",
+          "quotes": [
+            {
+              "text": "이걸 올리면 자네도 나도 팔로워가 좀 떨어져 나가겠지. 그래도 AI가 사라지지 않을 거라면, 적어도 우리가 좀 더 잘 살도록 도울 수도 있다는 걸 사람들이 알아줬으면 좋겠어.",
+              "role": "스티브 웨이에게 보낸 답글",
+              "who": "@stevenspohn",
+              "url": "https://nitter.ip6arpa.uk/stevenspohn/status/2132587815770989051"
+            },
+            {
+              "text": "혼자 앉아서 기계에 대고 계속 소리 내서 말한다고 생각해 보세요. 혼잣말하는 것 같잖아요. 집이나 직장에 다른 사람이라도 있으면 더 이상하고요.",
+              "role": "음성 조작이 어색하다는 답글",
+              "who": "@jesselawson215",
+              "url": "https://nitter.ip6arpa.uk/jesselawson215/status/2132672405235482961"
+            }
+          ],
+          "links": [
+            {
+              "label": "웨이의 글",
+              "url": "https://nitter.ip6arpa.uk/thesteveway/status/2132583448078680507"
+            },
+            {
+              "label": "브록먼의 글",
+              "url": "https://nitter.ip6arpa.uk/gdb/status/2132670615970824583"
+            },
+            {
+              "label": "@DannyKurtzman",
+              "url": "https://nitter.ip6arpa.uk/DannyKurtzman/status/2132580717209289150"
+            }
+          ]
+        },
+        "reddit": {
+          "gist": "컴퓨터를 살 돈이 없는 사람에겐 어떻게 하면 좋을까. 중고 맥북을 사서 나눠 주자는 제안에 벌써 단체 이름까지 붙었다.",
+          "quotes": [
+            {
+              "text": "이런 장애가 있는 분들이 무제한으로 쓸 수 있다면 모두에게 좋을 것 같아요.",
+              "role": "이용 시간 제한을 두고",
+              "who": "u/Rezolithe",
+              "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4jlqe1kz4x"
+            },
+            {
+              "text": "중고 맥북에 새 AI 보조 도구를 얹는 거니까 ‘Second HAInds’라고 부르면 되겠네요.",
+              "role": "중고 맥북을 사들일 비영리단체를 제안하며",
+              "who": "u/jd-real",
+              "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4zbw0k1ihv"
+            },
+            {
+              "text": "이를테면 저녁밥을 지으면서도 FL 스튜디오로 계속 곡을 만들 수 있잖아요.",
+              "role": "음성 명령으로 해 보고 싶은 일",
+              "who": "u/SinatSound",
+              "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4l3p3mwe2q"
+            }
+          ],
+          "links": [
+            {
+              "label": "편집 영상에 달린 댓글",
+              "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/"
+            },
+            {
+              "label": "출시 토론",
+              "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/"
+            }
+          ]
+        },
+        "hn": {
+          "gist": "신생아를 돌보느라 두 손이 바쁜 mnutt는 USB 페달 세 개를 쓴다. 가운데를 밟고 말한 뒤 왼쪽으로 승인하고 오른쪽으로 취소한다. 예전부터 음성 입력을 써 온 사람의 요령이다. 사무실 옆자리에서 그 소리를 들어 본 사람의 기억은 사뭇 다르다.",
+          "quotes": [
+            {
+              "text": "처음부터 완벽하게 말하려는 욕심을 버리니 꽤 잘되더군요. 이젠 지우고 다시 하기보다 고칠 부분도 그냥 말로 불러 줘요.",
+              "role": "아기를 돌보며 음성 입력과 페달을 쓰는 경험",
+              "who": "mnutt",
+              "url": "https://news.ycombinator.com/item?id=50899277"
+            },
+            {
+              "text": "동작을 일일이 불러 줄 필요는 없어요. 그래서 타이핑과 음성을 일대일로 비교할 수는 없죠.",
+              "role": "스카이다이브로 시스템 구성도를 그려 본 뒤",
+              "who": "discordance",
+              "url": "https://news.ycombinator.com/item?id=50900431"
+            },
+            {
+              "text": "그 동료한테 나쁜 감정은 없었어요. 좋은 사람이었죠. 그런데 종일 옆에서 컴퓨터에 대고 중얼거리는 소리에 미칠 것 같았어요.",
+              "role": "동료가 음성 인식 프로그램 드래곤을 쓰던 시절",
+              "who": "bitwize",
+              "url": "https://news.ycombinator.com/item?id=50896373"
+            }
+          ],
+          "links": [
+            {
+              "label": "스카이다이브 토론",
+              "url": "https://news.ycombinator.com/item?id=50895017"
+            }
+          ]
+        }
+      },
+      "id": "skydive",
+      "category": "스카이다이브 · 접근성",
+      "sources": [
+        {
+          "label": "오픈AI의 출시 안내와 이용 한도",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "label": "스티브 웨이와 대니 커츠먼의 영상",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132580140375040288"
+        },
+        {
+          "label": "브록먼의 글과 답글",
+          "url": "https://nitter.ip6arpa.uk/gdb/status/2132670615970824583"
+        },
+        {
+          "label": "웨이의 글",
+          "url": "https://nitter.ip6arpa.uk/thesteveway/status/2132583448078680507"
+        },
+        {
+          "label": "u/parkskier426",
+          "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4olonaorms"
+        }
+      ],
+      "clips": [
+        {
+          "title": "스티브 웨이의 편집실 · 4분 6초",
+          "src": "https://video.twimg.com/amplify_video/2132578726349250560/vid/avc1/1920x1080/sOP4rTKdcGJv7S2j.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132578726349250560/img/7GdkTbuD_G7LlM42.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132580140375040288",
+          "caption": "31초쯤 웨이가 편집할 지점을 부른다. 1분 12초쯤엔 자기 목소리가 나오는 트랙의 음량을 조절한다."
+        },
+        {
+          "title": "오픈AI의 스카이다이브 소개 영상 · 2분 20초",
+          "src": "https://video.twimg.com/amplify_video/2132548944655994880/vid/avc1/1920x1080/WpqRcTCI1GySuUgT.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132548944655994880/img/61J4cAP6Bx3GVPUa.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132557293476823050",
+          "caption": "회의 일정을 훑던 화면이 메신저로 바뀐다. 중간에 말을 고치거나 마우스를 찾느라 멈칫하는 순간은 좀처럼 보이지 않는다."
+        }
+      ],
+      "sampleNote": "스카이다이브의 쓸모와 사용 조건을 언급한 답글을 골랐다. X와 레딧에는 웨이의 영상을 본 소감이, 해커 뉴스에는 음성 입력과 요금에 관한 글이 많이 포함됐다. 직접 써 본 사람과 시연을 본 사람의 반응이 섞여 있다.",
+      "xThreads": [
+        {
+          "label": "출시 공지",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132557293476823050"
+        },
+        {
+          "label": "웨이의 시연",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132580140375040288"
+        },
+        {
+          "label": "스티브 웨이",
+          "url": "https://nitter.ip6arpa.uk/thesteveway/status/2132583448078680507"
+        },
+        {
+          "label": "샘 올트먼",
+          "url": "https://nitter.ip6arpa.uk/sama/status/2132570430586376613"
+        },
+        {
+          "label": "브록먼의 소개",
+          "url": "https://nitter.ip6arpa.uk/gdb/status/2132558714838389209"
+        },
+        {
+          "label": "접근성",
+          "url": "https://nitter.ip6arpa.uk/gdb/status/2132610251832832235"
+        },
+        {
+          "label": "키보드와 마우스",
+          "url": "https://nitter.ip6arpa.uk/gdb/status/2132670615970824583"
+        }
+      ],
+      "reactions": {
+        "x": [
+          {
+            "stance": "neu",
+            "who": "@jesselawson215",
+            "url": "https://nitter.ip6arpa.uk/jesselawson215/status/2132672405235482961"
+          },
+          {
+            "stance": "neg",
+            "who": "@huge_icons",
+            "url": "https://nitter.ip6arpa.uk/huge_icons/status/2132673049036214554"
+          },
+          {
+            "stance": "neg",
+            "who": "@Martin_AI_",
+            "url": "https://nitter.ip6arpa.uk/Martin_AI_/status/2132680403085566286"
+          },
+          {
+            "stance": "pos",
+            "who": "@stevenspohn",
+            "url": "https://nitter.ip6arpa.uk/stevenspohn/status/2132587815770989051"
+          },
+          {
+            "stance": "pos",
+            "who": "@altugx",
+            "url": "https://nitter.ip6arpa.uk/altugx/status/2132787140887220650"
+          },
+          {
+            "stance": "pos",
+            "who": "@SOwashington26",
+            "url": "https://nitter.ip6arpa.uk/SOwashington26/status/2132611786063139219"
+          },
+          {
+            "stance": "neu",
+            "who": "@FilipposAndreou",
+            "url": "https://nitter.ip6arpa.uk/FilipposAndreou/status/2132559193970266480"
+          },
+          {
+            "stance": "pos",
+            "who": "@TimmyGack",
+            "url": "https://nitter.ip6arpa.uk/TimmyGack/status/2132572123315208335"
+          }
+        ],
+        "reddit": [
+          {
+            "stance": "pos",
+            "who": "u/RealSlyck",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4j6iju11i8"
+          },
+          {
+            "stance": "pos",
+            "who": "u/addiktion",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4l3ra87roi"
+          },
+          {
+            "stance": "pos",
+            "who": "u/canofwhippedcream",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4jvwabmxus"
+          },
+          {
+            "stance": "pos",
+            "who": "u/FabricationLife",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4o24jpawgx"
+          },
+          {
+            "stance": "neu",
+            "who": "u/Fun_Craft_1874",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4jfuhpo44g"
+          },
+          {
+            "stance": "neu",
+            "who": "u/Rezolithe",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4jlqe1kz4x"
+          },
+          {
+            "stance": "neu",
+            "who": "u/parkskier426",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4olonaorms"
+          },
+          {
+            "stance": "neu",
+            "who": "u/jd-real",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4zbw0k1ihv"
+          },
+          {
+            "stance": "neu",
+            "who": "u/chrisw1897",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4rh982v74x"
+          },
+          {
+            "stance": "neu",
+            "who": "u/anaveragebest",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u5orwxftm1v"
+          },
+          {
+            "stance": "pos",
+            "who": "u/MdeJgr",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4ins2d1nb8"
+          },
+          {
+            "stance": "pos",
+            "who": "u/SinatSound",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4l3p3mwe2q"
+          },
+          {
+            "stance": "pos",
+            "who": "u/bparrish",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4new46k2td"
+          },
+          {
+            "stance": "neu",
+            "who": "u/this_nice_demon",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4lpah0k6dg"
+          },
+          {
+            "stance": "neu",
+            "who": "u/butwhataboutmen42",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4j0s3wvdc5"
+          },
+          {
+            "stance": "neu",
+            "who": "u/keaton_au",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4v7d28eeki"
+          },
+          {
+            "stance": "neg",
+            "who": "u/meenie",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4ifux1kp50"
+          },
+          {
+            "stance": "neg",
+            "who": "u/kvothe5688",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4idni818hw"
+          },
+          {
+            "stance": "neg",
+            "who": "u/chronoit",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4ikci0m9fn"
+          },
+          {
+            "stance": "neg",
+            "who": "u/Demonicated",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4kpsqfmj43"
+          },
+          {
+            "stance": "neg",
+            "who": "u/otarU",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4mh96p3v45"
+          },
+          {
+            "stance": "neg",
+            "who": "u/Disastrous_Bed_9026",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4javq3igxw"
+          },
+          {
+            "stance": "neg",
+            "who": "u/Cypeq",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4te7rdyq0y"
+          }
+        ],
+        "hn": [
+          {
+            "stance": "pos",
+            "who": "discordance",
+            "url": "https://news.ycombinator.com/item?id=50900431"
+          },
+          {
+            "stance": "pos",
+            "who": "jillesvangurp",
+            "url": "https://news.ycombinator.com/item?id=50902009"
+          },
+          {
+            "stance": "pos",
+            "who": "typon",
+            "url": "https://news.ycombinator.com/item?id=50897355"
+          },
+          {
+            "stance": "pos",
+            "who": "m3kw9",
+            "url": "https://news.ycombinator.com/item?id=50895547"
+          },
+          {
+            "stance": "neu",
+            "who": "knuckleheads",
+            "url": "https://news.ycombinator.com/item?id=50895899"
+          },
+          {
+            "stance": "neu",
+            "who": "pooriamokhtari",
+            "url": "https://news.ycombinator.com/item?id=50900040"
+          },
+          {
+            "stance": "neu",
+            "who": "VortexLain",
+            "url": "https://news.ycombinator.com/item?id=50895906"
+          },
+          {
+            "stance": "neu",
+            "who": "TomGarden",
+            "url": "https://news.ycombinator.com/item?id=50897332"
+          },
+          {
+            "stance": "neu",
+            "who": "mattfrommars",
+            "url": "https://news.ycombinator.com/item?id=50898123"
+          },
+          {
+            "stance": "neg",
+            "who": "ramijames",
+            "url": "https://news.ycombinator.com/item?id=50896937"
+          },
+          {
+            "stance": "neg",
+            "who": "mrluckysmith",
+            "url": "https://news.ycombinator.com/item?id=50896722"
+          },
+          {
+            "stance": "neg",
+            "who": "causal",
+            "url": "https://news.ycombinator.com/item?id=50895237"
+          },
+          {
+            "stance": "neg",
+            "who": "andersonpico",
+            "url": "https://news.ycombinator.com/item?id=50895608"
+          },
+          {
+            "stance": "neg",
+            "who": "lvl256",
+            "url": "https://news.ycombinator.com/item?id=50896862"
+          },
+          {
+            "stance": "neg",
+            "who": "insane_dreamer",
+            "url": "https://news.ycombinator.com/item?id=50897403"
+          },
+          {
+            "stance": "neg",
+            "who": "avazhi",
+            "url": "https://news.ycombinator.com/item?id=50897531"
+          }
+        ]
+      },
+      "limits": [
+        [
+          "프로 100",
+          300
+        ],
+        [
+          "프로 200",
+          600
+        ],
+        [
+          "프로 500 · 기본",
+          1500
+        ],
+        [
+          "프로 500 · 최고 속도",
+          162
+        ],
+        [
+          "비즈니스 프리미엄",
+          300
+        ]
+      ]
+    },
+    {
+      "title": "딥시크를 집에서 돌리면 손편지보다 빠를까",
+      "short": "딥시크에 손편지를 보낸다면",
+      "leadSub": "새 플래시를 그래픽 메모리 12GB로 돌렸다는 글이 올라왔다. 초당 몇 토큰이 나오느냐고 묻던 사람들이 이날은 단위를 거꾸로 썼다.",
+      "news": [
+        "해커 뉴스 이용자 comrade1234는 서버 몇 대의 로그를 읽고 설정을 손보는 일을 딥시크에 맡겼다. 이날따라 일을 꽤 잘했다. 신모델이 나왔다는 소식에 자리로 돌아가 버전을 확인하니, 방금까지 쓰던 게 바로 그 모델이었다.",
+        "딥시크는 14일 웹과 앱, API의 플래시 모델을 한꺼번에 교체했다. API로 불러 쓰는 이름도 요금도 그대로다. 새 버전인 1214는 여러 도구를 동시에 불러다 쓰면서 기다리는 시간을 줄였다고 회사는 설명했다.",
+        "해커 뉴스의 XCSme가 같은 문제 23개를 세 번씩 풀려 봤다. 10월판이 답 하나를 내놓는 데 평균 58.6초가 걸렸는데 이번에는 19.1초면 됐다. 통과율도 71%에서 80%로 올랐다. 그런데 69번을 다 돌린 뒤 계산한 비용은 19센트에서 29센트로 늘었다.",
+        "그럼 내 컴퓨터에 올려놓고 쓰면 어떨까. 레딧에선 Top-Eye-8104가 그래픽 메모리 12GB로도 돌아간다며 모델을 압축한 애토믹챗 버전을 공개했다. 여기에 시스템 메모리 64GB를 쓰고, 메모리에 다 안 들어가는 부분은 SSD에서 읽어 온다. 한참을 기다려야 답이 나오는지, 대화가 술술 이어지는지는 글에 없었다.",
+        "해커 뉴스에선 IronWolve가 숫자를 내놨다. 같은 애토믹챗 배포본을 자기 환경에 맞춰 변환한 뒤 개발 중인 자동차 게임의 코드를 검토시켰더니 초당 약 35토큰이 나왔다고 한다. 다만 이쪽은 RTX 5090을 썼다. 12GB 카드에서 얼마나 기다려야 하는지는 아직 모른다."
+      ],
+      "voices": {
+        "x": {
+          "gist": "세바스찬 라슈카는 모델 구조를 바꾸지 않고 이만큼 성능을 올렸다는 데 놀랐다. 그런데도 모델 이름에서 달라진 건 맨 뒤의 날짜뿐이었다.",
+          "quotes": [
+            {
+              "text": "다른 데 같았으면 V4.2라고 불렀을 텐데요. 딥시크는 너무 겸손해요.",
+              "role": "세바스찬 라슈카가 새 모델 이름을 두고",
+              "who": "@rasbt",
+              "url": "https://nitter.ip6arpa.uk/rasbt/status/2132515811189305347"
+            },
+            {
+              "text": "오픈AI였으면 생방송도 했을걸요.",
+              "role": "라슈카에게 단 답글",
+              "who": "@deepak_twt_",
+              "url": "https://nitter.ip6arpa.uk/deepak_twt_/status/2132521778740347018"
+            }
+          ],
+          "links": [
+            {
+              "label": "라슈카의 글",
+              "url": "https://nitter.ip6arpa.uk/rasbt/status/2132515811189305347"
+            },
+            {
+              "label": "윌리슨의 펠리컨",
+              "url": "https://nitter.ip6arpa.uk/simonw/status/2132480399901364253"
+            }
+          ]
+        },
+        "reddit": {
+          "gist": "속도를 묻는 댓글에 128GB 메모리를 쓰는 이용자가 우편 얘기를 꺼냈다. 곧바로 해결책이 달렸다.",
+          "quotes": [
+            {
+              "text": "그래서 토큰 하나에 몇 초 걸리나요?",
+              "role": "12GB 그래픽카드로 구동했다는 글에",
+              "who": "u/Electrical_Rub_6009",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/#19u56jpcdtw9u"
+            },
+            {
+              "text": "전 128GB짜리 스트릭스 헤일로를 쓰는데, 딥시크 팀에 질문을 우편으로 보내서 손글씨로 답장을 받는 게 더 빠르겠어요.",
+              "role": "다른 사양의 PC를 쓰는 이용자의 농담",
+              "who": "u/Christavito",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/#19u5b82k7h0v6"
+            },
+            {
+              "text": "그러니까 우편 배달 속도를 좀 늦춰야 한다는 말씀이죠?",
+              "role": "손편지 얘기에 달린 답글",
+              "who": "u/ChampionshipFit8368",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/#19u5bmqqtag84"
+            }
+          ],
+          "links": [
+            {
+              "label": "12GB 카드 토론",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/"
+            },
+            {
+              "label": "새 모델 출시 토론",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ykl0uz/"
+            }
+          ]
+        },
+        "hn": {
+          "gist": "요청 한 건의 가격 차이는 컸다. 그런데 매달 내는 구독료까지 계산에 넣으니, 한도를 얼마나 채워 쓰는지부터 따져야 했다.",
+          "quotes": [
+            {
+              "text": "코드 분석을 시켰는데, 결과는 비슷하면서 딥시크가 두 배 빠르고 비용은 32분의 1이었어요.",
+              "role": "아스트라 6.3과 1214에 같은 요청 한 건을 보내 본 결과",
+              "who": "small_model",
+              "url": "https://news.ycombinator.com/item?id=50889518"
+            },
+            {
+              "text": "구독 한도를 전부 쓸 수만 있다면, 그 작업에 드는 비용은 사실 둘이 꽤 비슷해요.",
+              "role": "오픈AI 월정액과 딥시크 API 요금을 비교하며",
+              "who": "2001zhaozhao",
+              "url": "https://news.ycombinator.com/item?id=50896794"
+            },
+            {
+              "text": "9월에 30달러를 충전했는데 거의 매일 짧은 요약을 몇 건씩 맡기고도 아직 한 번도 더 충전하지 않았어요.",
+              "role": "새 모델 출시 전부터 딥시크를 써 온 경험",
+              "who": "Silagi",
+              "url": "https://news.ycombinator.com/item?id=50890092"
+            }
+          ],
+          "links": [
+            {
+              "label": "해커 뉴스 토론",
+              "url": "https://news.ycombinator.com/item?id=50889013"
+            }
+          ]
+        }
+      },
+      "id": "flash",
+      "category": "딥시크 · 로컬 AI",
+      "sources": [
+        {
+          "label": "딥시크 업데이트 내역",
+          "url": "https://api-docs.deepseek.com/updates/"
+        },
+        {
+          "label": "공식 평가 조건",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "label": "comrade1234",
+          "url": "https://news.ycombinator.com/item?id=50890749"
+        },
+        {
+          "label": "XCSme",
+          "url": "https://news.ycombinator.com/item?id=50898647"
+        },
+        {
+          "label": "12GB 구동 게시물",
+          "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/"
+        },
+        {
+          "label": "IronWolve",
+          "url": "https://news.ycombinator.com/item?id=50899993"
+        },
+        {
+          "label": "@pamelafox",
+          "url": "https://nitter.ip6arpa.uk/pamelafox/status/2132563547184071016"
+        }
+      ],
+      "clips": [
+        {
+          "title": "딥시크가 공개한 자전거 타는 펠리컨 · 10초",
+          "src": "https://video.twimg.com/amplify_video/2132451561867767809/vid/avc1/1920x1006/1xTOV1yJbOef6zho.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132451561867767809/img/HTD29DG4hKewj25z.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/deepseek_ai/status/2132452701372125495",
+          "caption": "펠리컨이 페달을 밟는 동안 조명과 시점이 바뀐다. 사이먼 윌리슨이 이 영상을 공유하자 파멜라 폭스가 물었다. “펠리컨이 진짜 저렇게 근육질인가요?”"
+        }
+      ],
+      "measurements": [
+        [
+          "초기판",
+          33.3,
+          64,
+          75,
+          6727
+        ],
+        [
+          "10월판 · 1017",
+          58.6,
+          19,
+          71,
+          13208
+        ],
+        [
+          "12월판 · 1214",
+          19.1,
+          29,
+          80,
+          5716
+        ]
+      ],
+      "dataLink": {
+        "label": "XCSme",
+        "url": "https://news.ycombinator.com/item?id=50898647"
+      },
+      "memory": [
+        {
+          "label": "라슈카의 메모리 계산기",
+          "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/"
+        },
+        {
+          "label": "codazoda",
+          "url": "https://news.ycombinator.com/item?id=50899240"
+        },
+        {
+          "label": "genatron",
+          "url": "https://news.ycombinator.com/item?id=50899666"
+        },
+        {
+          "label": "codazoda",
+          "url": "https://news.ycombinator.com/item?id=50900814"
+        }
+      ]
+    }
+  ],
+  "window": "12월 14~15일에 올라온 글과 답글을 15일 밤 10시 5분까지 읽었습니다. (한국 시간)",
+  "person": {
+    "name": "스티브 웨이",
+    "handle": "Steve Way · @TheSteveWay",
+    "role": "배우, 코미디언, 제작자",
+    "issueId": "skydive",
+    "profile": [
+      {
+        "label": "나이",
+        "value": "1990년 12월 28일생. 오늘 기준 만 35세.",
+        "source": {
+          "label": "약력",
+          "url": "https://en.wikipedia.org/wiki/Steve_Way_(actor)"
+        }
+      },
+      {
+        "label": "국적",
+        "value": "미국. 뉴저지주 출생.",
+        "source": {
+          "label": "약력",
+          "url": "https://en.wikipedia.org/wiki/Steve_Way_(actor)"
+        }
+      },
+      {
+        "label": "학력",
+        "value": "몬트클레어 주립대 졸업. 가장 자랑스러운 성취를 묻자 한 학기 일찍 대학을 마친 일이라고 답했다.",
+        "source": {
+          "label": "인터뷰 인용",
+          "url": "https://www.distractify.com/p/steve-way-ramy-muscular-dystrophy"
+        }
+      }
+    ],
+    "tweet": {
+      "text": "그래도 서른다섯에, 영영 잃어버린 줄 알았던 걸 되찾아서 정말 감사해.",
+      "original": "But I’m so grateful that at 35, I now have something I lost forever.",
+      "date": "영상 편집을 마치고 친구 대니 커츠먼에게 건넨 말",
+      "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132580140375040288"
+    },
+    "impact": "TV에 나오기 전엔 길에서 “그 천재분 맞죠?”라는 질문을 여러 번 받았다고 한다. 사람들이 그를 스티븐 호킹으로 착각했다. 호킹이 세상을 떠난 뒤에도 그랬다. 웨이는 매번 맞다고 해 줬다. 드라마 〈라미〉가 방영되고부터는 다가오는 사람들이 그가 맡은 배역이 제일 웃긴다고 했다. 2020년 그가 직접 쓴 글에 나오는 이야기다.",
+    "bio": [
+      {
+        "when": "2016",
+        "what": "역사를 좋아해 가르치는 일에도 관심이 생겼다고 인터뷰에서 밝혔다. 고등학교에서 대체 교사로 일하며 학생들을 만났다.",
+        "source": {
+          "label": "인터뷰 소개",
+          "url": "https://www.distractify.com/p/steve-way-ramy-muscular-dystrophy"
+        }
+      },
+      {
+        "when": "2019~22",
+        "what": "훌루 드라마 〈라미〉에서 주인공 라미 하산의 친구 스티브로 출연했다.",
+        "source": {
+          "label": "출연작",
+          "url": "https://en.wikipedia.org/wiki/Steve_Way_(actor)"
+        }
+      },
+      {
+        "when": "2020",
+        "what": "〈옵서버〉에 기고해 자신과 닮은 사람을 드디어 TV에서 봤다는 시청자들의 말을 전했다. 장애가 있는 배우에게 배역이 얼마나 드물게 돌아가는지도 짚었다.",
+        "source": {
+          "label": "웨이의 글",
+          "url": "https://observer.com/2020/08/steve-way-disability-representation/"
+        }
+      },
+      {
+        "when": "2026",
+        "what": "훌루 드라마 〈Furious〉에 출연해 제42회 필름 인디펜던트 스피릿 어워드 신작 시리즈 부문 신인 연기상 후보에 올랐다.",
+        "source": {
+          "label": "후보 명단",
+          "url": "https://deadline.com/2026/12/spirit-awards-nominations-2027-list-1237238317/"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "공식 사이트",
+        "url": "https://www.thesteveway.com/"
+      },
+      {
+        "label": "웨이의 글",
+        "url": "https://observer.com/2020/08/steve-way-disability-representation/"
+      },
+      {
+        "label": "의료 보장에 관한 인터뷰",
+        "url": "https://www.huffpost.com/entry/ramy-steve-way-disability-health-care-2020_n_5d2e3533e4b0a873f6430f2a"
+      }
+    ]
+  },
+  "appendix": {
+    "title": "클로드가 느낌표를 51개나 찍었다고요?",
+    "byline": "Inside Anthropic 2회 〈What could AI help us discover?〉 · 12월 11일 · 진행 알렉스 앨버트",
+    "audio": "https://assets.claude.com/be710a173e48c73864c58979b6d181c6019fedaa.mp3",
+    "sources": [
+      {
+        "label": "에피소드와 전체 대본",
+        "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover"
+      }
+    ],
+    "points": [
+      {
+        "title": "한 번 더 해 봐.",
+        "text": "맷 듀런트는 클로드가 방대한 자료에서 눈여겨볼 만한 유전자 무리를 찾아냈을 때 몹시 흥분했다. 그러다 연구자로서 의심이 들었다. 처음부터 다시 시켜도 같은 걸 찾아낼까? 첫 시도와 같은 범위에선 재현이 안 됐다. 그 방식으론 비용도 너무 많이 들었다고 한다.",
+        "link": {
+          "label": "대본",
+          "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover#:~:text=it%20wasn%E2%80%99t%20able%20to%20repeat%20it"
+        }
+      },
+      {
+        "title": "그렇다면 조건을 좁혀 보면 어떨까.",
+        "text": "듀런트가 조건을 유리하게 바꾸고 수천 번 다시 돌리자 클로드는 몇 번이고 새삼스레 놀랐다. 한 번은 대문자에 느낌표를 쉰 개도 넘게 붙였단다. 방송 말미에 나온 구형 모델 약 5%, 최신 모델 약 95%라는 수치는 이때 같은 단서를 다시 찾아낸 비율이다. 방송 당시 연구진은 실험실 검증 결과를 기다리고 있었다.",
+        "link": {
+          "label": "대본",
+          "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover#:~:text=And%20how%20many%20times%20did%20you%20do%20this"
+        }
+      },
+      {
+        "title": "놀란 척도 실력일까.",
+        "text": "엠마뉘엘 아마이젠은 그럴싸하게 놀라는 데도 지식이 필요하다고 했다. 지금껏 학계가 어디까지 알았는지, 방금 나온 결과가 그 상식에서 얼마나 벗어났는지 알아야 하니까. 그걸 다 흉내 냈다면 차고에서 엔진 부품을 하나씩 만들어 조립한 뒤 시동까지 걸어 놓고는 “진짜 엔진은 아닌데요” 하는 셈이라고 했다.",
+        "link": {
+          "label": "대본",
+          "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover#:~:text=mimicking%20a%20car%20engine"
+        }
+      }
+    ]
+  }
+};
+const ISSUES = EDITION.issues;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =====================================================================
+   유틸
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, html = '') => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (html) n.innerHTML = html;
+  return n;
+};
+const num = v => v.toLocaleString('ko-KR');
+/* 출처 링크: 문자열(링크 없음) 또는 {label, url} */
+const linkHTML = s => typeof s === 'string' ? `<span>${s}</span>` : `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`;
+
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    if (e.target.matches('[data-count]')) countUp(e.target);
+    revealIO.unobserve(e.target);
+  });
+}, { rootMargin: '0px 0px -12% 0px' });
+const reveal = node => { node.setAttribute('data-reveal', ''); revealIO.observe(node); return node; };
+
+function countUp(node) {
+  const end = +node.dataset.count;
+  if (REDUCED) { node.textContent = num(end); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => {
+    const p = Math.min(1, (t - t0) / dur);
+    node.textContent = num(Math.round(end * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* =====================================================================
+   표지
+   ===================================================================== */
+function renderCover() {
+  const d = new Date(EDITION.date + 'T00:00:00');
+  const day = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  $('#ed-date').textContent = EDITION.date + ' Edition';
+  $('#ed-day').textContent = day + '요일 발행';
+  $('#ed-count').textContent = '오늘의 이슈 ' + ISSUES.length + '건';
+  $('#ed-window').textContent = EDITION.window || '';
+
+  const lead = ISSUES[0];
+  $('#cover-lead').href = '#' + lead.id;
+  $('#cover-title').innerHTML = lead.title.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  $('#cover-sub').textContent = lead.leadSub || lead.verdict;
+  const lines = $('#cover-lines');
+  ISSUES.slice(1).forEach((iss, i) => {
+    lines.appendChild(el('li', { style: `--i:${i}` }, `<a href="#${iss.id}"><b>${i + 2}</b><span>${iss.short}<small>${iss.category}</small></span></a>`));
+  });
+
+  for (const [id,code,title,info] of [['appendix','+','클로드는 왜 느낌표를 51개나 찍었을까','팟캐스트 부록'],['person','P','스티브 웨이','오늘의 인물']]){
+    if (EDITION[id]) lines.appendChild(el('li',{},`<a href="#${id}"><b>${code}</b><span>${title}<small>${info}</small></span></a>`));
+  }
+  // 워드마크를 화면 폭에 꼭 맞춘다
+  const wm = $('#wordmark');
+  const fit = () => {
+    const box = wm.parentElement.clientWidth - parseFloat(getComputedStyle(wm.parentElement).paddingLeft) * 2;
+    wm.style.fontSize = '100px';
+    const stacked = getComputedStyle(wm.firstElementChild).display === 'block';
+    const w = stacked ? Math.max(...[...wm.children].map(s => { s.style.display = 'inline-block'; const v = s.getBoundingClientRect().width; s.style.display = ''; return v; })) : (() => { wm.style.display = 'inline-block'; const v = wm.getBoundingClientRect().width; wm.style.display = ''; return v; })();
+    wm.style.fontSize = Math.min(260, Math.floor(100 * box / w * 0.985)) + 'px';
+  };
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); document.body.classList.add('is-ready'); });
+  setTimeout(() => document.body.classList.add('is-ready'), 1200);
+}
+
+/* 표지의 물결: 수면 아래로 흐르는 네 겹의 흐름 */
+function runCurrents() {
+  const svg = $('#currents');
+  const paths = [...svg.querySelectorAll('path')];
+  const W = 1000, H = 160, N = 90;
+  const layers = [
+    { base: 40, amp: 16, k: 0.9, sp: 0.00016, th: 150, ph: 0.0 },
+    { base: 58, amp: 20, k: 1.2, sp: -0.00022, th: 40, ph: 1.7 },
+    { base: 92, amp: 16, k: 1.5, sp: 0.00030, th: 16, ph: 3.1 },
+    { base: 118, amp: 13, k: 1.9, sp: -0.00038, th: 9, ph: 4.6 },
+  ];
+  const draw = t => {
+    layers.forEach((L, i) => {
+      const top = [], bot = [];
+      for (let n = 0; n <= N; n++) {
+        const x = n / N, px = x * W;
+        const y = L.base + L.amp * Math.sin(x * Math.PI * 2 * L.k + t * L.sp * 6.283 + L.ph) + L.amp * .35 * Math.sin(x * Math.PI * 2 * L.k * 1.7 - t * L.sp * 9 + L.ph * 2);
+        const th = i === 0 ? H : L.th * (0.65 + 0.35 * Math.sin(x * 6.283 * 0.8 + t * L.sp * 4 + L.ph));
+        top.push(`${px.toFixed(1)},${y.toFixed(1)}`);
+        bot.push(`${px.toFixed(1)},${(i === 0 ? H : y + Math.max(2, th)).toFixed(1)}`);
+      }
+      paths[i].setAttribute('d', 'M' + top.join('L') + 'L' + bot.reverse().join('L') + 'Z');
+    });
+  };
+  draw(0);
+  if (REDUCED) return;
+  let on = true;
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) requestAnimationFrame(loop); }).observe(svg);
+  const loop = t => { if (!on) return; draw(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
+/* =====================================================================
+   고정 내비게이션
+   ===================================================================== */
+function renderNav() {
+  const chips = $('#nav-chips');
+  ISSUES.forEach((iss, i) => chips.appendChild(el('a', { class: 'nav-chip', href: '#' + iss.id, 'data-target': iss.id, title: iss.short }, `<b>${i + 1}</b><span>${iss.short}</span>`)));
+  if (EDITION.appendix) chips.appendChild(el('a', { class: 'nav-chip', href: '#appendix', 'data-target': 'appendix', title: '팟캐스트 부록' }, '<span>팟캐스트 부록</span>'));
+  if (EDITION.person) chips.appendChild(el('a', { class: 'nav-chip', href: '#person', 'data-target': 'person', title: '오늘의 인물' }, `<b>P</b><span>오늘의 인물</span>`));
+  const nav = $('#nav'), bar = $('#nav-progress'), cover = $('#top');
+  const onScroll = () => {
+    nav.classList.toggle('is-on', scrollY > cover.offsetHeight - 60);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const all = [...chips.children];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      all.forEach(c => {
+        const cur = c.dataset.target === e.target.id;
+        c.classList.toggle('is-current', cur);
+        if (cur) chips.scrollTo({ left: c.offsetLeft - chips.clientWidth / 2 + c.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
+      });
+    });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  ISSUES.forEach(i => io.observe(document.getElementById(i.id)));
+  if (EDITION.appendix) io.observe($('#appendix'));
+  if (EDITION.person) io.observe($('#person'));
+}
+
+/* =====================================================================
+   기사별 데이터와 영상
+   ===================================================================== */
+function media(c){
+  return `<figure><video controls playsinline preload="none" poster="${c.poster}" aria-label="${c.title}" src="${c.src}"></video>
+    <figcaption><b>${c.title}</b>${c.caption}</figcaption>
+    <div class="news-src">${linkHTML({label:'영상 바로 보기',url:c.src})}${linkHTML({label:'원문',url:c.url})}</div></figure>`;
+}
+function weekly(iss){
+  const box=el('section',{class:'block inset'},`<h3 class="block-title">일주일에 며칠 쓰세요?</h3>
+    <p>스카이다이브에 한도를 전부 쓰고, 쓰는 날마다 똑같이 나눈다면 하루에 얼마나 될까.</p>
+    <label>주 <output for="days" id="per-week"></output>일 <input type="range" min="1" max="7" step="1" value="5" id="days"></label>
+    <table><thead><tr><th scope="col">요금제</th><th scope="col">주간 한도</th><th scope="col">하루 평균</th></tr></thead><tbody aria-live="polite"></tbody></table>
+    <p class="block-sub">오픈AI가 공개한 출시 시점의 추정치다. 하루 평균은 분 단위로 반올림했다. 프로는 유럽경제지역·영국·스위스를 제외한 지역, 비즈니스 프리미엄은 전 세계에서 맥용 앱으로 먼저 쓸 수 있다.</p>
+    <p class="news-src">${linkHTML(iss.sources[0])}</p>`);
+  const input=$('#days',box);
+  const fmt=m=>[Math.floor(m/60)?Math.floor(m/60)+'시간':'',m%60?m%60+'분':''].join(' ').trim();
+  function update(){
+    $('#per-week',box).textContent=input.value;
+    input.setAttribute('aria-valuetext','주 '+input.value+'일');
+    $('tbody',box).innerHTML=iss.limits.map(([name,minutes])=>`<tr><th scope="row">${name}</th><td>${fmt(minutes)}</td><td>${fmt(Math.round(minutes/input.value))}</td></tr>`).join('');
+  }
+  input.oninput=update;update();
+  return box;
+}
+function performanceChart(iss){
+  const metrics=[
+    ['답변당 평균 시간','초','세 버전 중 10월판이 가장 오래 걸렸다. 12월판은 초기판보다도 평균 14.2초 빨랐다.'],
+    ['69회 총비용','센트','초기판과 비교하면 비용이 절반 아래로 줄었다. 가장 저렴한 건 여전히 10월판이다.'],
+    ['통과율','%','10월판과 12월판은 9%포인트 차이다. 같은 23문제를 반복했으므로 69개의 서로 다른 문제를 푼 결과로 볼 수 없다.'],
+    ['답변당 토큰 수','토큰','10월판은 답 하나에 12월판보다 두 배 넘는 토큰을 썼다. 공개된 평균만으로는 각 버전의 총비용 차이를 설명하기 어렵다.']
+  ];
+  const box=el('section',{class:'block inset'},`<h3 class="block-title">제일 빠른 모델과 제일 싼 모델</h3>
+    <p>해커 뉴스의 XCSme가 딥시크 V4.1 플래시 세 버전에 AI Benchy의 같은 23문제를 세 차례씩 냈다. 추론 강도는 모두 ‘높음’으로 맞췄다.</p>
+    <div class="switches" role="group" aria-label="비교 지표">${metrics.map(([label])=>`<button type="button">${label}</button>`).join('')}</div>
+    <div class="measures" aria-live="polite"></div>
+    <p class="block-sub">비용은 실험자가 당시 요금으로 계산한 미국 달러 기준 금액이다. 개인 실험으로, 아래 레딧 글에 등장하는 PC에서 잰 수치는 아니다.</p>
+    <p class="news-src">${linkHTML({label:'XCSme의 측정표',url:iss.dataLink.url})}</p>`);
+  const buttons=Array.from(box.querySelectorAll('button'));
+  function show(j){
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
+    const [,unit,why]=metrics[j];
+    const max=j===2?100:Math.max(...iss.measurements.map(r=>r[j+1]));
+    $('.measures',box).innerHTML=iss.measurements.map(r=>`<div><span>${r[0]}</span><strong>${num(r[j+1])}${unit}</strong><div class="rail" aria-hidden="true"><div style="width:${r[j+1]*100/max}%"></div></div></div>`).join('')+`<p>${why}</p>`;
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+  return box;
+}
+function memoryNote(iss){
+  return el('aside',{class:'block inset'},`<h3 class="block-title">“혹시 기본값 그대로 두셨어요?”</h3>
+    <p>같은 날 세바스찬 라슈카의 메모리 계산기를 두고도 작은 소동이 있었다. 해커 뉴스의 codazoda는 메모리 32GB도 안 쓰고 젬마를 돌리는데 계산기엔 78.92GB가 뜬다며 고개를 갸웃했다.</p>
+    <p>genatron이 모델의 가중치를 몇 비트로 저장하는지 물었다. 계산기의 기본값은 16비트였다. 설정을 바꿔 본 codazoda가 돌아왔다. “그게 기본값인 줄 몰랐네요. 차이가 왜 그렇게 컸는지 상당 부분 설명이 돼요.” 여전히 조금 높긴 하다고 덧붙였다.</p>
+    <p class="news-src">${iss.memory.map(linkHTML).join('')}</p>`);
+}
+
+function quoteHTML(q, extra = '') {
+
+  return `<blockquote class="quote${extra}"><p>“${q.text}”</p>
+    <footer><b>${q.who}</b><span>${q.role}</span>${q.url ? `<a href="${q.url}" target="_blank" rel="noopener">원문</a>` : ''}</footer></blockquote>`;
+}
+function voicesHTML(iss, sources) {
+
+  return sources.map(s => {
+    const v = iss.voices[s.key];
+    let h = `<div class="voice-col" style="--c:${s.color}"><h4>${s.name}</h4>`;
+    if (v.gist) h += `<p class="voice-gist">${v.gist}</p>`;
+    if (v.debate) h += `<div class="debate"><strong>주된 토론</strong><ol>${v.debate.map(d => `<li>${d}</li>`).join('')}</ol></div>`;
+    if (v.links?.length) h += '<p class="news-src">' + v.links.map(linkHTML).join('') + '</p>';
+    v.quotes?.forEach(q => { h += quoteHTML(q); });
+    return h + '</div>';
+  }).join('');
+}
+
+function renderTemperature(reactions, xThreads, note) {
+  const sources = SOURCES.filter(({ key }) => (reactions?.[key]?.length ?? 0) >= 5);
+  if (!sources.length) return null;
+  const labels = { pos: '긍정', neu: '중립', neg: '부정' };
+  const block = el('section', { class: 'temperature' }, `<h4 class="block-title">반응 온도</h4>
+    <p class="block-sub">${note} 작성자당 한 건씩 분류했고, 원글 작성자의 후속 글·홍보·중복은 뺐다.</p>`);
+  sources.forEach(({ key, name, color }) => {
+    const sample = reactions[key];
+    const counts = { pos: 0, neu: 0, neg: 0 };
+    sample.forEach(({ stance }) => { counts[stance] += 1; });
+    const groups = Object.entries(counts).map(([stance, count]) => ({
+      stance, count, label: labels[stance],
+      percent: (100 * count / sample.length).toLocaleString('ko-KR', { maximumFractionDigits: 1 })
+    }));
+    const nameHTML = `<span class="temp-name"><i style="background:${color}" aria-hidden="true"></i>${name} · ${sample.length}개</span>`;
+    const segments = groups.filter(g => g.count > 0).map(g => `<span class="${g.stance}" style="flex:${g.count} 1 0"></span>`).join('');
+    const values = groups.map(g => `<span>${g.label} ${g.percent}% (${g.count}개)</span>`).join('');
+    const threadLinks = key === 'x' && xThreads?.length
+      ? `<p class="news-src">검토한 X 타래 ${xThreads.map(linkHTML).join('')}</p>`
+      : '';
+    const links = sample.map(({ stance, url, who }, i) =>
+      `<li>${linkHTML({ label: `${who} · ${labels[stance]}`, url })}</li>`).join('');
+    block.appendChild(el('div', { class: 'temp-row' }, `${nameHTML}<div>
+      <div class="temp-bar" aria-hidden="true">${segments}</div><p class="temp-key">${values}</p>
+      <details class="temp-sample"><summary>분류한 원문</summary>${threadLinks}<ol>${links}</ol></details>
+    </div>`));
+  });
+  block.appendChild(el('p', { class: 'block-sub' }, '긍정은 지지·유용성 평가, 부정은 비판·우려, 중립은 질문·보충 설명·엇갈린 평가입니다. 비율은 확인한 표본에 한합니다.'));
+  return block;
+}
+function renderIssue(iss, idx) {
+  const art = el('article', { class: 'issue' + (iss.compact ? ' issue--compact' : ''), id: iss.id, 'aria-labelledby': iss.id + '-h' });
+  art.innerHTML = `
+    <header class="issue-head">
+      <div class="issue-num" aria-label="기사 ${idx + 1}">${idx + 1}</div>
+      <div>
+        <div class="issue-kicker">
+          <span class="chip">${iss.category}</span>
+        </div>
+        <h2 id="${iss.id}-h">${iss.title}</h2>
+      </div>
+    </header>
+    <div class="issue-main">
+      <div>${iss.news.map((p,i)=>`<p class="news">${p}</p>${i===1 && iss.clips ? `<div class="screenings${iss.clips.length===1?' single':''}">${iss.clips.map(media).join('')}</div>` : ''}`).join('')}<p class="news-src">자료와 원문 ${iss.sources.map(linkHTML).join('')}</p></div>
+
+    </div>`;
+  reveal(art.querySelector('.issue-num'));
+  reveal(art.querySelector('.issue-kicker'));
+  if (iss.limits) art.appendChild(weekly(iss));
+  if (iss.measurements) art.appendChild(performanceChart(iss));
+  const voiceSources = SOURCES.filter(({ key }) => {
+    const voice = iss.voices?.[key];
+    return voice?.gist || voice?.debate?.length || voice?.quotes?.length;
+  });
+  if (voiceSources.length) {
+    const multiple = voiceSources.length > 1;
+    const vb = el('section', { class: 'block' }, '<h3 class="block-title">업계의 목소리</h3>');
+    const voices = el('div', {
+      class: multiple ? 'voices voices--multiple' : 'voices',
+      style: `--voice-count:${voiceSources.length}`,
+      ...(multiple ? { tabindex: '0', 'aria-label': '출처별 의견' } : {})
+    }, voicesHTML(iss, voiceSources));
+    vb.appendChild(voices);
+    if (multiple) vb.appendChild(el('p', { class: 'swipe-hint' }, '옆으로 넘기면 다른 출처의 의견을 볼 수 있습니다.'));
+    const temperature = renderTemperature(iss.reactions, iss.xThreads, iss.sampleNote);
+    if (temperature) vb.appendChild(temperature);
+    art.appendChild(vb);
+  }
+
+  if (iss.memory) art.appendChild(memoryNote(iss));
+  return art;
+}
+
+/* =====================================================================
+   팟캐스트 부록과 오늘의 인물
+   ===================================================================== */
+function renderAppendix() {
+  const p = EDITION.appendix;
+  if (!p) return;
+  const sec = $('#appendix');
+  sec.hidden = false;
+  sec.innerHTML = `<h2 class="sec-title" id="appendix-title">팟캐스트 부록</h2>
+    <h3 class="block-title">${p.title}</h3>
+    <p class="block-sub">${p.byline}</p>
+    <audio controls preload="none" aria-label="Inside Anthropic 2회" src="${p.audio}"></audio><p class="news-src">${linkHTML({label:"원본 오디오 · 36분 5초",url:p.audio})}</p><ol class="appendix-list">${p.points.map(point => `<li><b>${point.title}</b> ${point.text} ${linkHTML(point.link)}</li>`).join('')}</ol>
+    <p class="news-src">${p.sources.map(linkHTML).join('')}</p>`;
+}
+
+function renderPerson() {
+  const p = EDITION.person;
+  if (!p) return;
+  const sec = $('#person');
+  sec.hidden = false;
+  const rel = ISSUES.findIndex(i => i.id === p.issueId);
+  sec.innerHTML = `<div class="wrap">
+    <h2 class="sec-title" id="person-title">오늘의 인물</h2>
+    <div class="person-grid">
+      <div>
+        <blockquote class="person-quote" data-reveal><p>${p.tweet.text}</p></blockquote>
+        ${p.tweet.original ? `<p class="person-orig" lang="en">${p.tweet.original}</p>` : ''}
+        <p class="person-meta">
+          <span>${p.tweet.date || ''}</span>
+          ${p.tweet.url ? `<a href="${p.tweet.url}" target="_blank" rel="noopener">발언 원문</a>` : ''}
+          ${rel >= 0 ? `<a href="#${p.issueId}">관련 기사 ${ISSUES[rel].short}</a>` : ''}
+        </p>
+        <p class="person-impact"><b>주목한 이유</b> ${p.impact}</p>
+      </div>
+      <aside class="person-card">
+        <h3 class="person-name">${p.name}</h3>
+        <p class="person-handle">${p.handle}</p>
+        <p class="person-role">${p.role}</p>
+        ${p.profile?.length ? `<dl class="person-facts">${p.profile.map(f => `<dt>${f.label}</dt><dd>${f.value}${f.source ? ' ' + linkHTML(f.source) : ''}</dd>`).join('')}</dl>` : ''}
+        <h4 class="person-career">주요 경력</h4>
+        <ul class="bio">${p.bio.map(b => `<li><b>${b.when}</b><span>${b.what}${b.source ? ' ' + linkHTML(b.source) : ''}</span></li>`).join('')}</ul>
+        ${p.sources && p.sources.length ? `<p class="bio-src">이력 출처 ${p.sources.map(linkHTML).join(', ')}</p>` : ''}
+      </aside>
+    </div></div>`;
+  revealIO.observe(sec.querySelector('.person-quote'));
+}
+
+/* =====================================================================
+   시작
+   ===================================================================== */
+renderCover();
+runCurrents();
+
+ISSUES.forEach((iss, i) => $('#feed').appendChild(renderIssue(iss, i)));
+renderAppendix();
+renderPerson();
+renderNav();
+
+</script>
+</body>
+</html>

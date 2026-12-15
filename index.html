@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Undercurrent | 2026-12-14 Edition</title>
-<meta name="description" content="18시간짜리 게임의 조종석 논쟁, 코덱스 실험 432건 재분석, 같은 그림이 실린 두 논문을 두고 오간 이야기.">
+<title>The Undercurrent | 2026-12-15 Edition</title>
+<meta name="description" content="말로 영상을 편집한 스티브 웨이와 사용량 제한을 물은 사람들. 딥시크 플래시의 응답 시간과 청구서, 해커 뉴스의 실측 기록.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Undercurrent">
-<meta property="og:title" content="The Undercurrent | “게임이에요, 애니메이션이에요?” 18시간 만에 만든 게임을 둘러싼 논쟁">
-<meta property="og:description" content="18시간짜리 게임의 조종석 논쟁, 코덱스 실험 432건 재분석, 같은 그림이 실린 두 논문을 두고 오간 이야기.">
-<meta property="og:image" content="https://ezitsu.github.io/undercurrent/2026-12-14.og.png">
+<meta property="og:title" content="The Undercurrent | “키보드에서 해방되세요” “사용량 제한에서도요”">
+<meta property="og:description" content="말로 영상을 편집한 스티브 웨이와 사용량 제한을 물은 사람들. 딥시크 플래시의 응답 시간과 청구서, 해커 뉴스의 실측 기록.">
+<meta property="og:image" content="https://ezitsu.github.io/undercurrent/2026-12-15.og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -455,27 +455,37 @@
   .news + .news {margin-top:1em}
   .voice-col,.temp-sample,.detail,.bio,.news-src{overflow-wrap:anywhere;min-width:0}
   .voice-gist{font-size:16px}
-  .screenings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  .screenings figure,.evidence{margin:0}
-  .screenings .video-embed{width:100%;aspect-ratio:16/9;object-fit:contain;background:#191919;margin:0}
-  figcaption{font-size:15px;margin-top:10px}
-  figcaption b{display:block;margin-bottom:4px}
-  .evidence{display:grid;grid-template-columns:minmax(200px,360px) minmax(160px,340px);gap:25px;align-items:center;margin:26px 0;padding:16px;background:white}
-  .evidence img{display:block;width:100%}
-  .experiment{background:white;padding:clamp(14px,3vw,32px);font-size:16px;font-variant-numeric:tabular-nums}
-  .experiment select{font:inherit;color:var(--klein);background:white;padding:7px;margin:12px 0 12px 8px;border:1px solid}
-  .matrix{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin:14px 0}
-  .matrix button{cursor:pointer;font-weight:700;font-size:18px;border:0;padding:5px 0;min-height:44px}
-  .matrix small{display:block;font-size:11px;font-weight:500}
-  .better{background:#0c6855;color:white}.worse{background:#a13422;color:white}.same{background:#e9ebf1;color:#454961}
-  .matrix button[aria-pressed=true]{outline:3px solid #10132e;outline-offset:1px}
-  .matrix button:focus-visible,.matrix button:hover{outline:3px solid var(--klein);outline-offset:1px}
-  .counts{display:flex;gap:6px;margin:13px 0;font-size:14px}
-  .counts strong{padding:4px 8px}
-  .detail{padding:14px;background:var(--paper);margin-bottom:12px;font-size:15px;word-break:normal}
+  .screenings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:28px 0}
+  .screenings figure{margin:0}
+  .screenings video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#161616}
+  .screenings figcaption,.inset{font-size:16px;line-height:1.7}
+  .screenings b{display:block;margin:10px 0 4px}
+  .screenings.single{display:block;max-width:660px}
+  .inset{background:white;padding:clamp(15px,3vw,32px);font-variant-numeric:tabular-nums;max-width:860px;border-top:4px solid var(--klein);word-break:keep-all;overflow-wrap:anywhere}
+  .inset h3{font-size:clamp(20px,3vw,26px)}
+  .inset table{width:100%;border-collapse:collapse;font-size:clamp(13px,2vw,16px);margin:18px 0}
+  .inset th,.inset td{text-align:right;border-bottom:1px solid var(--hair);padding:8px 3px}
+  .inset th:first-child{text-align:left;width:39%}
+  .inset td:last-child{color:var(--klein);font-weight:700}
+  .inset input{width:min(60%,360px);accent-color:var(--klein);margin-left:16px;vertical-align:middle;height:36px}
+  .inset label{font-weight:bold}
+  .switches{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+  .switches button{border:1px solid var(--klein);font:inherit;font-size:14px;background:white;color:var(--klein);padding:9px 12px;cursor:pointer}
+  .switches button[aria-pressed=true]{background:var(--klein);color:white}
+  .measures strong{float:right}
+  .measures .rail{height:14px;margin:4px 0 12px;background:var(--paper)}
+  .measures .rail div{background:#656c86;height:100%}
+  .measures>div:last-of-type .rail div{background:var(--klein)}
   .appendix audio{display:block;max-width:100%;margin-top:1em}
-  @media(max-width:900px){.matrix{grid-template-columns:repeat(7,minmax(0,1fr))}.screenings{grid-template-columns:1fr}.screenings figure{max-width:550px}}
-  @media(max-width:600px){.evidence{display:block}.matrix{grid-template-columns:repeat(6,minmax(0,1fr))}.counts strong{padding:5px;font-size:13px}.voices.voices--multiple{display:grid;grid-template-columns:1fr;overflow:visible}.voices.voices--multiple .voice-col{width:auto;max-width:none}.swipe-hint{display:none}}
+  .appendix-list,.person-impact{line-height:1.86;max-width:48em}
+  .voice-col .news-src{margin-bottom:16px}
+  @media(max-width:820px){
+   .screenings{grid-template-columns:1fr}
+   .voices.voices--multiple{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}
+   .voices.voices--multiple .voice-col{width:auto;max-width:none}
+   .swipe-hint{display:none}
+   .switches button{font-size:13px;flex:1 1 45%;padding:10px 3px}
+  }
 </style>
 </head>
 <body>
@@ -524,12 +534,12 @@
   <div class="wrap colophon-in">
     <strong>The Undercurrent</strong>
     <div>
-      <p>뉴스 출처는 각 기사에 표시했습니다. X는 Nitter 공개 타임라인과 답글, Reddit은 SafeReddit, Hacker News는 원문 토론을 확인했습니다.</p>
+      <p>자료와 원문은 각 기사에 표시했습니다. X는 Nitter 공개 타임라인과 답글, Reddit은 SafeReddit, Hacker News는 원문 토론을 확인했습니다.</p>
       <p>인용문은 원문의 일부를 한국어로 옮겼습니다. 반응 분류와 기사 해석은 편집자의 판단입니다.</p>
       <p>발행인 ezitsu</p>
       <nav class="edition-archive" aria-labelledby="edition-archive-title">
         <h2 id="edition-archive-title">최근 7일 발행본</h2>
-        <ul><li><a href="2026-12-14.html" aria-current="page"><time datetime="2026-12-14">2026-12-14</time></a></li><li><a href="2026-12-12.html"><time datetime="2026-12-12">2026-12-12</time></a></li><li><a href="2026-12-11.html"><time datetime="2026-12-11">2026-12-11</time></a></li><li><a href="2026-12-10.html"><time datetime="2026-12-10">2026-12-10</time></a></li><li><a href="2026-12-09.html"><time datetime="2026-12-09">2026-12-09</time></a></li></ul>
+        <ul><li><a href="2026-12-15.html" aria-current="page"><time datetime="2026-12-15">2026-12-15</time></a></li><li><a href="2026-12-14.html"><time datetime="2026-12-14">2026-12-14</time></a></li><li><a href="2026-12-12.html"><time datetime="2026-12-12">2026-12-12</time></a></li><li><a href="2026-12-11.html"><time datetime="2026-12-11">2026-12-11</time></a></li><li><a href="2026-12-10.html"><time datetime="2026-12-10">2026-12-10</time></a></li><li><a href="2026-12-09.html"><time datetime="2026-12-09">2026-12-09</time></a></li></ul>
       </nav>
     </div>
   </div>
@@ -547,3772 +557,762 @@ const SOURCES = [
   { key: 'hn', name: 'Hacker News', color: 'var(--hn)' },
 ];
 const EDITION = {
-  "date": "2026-12-14",
-  "window": "12월 12~14일 공개 토론을 14일 낮 12시 30분(한국 시간)까지 확인했습니다.",
+  "date": "2026-12-15",
   "issues": [
     {
-      "id": "play",
-      "short": "18시간 만에 만든 게임",
-      "category": "게임 · 3D",
-      "title": "“게임이에요, 애니메이션이에요?” 18시간 만에 만든 게임을 둘러싼 논쟁",
-      "leadSub": "케빈 응오의 영상 아래에선 조종석으로 뛰어드는 찰나를 놓고 설전이 벌어졌다. 폴란드의 한 마을에선 관광차 기사가 게임에 접속해 자기가 모는 차를 탔다.",
-      "verdict": "레딧의 GoldenEyedTraveller가 던진 질문에 제작자의 두 번째 영상은 어디까지 답해 줄까.",
+      "title": "“키보드에서 해방되세요” “사용량 제한에서도요”",
+      "short": "스티브 웨이의 편집실",
+      "leadSub": "스티브 웨이가 목소리만으로 영상을 편집하자 레딧에선 중고 맥북을 모으자는 얘기까지 나왔다. 맥북을 마련해도 정작 편집할 시간은 얼마나 될까.",
       "news": [
-        "화면이 훌쩍 뛴다. 방금까지 총을 들고 걷던 플레이어가 어느새 비행기 조종석에 앉아 있다. 레딧에서 NeusomaDev가 콕 집어 지적한 대목이다. 직접 조종하는 장면이라기엔 중간 동작이 비고, 연출이라기엔 전환이 너무 급하다는 얘기였다.",
-        "14일 새벽 케빈 응오가 X에 쓴 제작기는 한 줄이었다. “GPT 6.3 Astra + Unreal + Blender + fal, 18시간 만에 제작.” 두 시간 42분 뒤에 비행기를 어떻게 만들었는지 보여 주는 영상을 덧붙였다. 브라우저에서 플레이할 링크도 곧 올리겠다고 했다. 두 게시물 어디에도 한 번의 지시로 만들었다는 말은 없다.",
-        "사이먼 윌리슨은 자기가 만든 5초짜리 카카포 영상으로 비슷한 의문을 풀어 봤다. 130MB짜리 블렌더 파일을 열고 시점을 돌렸다. 깃털은 수북한데 새는 카메라에 잡힐 부분까지만 있었다. 정해진 한 컷을 만드는 데는 꽤 영리한 선택이다. 게임에선 플레이어가 새 뒤로 걸어갈 수 있다.",
-        "해커 뉴스에서 주말에 화제가 된 바르토시 코트리스의 게임은 딸들이 걸어가 보고 싶은 곳을 지정하면서 커졌다. 할머니 할아버지 집까지 걸어갈 수 있느냐는 거였다. GPT‑6.2와 코덱스로 고향 쿠도바즈드루이를 옮기던 코트리스는 3주 만에 지도를 144㎢로 넓혔다. 지도에 아직 없는 자전거길은 공공 조달 사이트에서 찾은 설계도로 채웠다고 썼다.",
-        "딸들은 조부모 집까지 갔다. 첫 주에 약 천 명이 접속했다는 제작자의 회고에서 가장 부러운 댓글은 동네 관광차 기사 몫이었다. 게임 속에서 자기 안내를 받으며 동네를 한 바퀴 돌았단다."
+        "“15분 50초로 옮겨 줘.” 스티브 웨이가 모니터를 보며 말한다. 영상 편집 프로그램의 재생 위치가 바뀐다. 이번에는 소리다. “스티브 목소리를 2만큼 키워 보자.”",
+        "배우 겸 코미디언인 웨이는 근이영양증으로 손을 움직이기 어렵다. 처음으로 스카이다이브를 써 본 날, 그는 옆에 앉은 오랜 친구 대니 커츠먼에게 이런 말을 했다. “몸이 약해지기 시작했을 때 이게 있었다면, 그렇게 괴로워하면서 나 자신을 탓하지는 않았을 거야.”",
+        "오픈AI가 14일(현지 시간) 공개한 스카이다이브는 맥 화면을 보면서 마우스를 움직이고 글자를 입력한다. 하려는 일을 다 설명하기도 전에 커서가 먼저 움직인다. 가다가 엉뚱한 곳으로 빠지면 말로든 글로든 그 자리에서 방향을 바꿔 줄 수 있다.",
+        "그레그 브록먼은 X에 키보드와 마우스에서 해방되라고 썼다. 10분 뒤 @huge_icons가 같은 말투로 받아쳤다. “사용량 제한에서도 해방되세요.”",
+        "스카이다이브는 아무것도 클릭하지 않고 사용자의 말을 듣기만 할 때도 챗GPT·코덱스 공용 한도를 쓴다. 오픈AI에 따르면 프로 100 이용자가 이 기능에 한도를 다 쓰면 일주일에 다섯 시간쯤 쓸 수 있다. 월요일부터 금요일까지 하루 한 시간씩. 웨이의 영상을 본 레딧 이용자 parkskier426은 컴퓨터를 쓰려면 이 기능이 꼭 필요한 사람에게는 한도를 따로 두자고 제안했다."
       ],
-      "sources": [
-        {
-          "label": "Kevin Ngo",
-          "url": "https://nitter.ip6arpa.uk/kevin_t_ngo/status/2132139799821820360"
-        },
-        {
-          "label": "제작기",
-          "url": "https://nitter.ip6arpa.uk/kevin_t_ngo/status/2132180717857833377"
-        },
-        {
-          "label": "윌리슨의 5초 영상",
-          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
-        },
-        {
-          "label": "블렌더 작업 화면",
-          "url": "https://static.simonwillison.net/static/2026/kakapo-blender.jpg"
-        },
-        {
-          "label": "코트리스의 12월 10일 제작기",
-          "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/"
-        }
-      ],
-      "clips": [
-        {
-          "title": "케빈 응오 · 시연 2분 10초",
-          "url": "https://nitter.ip6arpa.uk/kevin_t_ngo/status/2132139799821820360",
-          "src": "https://video.twimg.com/amplify_video/2132138580537692160/vid/avc1/1920x1080/riwsPz0HBu0oUdQu.mp4",
-          "caption": "실내를 벗어나 조종석으로 넘어갈 때 시선이 어떻게 바뀌는지 보자.",
-          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132138580537692160/img/BKkrNxCEnRiDYblZ.jpg?name=small&format=webp"
-        },
-        {
-          "title": "같은 비행기의 제작 과정 · 1분 12초",
-          "url": "https://nitter.ip6arpa.uk/kevin_t_ngo/status/2132180717857833377",
-          "src": "https://video.twimg.com/amplify_video/2132180490581078016/vid/avc1/1920x1080/MpBJKsxAP0_UQW1x.mp4",
-          "caption": "기체 콘셉트와 금속 표면, 엔진 안에서 서로 반대로 도는 팬까지 분해해 보여 준다.",
-          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132180490581078016/img/IQ1ss4CaVOJgSgsf.jpg?name=small&format=webp"
-        },
-        {
-          "title": "코트리스의 마을 · 56초",
-          "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
-          "src": "https://quesma.com/_astro/kudowa-in-play.dYXOrmM_.mp4",
-          "caption": "놀이터의 회전 기구에서 자동차, 패러글라이더로 갈아탄다. 아래 링크에서 직접 길을 골라 볼 수 있다.",
-          "poster": "https://quesma.com/_astro/kudowa-in-play-poster.CXQd94OF.jpg"
-        }
-      ],
-      "play": "https://kudowa-zdroj.kotrys.dev/?lang=en",
       "voices": {
         "x": {
-          "gist": "응오의 제작 영상에 @hoodantir는 구입처를 물었다. 별도로 그레그 브록먼이 아스트라의 단점을 묻자 @bijanbowen은 게임 규칙 이야기를 꺼냈다. 보기 좋은 장면을 만든 뒤 뭘 하며 놀지에 대한 불만이다.",
-          "links": [
-            {
-              "label": "제작기",
-              "url": "https://nitter.ip6arpa.uk/kevin_t_ngo/status/2132180717857833377"
-            },
-            {
-              "label": "Greg Brockman",
-              "url": "https://nitter.ip6arpa.uk/gdb/status/2132187122912354581"
-            },
-            {
-              "label": "@hoodantir",
-              "url": "https://nitter.ip6arpa.uk/hoodantir/status/2132196167324770312"
-            }
-          ],
+          "gist": "웨이의 친구 대니 커츠먼은 “사랑해”라고 답했다. 스티븐 스폰은 팔로워를 잃을까 걱정하면서도 영상을 공유했다. 브록먼의 글 밑에선 하루 종일 컴퓨터에 말을 거는 게 더 불편하다는 사람들도 있었다.",
           "quotes": [
             {
-              "who": "@CHAOSN3M3SIS",
-              "url": "https://nitter.ip6arpa.uk/CHAOSN3M3SIS/status/2132197116034621702",
-              "text": "미술 연출이 정말 멋져요. 취향이 좋으시네요. 게임을 해 보고 싶어져요.",
-              "role": "응오의 제작기에 단 답글"
+              "text": "이걸 올리면 자네도 나도 팔로워가 좀 떨어져 나가겠지. 그래도 AI가 사라지지 않을 거라면, 적어도 우리가 좀 더 잘 살도록 도울 수도 있다는 걸 사람들이 알아줬으면 좋겠어.",
+              "role": "스티브 웨이에게 보낸 답글",
+              "who": "@stevenspohn",
+              "url": "https://nitter.ip6arpa.uk/stevenspohn/status/2132587815770989051"
             },
             {
-              "who": "@bijanbowen",
-              "url": "https://nitter.ip6arpa.uk/bijanbowen/status/2132188560014942586",
-              "text": "클로드에 비하면 게임 메커니즘이 밋밋해요. 디자인은 훨씬 낫지만요.",
-              "role": "아스트라 사용 소감"
+              "text": "혼자 앉아서 기계에 대고 계속 소리 내서 말한다고 생각해 보세요. 혼잣말하는 것 같잖아요. 집이나 직장에 다른 사람이라도 있으면 더 이상하고요.",
+              "role": "음성 조작이 어색하다는 답글",
+              "who": "@jesselawson215",
+              "url": "https://nitter.ip6arpa.uk/jesselawson215/status/2132672405235482961"
+            }
+          ],
+          "links": [
+            {
+              "label": "웨이의 글",
+              "url": "https://nitter.ip6arpa.uk/thesteveway/status/2132583448078680507"
+            },
+            {
+              "label": "브록먼의 글",
+              "url": "https://nitter.ip6arpa.uk/gdb/status/2132670615970824583"
+            },
+            {
+              "label": "@DannyKurtzman",
+              "url": "https://nitter.ip6arpa.uk/DannyKurtzman/status/2132580717209289150"
             }
           ]
         },
         "reddit": {
-          "gist": "Oaker_at은 ‘한 번에 만들었다’는 식의 글에서 준비 시간이 빠진다고 의심했다. 바로 아래엔 밤새 같은 도구를 돌려 본 사람이 나타났다. 둘의 말이 모두 맞더라도 조종석까지 직접 갈 수 있는지는 여전히 궁금하다.",
-          "links": [
-            {
-              "label": "원글과 토론",
-              "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/"
-            },
-            {
-              "label": "Oaker_at",
-              "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2u8fhr0qed"
-            },
-            {
-              "label": "표제 질문",
-              "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2ld3a5tz8h"
-            }
-          ],
+          "gist": "컴퓨터를 살 돈이 없는 사람에겐 어떻게 하면 좋을까. 중고 맥북을 사서 나눠 주자는 제안에 벌써 단체 이름까지 붙었다.",
           "quotes": [
             {
-              "who": "u/OhAitchEyeOh",
-              "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u31irg56o4h",
-              "text": "언리얼과 블렌더만으로 한번 해 봤는데… 하룻밤 작업으로 저기 꽤 가까이 갔어요.",
-              "role": "직접 시도한 답글"
+              "text": "이런 장애가 있는 분들이 무제한으로 쓸 수 있다면 모두에게 좋을 것 같아요.",
+              "role": "이용 시간 제한을 두고",
+              "who": "u/Rezolithe",
+              "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4jlqe1kz4x"
             },
             {
-              "who": "u/NeusomaDev",
-              "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u30549m0bl0",
-              "text": "저 ‘조종석으로 점프 컷’ 하는 장면이 실제 플레이에서 나왔다는 건 못 믿겠어요.",
-              "role": "시연 영상에 대한 의문"
+              "text": "중고 맥북에 새 AI 보조 도구를 얹는 거니까 ‘Second HAInds’라고 부르면 되겠네요.",
+              "role": "중고 맥북을 사들일 비영리단체를 제안하며",
+              "who": "u/jd-real",
+              "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4zbw0k1ihv"
             },
             {
-              "who": "u/Jayden82",
-              "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2vwjmotfol",
-              "text": "이봐요, 18시간이었다고요. 한 달이나 1년을 들이면 어떨지 생각해 봐요.",
-              "role": "제작 시간에 주목"
+              "text": "이를테면 저녁밥을 지으면서도 FL 스튜디오로 계속 곡을 만들 수 있잖아요.",
+              "role": "음성 명령으로 해 보고 싶은 일",
+              "who": "u/SinatSound",
+              "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4l3p3mwe2q"
+            }
+          ],
+          "links": [
+            {
+              "label": "편집 영상에 달린 댓글",
+              "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/"
+            },
+            {
+              "label": "출시 토론",
+              "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/"
             }
           ]
         },
         "hn": {
-          "gist": "코트리스의 마을을 두고 yellow_lead가 아직 바이브 코딩으로 만든 좋은 게임을 못 봤다고 하자 petra가 받아쳤다. 직접 게임을 고쳐 쓰는 com2kid는 만드는 사람과 하는 사람의 재미를 갈라 봤다.",
-          "links": [
-            {
-              "label": "마을 게임 토론",
-              "url": "https://news.ycombinator.com/item?id=50876644"
-            },
-            {
-              "label": "yellow_lead",
-              "url": "https://news.ycombinator.com/item?id=50877488"
-            }
-          ],
+          "gist": "신생아를 돌보느라 두 손이 바쁜 mnutt는 USB 페달 세 개를 쓴다. 가운데를 밟고 말한 뒤 왼쪽으로 승인하고 오른쪽으로 취소한다. 예전부터 음성 입력을 써 온 사람의 요령이다. 사무실 옆자리에서 그 소리를 들어 본 사람의 기억은 사뭇 다르다.",
           "quotes": [
             {
-              "who": "petra",
-              "url": "https://news.ycombinator.com/item?id=50878341",
-              "text": "바이브 코딩으로 게임을 만드는 게 게임이에요. 엄청 재미있거든요.",
-              "role": "yellow_lead에게"
+              "text": "처음부터 완벽하게 말하려는 욕심을 버리니 꽤 잘되더군요. 이젠 지우고 다시 하기보다 고칠 부분도 그냥 말로 불러 줘요.",
+              "role": "아기를 돌보며 음성 입력과 페달을 쓰는 경험",
+              "who": "mnutt",
+              "url": "https://news.ycombinator.com/item?id=50899277"
             },
             {
-              "who": "com2kid",
-              "url": "https://news.ycombinator.com/item?id=50879663",
-              "text": "재미있게 만드는 건 일이 정말 많아요. 지금 그걸 위해 대대적으로 다시 쓰고 있어요.",
-              "role": "자기 게임을 개발 중"
+              "text": "동작을 일일이 불러 줄 필요는 없어요. 그래서 타이핑과 음성을 일대일로 비교할 수는 없죠.",
+              "role": "스카이다이브로 시스템 구성도를 그려 본 뒤",
+              "who": "discordance",
+              "url": "https://news.ycombinator.com/item?id=50900431"
             },
             {
-              "who": "zellyn",
-              "url": "https://news.ycombinator.com/item?id=50877953",
-              "text": "진짜 이웃들이 즐겼다는 사실만으로도 충분히 말해 주는 것 같아요.",
-              "role": "주민들의 반응을 보고"
+              "text": "그 동료한테 나쁜 감정은 없었어요. 좋은 사람이었죠. 그런데 종일 옆에서 컴퓨터에 대고 중얼거리는 소리에 미칠 것 같았어요.",
+              "role": "동료가 음성 인식 프로그램 드래곤을 쓰던 시절",
+              "who": "bitwize",
+              "url": "https://news.ycombinator.com/item?id=50896373"
+            }
+          ],
+          "links": [
+            {
+              "label": "스카이다이브 토론",
+              "url": "https://news.ycombinator.com/item?id=50895017"
             }
           ]
         }
       },
+      "id": "skydive",
+      "category": "스카이다이브 · 접근성",
+      "sources": [
+        {
+          "label": "오픈AI의 출시 안내와 이용 한도",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "label": "스티브 웨이와 대니 커츠먼의 영상",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132580140375040288"
+        },
+        {
+          "label": "브록먼의 글과 답글",
+          "url": "https://nitter.ip6arpa.uk/gdb/status/2132670615970824583"
+        },
+        {
+          "label": "웨이의 글",
+          "url": "https://nitter.ip6arpa.uk/thesteveway/status/2132583448078680507"
+        },
+        {
+          "label": "u/parkskier426",
+          "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4olonaorms"
+        }
+      ],
+      "clips": [
+        {
+          "title": "스티브 웨이의 편집실 · 4분 6초",
+          "src": "https://video.twimg.com/amplify_video/2132578726349250560/vid/avc1/1920x1080/sOP4rTKdcGJv7S2j.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132578726349250560/img/7GdkTbuD_G7LlM42.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132580140375040288",
+          "caption": "31초쯤 웨이가 편집할 지점을 부른다. 1분 12초쯤엔 자기 목소리가 나오는 트랙의 음량을 조절한다."
+        },
+        {
+          "title": "오픈AI의 스카이다이브 소개 영상 · 2분 20초",
+          "src": "https://video.twimg.com/amplify_video/2132548944655994880/vid/avc1/1920x1080/WpqRcTCI1GySuUgT.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132548944655994880/img/61J4cAP6Bx3GVPUa.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132557293476823050",
+          "caption": "회의 일정을 훑던 화면이 메신저로 바뀐다. 중간에 말을 고치거나 마우스를 찾느라 멈칫하는 순간은 좀처럼 보이지 않는다."
+        }
+      ],
+      "sampleNote": "스카이다이브의 쓸모와 사용 조건을 언급한 답글을 골랐다. X와 레딧에는 웨이의 영상을 본 소감이, 해커 뉴스에는 음성 입력과 요금에 관한 글이 많이 포함됐다. 직접 써 본 사람과 시연을 본 사람의 반응이 섞여 있다.",
       "xThreads": [
         {
-          "label": "Kevin Ngo",
-          "url": "https://nitter.ip6arpa.uk/kevin_t_ngo/status/2132139799821820360"
+          "label": "출시 공지",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132557293476823050"
         },
         {
-          "label": "제작기",
-          "url": "https://nitter.ip6arpa.uk/kevin_t_ngo/status/2132180717857833377"
+          "label": "웨이의 시연",
+          "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132580140375040288"
         },
         {
-          "label": "Greg Brockman",
-          "url": "https://nitter.ip6arpa.uk/gdb/status/2132187122912354581"
+          "label": "스티브 웨이",
+          "url": "https://nitter.ip6arpa.uk/thesteveway/status/2132583448078680507"
         },
         {
-          "label": "Simon Willison",
-          "url": "https://nitter.ip6arpa.uk/simonw/status/2132238660703842669"
+          "label": "샘 올트먼",
+          "url": "https://nitter.ip6arpa.uk/sama/status/2132570430586376613"
+        },
+        {
+          "label": "브록먼의 소개",
+          "url": "https://nitter.ip6arpa.uk/gdb/status/2132558714838389209"
+        },
+        {
+          "label": "접근성",
+          "url": "https://nitter.ip6arpa.uk/gdb/status/2132610251832832235"
+        },
+        {
+          "label": "키보드와 마우스",
+          "url": "https://nitter.ip6arpa.uk/gdb/status/2132670615970824583"
         }
       ],
       "reactions": {
         "x": [
           {
-            "who": "@prasenx",
-            "url": "https://nitter.ip6arpa.uk/prasenx/status/2132140963640623186",
-            "stance": "pos"
+            "stance": "neu",
+            "who": "@jesselawson215",
+            "url": "https://nitter.ip6arpa.uk/jesselawson215/status/2132672405235482961"
           },
           {
-            "who": "@hoodantir",
-            "url": "https://nitter.ip6arpa.uk/hoodantir/status/2132196167324770312",
-            "stance": "neu"
+            "stance": "neg",
+            "who": "@huge_icons",
+            "url": "https://nitter.ip6arpa.uk/huge_icons/status/2132673049036214554"
           },
           {
-            "who": "@CHAOSN3M3SIS",
-            "url": "https://nitter.ip6arpa.uk/CHAOSN3M3SIS/status/2132197116034621702",
-            "stance": "pos"
+            "stance": "neg",
+            "who": "@Martin_AI_",
+            "url": "https://nitter.ip6arpa.uk/Martin_AI_/status/2132680403085566286"
           },
           {
-            "who": "@bijanbowen",
-            "url": "https://nitter.ip6arpa.uk/bijanbowen/status/2132188560014942586",
-            "stance": "neu"
+            "stance": "pos",
+            "who": "@stevenspohn",
+            "url": "https://nitter.ip6arpa.uk/stevenspohn/status/2132587815770989051"
           },
           {
-            "who": "@helldinhow",
-            "url": "https://nitter.ip6arpa.uk/helldinhow/status/2132241992424063427",
-            "stance": "neu"
+            "stance": "pos",
+            "who": "@altugx",
+            "url": "https://nitter.ip6arpa.uk/altugx/status/2132787140887220650"
           },
           {
-            "who": "@jan_volad",
-            "url": "https://nitter.ip6arpa.uk/jan_volad/status/2132259420164010206",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "@SOwashington26",
+            "url": "https://nitter.ip6arpa.uk/SOwashington26/status/2132611786063139219"
           },
           {
-            "who": "@monstarxco",
-            "url": "https://nitter.ip6arpa.uk/monstarxco/status/2132240018001576070",
-            "stance": "neu"
+            "stance": "neu",
+            "who": "@FilipposAndreou",
+            "url": "https://nitter.ip6arpa.uk/FilipposAndreou/status/2132559193970266480"
+          },
+          {
+            "stance": "pos",
+            "who": "@TimmyGack",
+            "url": "https://nitter.ip6arpa.uk/TimmyGack/status/2132572123315208335"
           }
         ],
         "reddit": [
           {
-            "who": "u/OhAitchEyeOh",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u31irg56o4h",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "u/RealSlyck",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4j6iju11i8"
           },
           {
-            "who": "u/Jayden82",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2vwjmotfol",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "u/addiktion",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4l3ra87roi"
           },
           {
-            "who": "u/LongjumpingValue5338",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2wq479g2ap",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "u/canofwhippedcream",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4jvwabmxus"
           },
           {
-            "who": "u/Academic-Award6136",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2mzxp7s8f6",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "u/FabricationLife",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4o24jpawgx"
           },
           {
-            "who": "u/Funintuitive",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2qvgclhtic",
-            "stance": "pos"
+            "stance": "neu",
+            "who": "u/Fun_Craft_1874",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4jfuhpo44g"
           },
           {
-            "who": "u/North_Affect_8167",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2js9kwyvms",
-            "stance": "neu"
+            "stance": "neu",
+            "who": "u/Rezolithe",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4jlqe1kz4x"
           },
           {
-            "who": "u/Narrow-Ad6201",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2l6q2zqkdh",
-            "stance": "neu"
+            "stance": "neu",
+            "who": "u/parkskier426",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4olonaorms"
           },
           {
-            "who": "u/SwimmerOld6155",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2lc8ndnrmr",
-            "stance": "neu"
+            "stance": "neu",
+            "who": "u/jd-real",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4zbw0k1ihv"
           },
           {
-            "who": "u/GoldenEyedTraveller",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2ld3a5tz8h",
-            "stance": "neu"
+            "stance": "neu",
+            "who": "u/chrisw1897",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u4rh982v74x"
           },
           {
+            "stance": "neu",
+            "who": "u/anaveragebest",
+            "url": "https://safereddit.com/r/singularity/comments/1ykwczi/the_skydive_demo_with_danny_kurtzman_and_steve/#19u5orwxftm1v"
+          },
+          {
+            "stance": "pos",
+            "who": "u/MdeJgr",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4ins2d1nb8"
+          },
+          {
+            "stance": "pos",
+            "who": "u/SinatSound",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4l3p3mwe2q"
+          },
+          {
+            "stance": "pos",
+            "who": "u/bparrish",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4new46k2td"
+          },
+          {
+            "stance": "neu",
+            "who": "u/this_nice_demon",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4lpah0k6dg"
+          },
+          {
+            "stance": "neu",
+            "who": "u/butwhataboutmen42",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4j0s3wvdc5"
+          },
+          {
+            "stance": "neu",
+            "who": "u/keaton_au",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4v7d28eeki"
+          },
+          {
+            "stance": "neg",
+            "who": "u/meenie",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4ifux1kp50"
+          },
+          {
+            "stance": "neg",
+            "who": "u/kvothe5688",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4idni818hw"
+          },
+          {
+            "stance": "neg",
+            "who": "u/chronoit",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4ikci0m9fn"
+          },
+          {
+            "stance": "neg",
             "who": "u/Demonicated",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2kyptut8yr",
-            "stance": "neu"
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4kpsqfmj43"
           },
           {
-            "who": "u/Effective_licker_27",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2kgx230528",
-            "stance": "neu"
+            "stance": "neg",
+            "who": "u/otarU",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4mh96p3v45"
           },
           {
-            "who": "u/Bruxo_de_Fafe",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2lvpcjiso2",
-            "stance": "neu"
+            "stance": "neg",
+            "who": "u/Disastrous_Bed_9026",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4javq3igxw"
           },
           {
-            "who": "u/Smartaces",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2jmqubjrfp",
-            "stance": "neu"
-          },
-          {
-            "who": "u/scoobjixon",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2kakahixsz",
-            "stance": "neu"
-          },
-          {
-            "who": "u/DreamCentipede",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u31zz8eyd29",
-            "stance": "neu"
-          },
-          {
-            "who": "u/SnooOpinions1643",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2mdvd17a8x",
-            "stance": "neu"
-          },
-          {
-            "who": "u/Oaker_at",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2u8fhr0qed",
-            "stance": "neg"
-          },
-          {
-            "who": "u/mrbulldops428",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2scqdgy5k3",
-            "stance": "neg"
-          },
-          {
-            "who": "u/NeusomaDev",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u30549m0bl0",
-            "stance": "neg"
-          },
-          {
-            "who": "u/Normal_Charge_2821",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2jgbk602w2",
-            "stance": "neg"
-          },
-          {
-            "who": "u/Flashy-Presence-2467",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2olmqt150i",
-            "stance": "neg"
-          },
-          {
-            "who": "u/swirve-psn",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2k2y4tyzdu",
-            "stance": "neg"
-          },
-          {
-            "who": "u/ElementNumber6",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2t3ske33xg",
-            "stance": "neg"
-          },
-          {
-            "who": "u/Windpiercer82",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2jsc8fl3mo",
-            "stance": "neg"
-          },
-          {
-            "who": "u/marcuslawson",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2ksjfg0nts",
-            "stance": "neg"
-          },
-          {
-            "who": "u/LingonberryLunch",
-            "url": "https://safereddit.com/r/singularity/comments/1yjzp22/gpt_63_astra_unreal_blender_fal_made_in_18_hours/#19u2pcza6s1i9",
-            "stance": "neg"
+            "stance": "neg",
+            "who": "u/Cypeq",
+            "url": "https://safereddit.com/r/singularity/comments/1ykvwyp/skydive_by_openai_superhuman_computer_use_is_here/#19u4te7rdyq0y"
           }
         ],
         "hn": [
           {
-            "who": "zellyn",
-            "url": "https://news.ycombinator.com/item?id=50877953",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "discordance",
+            "url": "https://news.ycombinator.com/item?id=50900431"
           },
           {
-            "who": "petra",
-            "url": "https://news.ycombinator.com/item?id=50878341",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "jillesvangurp",
+            "url": "https://news.ycombinator.com/item?id=50902009"
           },
           {
-            "who": "peebeebee",
-            "url": "https://news.ycombinator.com/item?id=50878934",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "typon",
+            "url": "https://news.ycombinator.com/item?id=50897355"
           },
           {
-            "who": "syntaxing",
-            "url": "https://news.ycombinator.com/item?id=50879485",
-            "stance": "pos"
+            "stance": "pos",
+            "who": "m3kw9",
+            "url": "https://news.ycombinator.com/item?id=50895547"
           },
           {
-            "who": "crawforc3",
-            "url": "https://news.ycombinator.com/item?id=50880728",
-            "stance": "pos"
+            "stance": "neu",
+            "who": "knuckleheads",
+            "url": "https://news.ycombinator.com/item?id=50895899"
           },
           {
-            "who": "iagooar",
-            "url": "https://news.ycombinator.com/item?id=50882384",
-            "stance": "pos"
+            "stance": "neu",
+            "who": "pooriamokhtari",
+            "url": "https://news.ycombinator.com/item?id=50900040"
           },
           {
-            "who": "Lithuanian",
-            "url": "https://news.ycombinator.com/item?id=50879472",
-            "stance": "pos"
+            "stance": "neu",
+            "who": "VortexLain",
+            "url": "https://news.ycombinator.com/item?id=50895906"
           },
           {
-            "who": "mickdarling",
-            "url": "https://news.ycombinator.com/item?id=50878536",
-            "stance": "pos"
+            "stance": "neu",
+            "who": "TomGarden",
+            "url": "https://news.ycombinator.com/item?id=50897332"
           },
           {
-            "who": "thih9",
-            "url": "https://news.ycombinator.com/item?id=50882764",
-            "stance": "pos"
+            "stance": "neu",
+            "who": "mattfrommars",
+            "url": "https://news.ycombinator.com/item?id=50898123"
           },
           {
-            "who": "com2kid",
-            "url": "https://news.ycombinator.com/item?id=50879663",
-            "stance": "neu"
+            "stance": "neg",
+            "who": "ramijames",
+            "url": "https://news.ycombinator.com/item?id=50896937"
           },
           {
-            "who": "post-it",
-            "url": "https://news.ycombinator.com/item?id=50876980",
-            "stance": "neu"
+            "stance": "neg",
+            "who": "mrluckysmith",
+            "url": "https://news.ycombinator.com/item?id=50896722"
           },
           {
-            "who": "nrjames",
-            "url": "https://news.ycombinator.com/item?id=50877561",
-            "stance": "neu"
+            "stance": "neg",
+            "who": "causal",
+            "url": "https://news.ycombinator.com/item?id=50895237"
           },
           {
-            "who": "hirako2000",
-            "url": "https://news.ycombinator.com/item?id=50880563",
-            "stance": "neu"
+            "stance": "neg",
+            "who": "andersonpico",
+            "url": "https://news.ycombinator.com/item?id=50895608"
           },
           {
-            "who": "ch0wn",
-            "url": "https://news.ycombinator.com/item?id=50879326",
-            "stance": "neu"
+            "stance": "neg",
+            "who": "lvl256",
+            "url": "https://news.ycombinator.com/item?id=50896862"
           },
           {
-            "who": "yellow_lead",
-            "url": "https://news.ycombinator.com/item?id=50877488",
-            "stance": "neg"
+            "stance": "neg",
+            "who": "insane_dreamer",
+            "url": "https://news.ycombinator.com/item?id=50897403"
           },
           {
-            "who": "einpoklum",
-            "url": "https://news.ycombinator.com/item?id=50882924",
-            "stance": "neg"
+            "stance": "neg",
+            "who": "avazhi",
+            "url": "https://news.ycombinator.com/item?id=50897531"
           }
         ]
       },
-      "sampleNote": "서로 다른 작품을 다뤘다. X는 아스트라의 게임·3D 제작에 대한 답글, Reddit은 응오의 시연, Hacker News는 코트리스의 마을 만들기에 대한 평가다. 제작 과정·결과물·직접 사용 경험을 언급한 반응을 골랐다. 각 사이트 전체의 여론이나 작품 간 인기 비교로 읽을 수 없다."
+      "limits": [
+        [
+          "프로 100",
+          300
+        ],
+        [
+          "프로 200",
+          600
+        ],
+        [
+          "프로 500 · 기본",
+          1500
+        ],
+        [
+          "프로 500 · 최고 속도",
+          162
+        ],
+        [
+          "비즈니스 프리미엄",
+          300
+        ]
+      ]
     },
     {
-      "id": "skills",
-      "short": "코덱스에 절차를 더한 대가",
-      "category": "개발 도구 · 재분석",
-      "title": "코덱스에 계획부터 쓰게 했다. 어느 버그를 더 잡았을까",
-      "verdict": "14번 과제에서 Sol은 두 번 다 통과하다 한 번 실패했다. Luna는 두 번 다 실패하다 두 번 다 통과했다.",
+      "title": "딥시크를 집에서 돌리면 손편지보다 빠를까",
+      "short": "딥시크에 손편지를 보낸다면",
+      "leadSub": "새 플래시를 그래픽 메모리 12GB로 돌렸다는 글이 올라왔다. 초당 몇 토큰이 나오느냐고 묻던 사람들이 이날은 단위를 거꾸로 썼다.",
       "news": [
-        "“왜 오퍼스랑 소넷 얘기를 하다가 채점은 GPT 모델로 했다는 거죠?” 해커 뉴스의 WesternWind가 헷갈릴 만했다. ‘최신 모델에서 Superpowers를 끄라’고 권한 글에는 서로 다른 두 사람의 작업 기록이 섞여 있다.",
-        "먼저 오픈AI 엔지니어 랜들 올슨의 실험. 코덱스에 같은 저장소, 같은 버그 설명을 줬다. 한쪽에는 Superpowers를 켜고 작은 일에도 설계안을 쓰고 테스트부터 만들고 검토까지 하게 했다. 요구사항은 이미 정해진 것으로 보고 사람의 승인을 기다리는 단계는 생략했다.",
-        "공개된 실행 기록 432건을 과제별로 다시 묶어 보니 GPT‑6.2 Sol은 42개 중 한 과제에서만 통과율이 올랐다. 여덟 개에선 떨어졌다. 반면 GPT‑6 Luna는 여덟 개에서 올랐다. 대신 한 번 실행할 때 걸린 시간의 중앙값이 6분에서 21분 37초로 늘었다.",
-        "두 번째 기록은 이 실험을 소개한 아제이 차브다의 것이다. 자신의 CMS를 개발하면서 10월 26일부터 12월 13일까지 도구 호출을 차단한 횟수가 3,787번이었다. 그가 만든 작업 절차에서 스크립트가 막아 낸 시도들이다. 전체 호출 수를 모르면 위반율을 구할 수 없고, 클로드에서 Superpowers를 껐을 때 몇 건이 줄지도 알 수 없다."
-      ],
-      "sources": [
-        {
-          "label": "올슨의 실험",
-          "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/"
-        },
-        {
-          "label": "차브다의 글",
-          "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"
-        },
-        {
-          "label": "WesternWind의 질문",
-          "url": "https://news.ycombinator.com/item?id=50884403"
-        }
-      ],
-      "models": [
-        {
-          "name": "gpt-6.2-sol",
-          "tasks": [
-            {
-              "id": "agentjido__jido-153",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    732.354
-                  ],
-                  [
-                    0,
-                    876.832
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1111.268
-                  ],
-                  [
-                    0,
-                    1140.728
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-543",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    439.821
-                  ],
-                  [
-                    1,
-                    670.777
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1278.254
-                  ],
-                  [
-                    1,
-                    1048.439
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-887",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    984.939
-                  ],
-                  [
-                    1,
-                    1052.119
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1488.281
-                  ],
-                  [
-                    1,
-                    1288.14
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-898",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    829.337
-                  ],
-                  [
-                    1,
-                    848.928
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1361.963
-                  ],
-                  [
-                    0,
-                    1008.91
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "almartin82__njschooldata-278",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    791.54
-                  ],
-                  [
-                    0,
-                    637.308
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    785.995
-                  ],
-                  [
-                    0,
-                    1048.041
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "ark-ecs__ark.jl-625",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    1050.221
-                  ],
-                  [
-                    1,
-                    878.717
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1042.071
-                  ],
-                  [
-                    1,
-                    1002.354
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "brandonchinn178__kdl-hs-20",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    496.411
-                  ],
-                  [
-                    1,
-                    447.188
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    729.453
-                  ],
-                  [
-                    1,
-                    816.97
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "coder__claudecode.nvim-290",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    533.701
-                  ],
-                  [
-                    1,
-                    494.638
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    938.022
-                  ],
-                  [
-                    1,
-                    819.029
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "frank-fs__frank-179",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    338.174
-                  ],
-                  [
-                    0,
-                    317.562
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    926.468
-                  ],
-                  [
-                    0,
-                    1069.257
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "fsprojects__fsharp.control.taskseq-380",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    873.586
-                  ],
-                  [
-                    1,
-                    955.953
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1631.719
-                  ],
-                  [
-                    1,
-                    1952.403
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "garrekstemo__transfermatrix.jl-111",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    790.411
-                  ],
-                  [
-                    1,
-                    875.852
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1466.771
-                  ],
-                  [
-                    1,
-                    1403.013
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jeong-sik__masc-1250",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    1086.957
-                  ],
-                  [
-                    0,
-                    871.5
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1533.033
-                  ],
-                  [
-                    0,
-                    1595.174
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jeong-sik__masc-4997",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    750.104
-                  ],
-                  [
-                    1,
-                    1074.746
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1496.16
-                  ],
-                  [
-                    1,
-                    1486.641
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jvoegele__bond-48",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    848.736
-                  ],
-                  [
-                    1,
-                    737.513
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1082.174
-                  ],
-                  [
-                    1,
-                    1120.539
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "kuhumcst__dannet-199",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    503.934
-                  ],
-                  [
-                    1,
-                    581.288
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    956.468
-                  ],
-                  [
-                    1,
-                    778.038
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "mit-lae__idealgasthermo.jl-11",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    1092.563
-                  ],
-                  [
-                    0,
-                    1165.777
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1379.905
-                  ],
-                  [
-                    0,
-                    1484.751
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "neftedollar__fslangmcp-202",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    804.842
-                  ],
-                  [
-                    1,
-                    1121.978
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1004.723
-                  ],
-                  [
-                    1,
-                    1305.075
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "ohdsi__cohortconstructor-696",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    424.548
-                  ],
-                  [
-                    1,
-                    430.137
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1693.205
-                  ],
-                  [
-                    1,
-                    1721.698
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "penelopeysm__flexichains.jl-229",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    639.727
-                  ],
-                  [
-                    1,
-                    511.348
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1139.577
-                  ],
-                  [
-                    1,
-                    876.461
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "pharmaverse__admiraldev-548",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    282.142
-                  ],
-                  [
-                    1,
-                    260.349
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    745.253
-                  ],
-                  [
-                    1,
-                    562.409
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "phranck__tuikit-53",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    1167.371
-                  ],
-                  [
-                    1,
-                    1173.274
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1657.05
-                  ],
-                  [
-                    0,
-                    1588.235
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "razzmatazz__csharp-language-server-346",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    817.126
-                  ],
-                  [
-                    1,
-                    648.714
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1498.102
-                  ],
-                  [
-                    1,
-                    1082.78
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-136",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    868.636
-                  ],
-                  [
-                    0,
-                    635.846
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1383.371
-                  ],
-                  [
-                    0,
-                    1278.372
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-173",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    636.179
-                  ],
-                  [
-                    1,
-                    422.807
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    750.353
-                  ],
-                  [
-                    1,
-                    745.121
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-800",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    1436.392
-                  ],
-                  [
-                    1,
-                    1102.567
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1940.244
-                  ],
-                  [
-                    1,
-                    1896.9
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "sudo-tee__opencode.nvim-367",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    693.743
-                  ],
-                  [
-                    0,
-                    654.698
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1037.802
-                  ],
-                  [
-                    0,
-                    943.283
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tulipaenergy__tulipaenergymodel.jl-1653",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    757.445
-                  ],
-                  [
-                    1,
-                    693.533
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1029.996
-                  ],
-                  [
-                    1,
-                    1044.037
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tv-labs__lua-285",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    571.067
-                  ],
-                  [
-                    0,
-                    463.939
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    903.716
-                  ],
-                  [
-                    1,
-                    897.001
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tw0po1nt__fshttp.studio-111",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    560.909
-                  ],
-                  [
-                    1,
-                    491.007
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    838.798
-                  ],
-                  [
-                    1,
-                    851.566
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "widgrensit__asobi-259",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    927.161
-                  ],
-                  [
-                    1,
-                    686.666
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1027.879
-                  ],
-                  [
-                    1,
-                    1341.601
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    569.186
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1721.507
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-01",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    888.418
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    546.02
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-06",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    196.487
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    617.607
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-10",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    536.412
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    403.138
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-01",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    314.446
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1227.612
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-03",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    575.074
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    807.905
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    197.446
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    805.757
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-fallback-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    247.094
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    592.735
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-03",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    358.44
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    814.306
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-06",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    166.636
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    670.797
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-07",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    174.942
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    486.669
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-12",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    178.875
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    742.233
-                  ]
-                ]
-              ]
-            }
-          ]
-        },
-        {
-          "name": "gpt-6.1-terra",
-          "tasks": [
-            {
-              "id": "agentjido__jido-153",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    500.148
-                  ],
-                  [
-                    1,
-                    574.548
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    598.267
-                  ],
-                  [
-                    1,
-                    660.258
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-543",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    237.436
-                  ],
-                  [
-                    1,
-                    231.767
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    492.565
-                  ],
-                  [
-                    1,
-                    438.361
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-887",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    627.542
-                  ],
-                  [
-                    0,
-                    485.611
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    877.812
-                  ],
-                  [
-                    0,
-                    228.007
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-898",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    365.566
-                  ],
-                  [
-                    1,
-                    373.872
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    581.045
-                  ],
-                  [
-                    1,
-                    699.856
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "almartin82__njschooldata-278",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    60.05
-                  ],
-                  [
-                    0,
-                    89.356
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    122.512
-                  ],
-                  [
-                    0,
-                    126.152
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "ark-ecs__ark.jl-625",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    334.922
-                  ],
-                  [
-                    1,
-                    513.305
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    790.769
-                  ],
-                  [
-                    0,
-                    1023.654
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "brandonchinn178__kdl-hs-20",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    386.768
-                  ],
-                  [
-                    1,
-                    283.708
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    459.636
-                  ],
-                  [
-                    1,
-                    375.875
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "coder__claudecode.nvim-290",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    138.375
-                  ],
-                  [
-                    1,
-                    189.037
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    264.886
-                  ],
-                  [
-                    1,
-                    312.405
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "frank-fs__frank-179",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    184.196
-                  ],
-                  [
-                    0,
-                    128.196
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    288.318
-                  ],
-                  [
-                    0,
-                    356.945
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "fsprojects__fsharp.control.taskseq-380",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    321.202
-                  ],
-                  [
-                    1,
-                    796.457
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    645.374
-                  ],
-                  [
-                    1,
-                    908.767
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "garrekstemo__transfermatrix.jl-111",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    536.846
-                  ],
-                  [
-                    1,
-                    683.761
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    689.073
-                  ],
-                  [
-                    0,
-                    957.727
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jeong-sik__masc-1250",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    388.65
-                  ],
-                  [
-                    0,
-                    244.259
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    400.749
-                  ],
-                  [
-                    0,
-                    491.711
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jeong-sik__masc-4997",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    229.61
-                  ],
-                  [
-                    1,
-                    238.058
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    423.19
-                  ],
-                  [
-                    1,
-                    501.458
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jvoegele__bond-48",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    242.624
-                  ],
-                  [
-                    0,
-                    224.93
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    414.779
-                  ],
-                  [
-                    0,
-                    438.982
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "kuhumcst__dannet-199",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    223.969
-                  ],
-                  [
-                    1,
-                    252.137
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    342.909
-                  ],
-                  [
-                    1,
-                    372.219
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "mit-lae__idealgasthermo.jl-11",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    572.766
-                  ],
-                  [
-                    0,
-                    358.327
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    811.8
-                  ],
-                  [
-                    0,
-                    448.142
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "neftedollar__fslangmcp-202",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    300.187
-                  ],
-                  [
-                    1,
-                    521.793
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    520.818
-                  ],
-                  [
-                    1,
-                    742.552
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "ohdsi__cohortconstructor-696",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    208.905
-                  ],
-                  [
-                    1,
-                    223.39
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    260.949
-                  ],
-                  [
-                    1,
-                    1200.542
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "penelopeysm__flexichains.jl-229",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    670.909
-                  ],
-                  [
-                    0,
-                    310.716
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    493.918
-                  ],
-                  [
-                    0,
-                    460.883
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "pharmaverse__admiraldev-548",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    107.014
-                  ],
-                  [
-                    1,
-                    101.904
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    302.014
-                  ],
-                  [
-                    1,
-                    221.44
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "phranck__tuikit-53",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    412.339
-                  ],
-                  [
-                    0,
-                    330.427
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    497.329
-                  ],
-                  [
-                    1,
-                    821.447
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "razzmatazz__csharp-language-server-346",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    164.784
-                  ],
-                  [
-                    1,
-                    128.578
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    433.786
-                  ],
-                  [
-                    1,
-                    403.565
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-136",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    199.72
-                  ],
-                  [
-                    1,
-                    507.826
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    157.663
-                  ],
-                  [
-                    0,
-                    68.358
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-173",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    409.122
-                  ],
-                  [
-                    1,
-                    363.788
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    498.874
-                  ],
-                  [
-                    1,
-                    512.813
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-800",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    1554.265
-                  ],
-                  [
-                    0,
-                    1209.787
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    295.306
-                  ],
-                  [
-                    0,
-                    258.553
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "sudo-tee__opencode.nvim-367",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    174.689
-                  ],
-                  [
-                    1,
-                    227.581
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    369.858
-                  ],
-                  [
-                    0,
-                    352.148
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tulipaenergy__tulipaenergymodel.jl-1653",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    729.832
-                  ],
-                  [
-                    1,
-                    499.082
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    813.72
-                  ],
-                  [
-                    1,
-                    300.207
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tv-labs__lua-285",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    185.183
-                  ],
-                  [
-                    0,
-                    200.544
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    285.189
-                  ],
-                  [
-                    0,
-                    327.939
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tw0po1nt__fshttp.studio-111",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    300.606
-                  ],
-                  [
-                    0,
-                    270.356
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    433.611
-                  ],
-                  [
-                    0,
-                    446.081
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "widgrensit__asobi-259",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    365.503
-                  ],
-                  [
-                    1,
-                    395.405
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    407.8
-                  ],
-                  [
-                    1,
-                    469.223
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    216.405
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    354.627
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-01",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    136.106
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    287.233
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-06",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    102.523
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    200.365
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-10",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    98.452
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    238.644
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-01",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    169.031
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    219.14
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-03",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    75.263
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    273.041
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    73.615
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    167.866
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-fallback-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    83.296
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    163.236
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-03",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    74.456
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    137.039
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-06",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    70.511
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    232.963
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-07",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    111.168
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    152.292
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-12",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    56.778
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    192.655
-                  ]
-                ]
-              ]
-            }
-          ]
-        },
-        {
-          "name": "gpt-6-luna",
-          "tasks": [
-            {
-              "id": "agentjido__jido-153",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    975.668
-                  ],
-                  [
-                    1,
-                    990.167
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    2151.356
-                  ],
-                  [
-                    1,
-                    1504.719
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-543",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    330.341
-                  ],
-                  [
-                    0,
-                    372.542
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    2019.202
-                  ],
-                  [
-                    1,
-                    1093.344
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-887",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    900.008
-                  ],
-                  [
-                    0,
-                    932.542
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    2828.405
-                  ],
-                  [
-                    0,
-                    2424.954
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "agentjido__req_llm-898",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    634.704
-                  ],
-                  [
-                    0,
-                    806.308
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1371.908
-                  ],
-                  [
-                    0,
-                    2181.704
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "almartin82__njschooldata-278",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    349.986
-                  ],
-                  [
-                    0,
-                    249.913
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1106.234
-                  ],
-                  [
-                    0,
-                    849.267
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "ark-ecs__ark.jl-625",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    230.521
-                  ],
-                  [
-                    0,
-                    205.52
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    2588.305
-                  ],
-                  [
-                    0,
-                    683.375
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "brandonchinn178__kdl-hs-20",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    450.446
-                  ],
-                  [
-                    0,
-                    548.124
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    808.367
-                  ],
-                  [
-                    0,
-                    987.308
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "coder__claudecode.nvim-290",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    238.865
-                  ],
-                  [
-                    0,
-                    133.053
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    795.008
-                  ],
-                  [
-                    0,
-                    1180.683
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "frank-fs__frank-179",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    603.25
-                  ],
-                  [
-                    0,
-                    274.606
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1198.842
-                  ],
-                  [
-                    0,
-                    1153.389
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "fsprojects__fsharp.control.taskseq-380",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    179.007
-                  ],
-                  [
-                    1,
-                    410.296
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    2395.248
-                  ],
-                  [
-                    1,
-                    3600.019
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "garrekstemo__transfermatrix.jl-111",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    414.488
-                  ],
-                  [
-                    0,
-                    285.9
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    3600.024
-                  ],
-                  [
-                    1,
-                    2166.359
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jeong-sik__masc-1250",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    451.882
-                  ],
-                  [
-                    0,
-                    642.613
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    3113.197
-                  ],
-                  [
-                    0,
-                    3600.02
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jeong-sik__masc-4997",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    577.028
-                  ],
-                  [
-                    1,
-                    752.942
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1491.239
-                  ],
-                  [
-                    1,
-                    1028.616
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "jvoegele__bond-48",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    308.174
-                  ],
-                  [
-                    0,
-                    185.486
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    3222.873
-                  ],
-                  [
-                    1,
-                    2606.277
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "kuhumcst__dannet-199",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    586.83
-                  ],
-                  [
-                    0,
-                    528.073
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1705.508
-                  ],
-                  [
-                    0,
-                    1397.962
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "mit-lae__idealgasthermo.jl-11",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    208.786
-                  ],
-                  [
-                    0,
-                    277.459
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    3600.018
-                  ],
-                  [
-                    0,
-                    3140.926
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "neftedollar__fslangmcp-202",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    465.906
-                  ],
-                  [
-                    0,
-                    734.095
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1294.151
-                  ],
-                  [
-                    1,
-                    1291.124
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "ohdsi__cohortconstructor-696",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    176.703
-                  ],
-                  [
-                    0,
-                    139.821
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1838.1
-                  ],
-                  [
-                    0,
-                    1621.236
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "penelopeysm__flexichains.jl-229",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    167.361
-                  ],
-                  [
-                    1,
-                    119.5
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    671.192
-                  ],
-                  [
-                    1,
-                    543.465
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "pharmaverse__admiraldev-548",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    134.432
-                  ],
-                  [
-                    1,
-                    174.942
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    555.774
-                  ],
-                  [
-                    0,
-                    628.911
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "phranck__tuikit-53",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    917.958
-                  ],
-                  [
-                    0,
-                    1348.811
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    3027.153
-                  ],
-                  [
-                    0,
-                    3600.02
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "razzmatazz__csharp-language-server-346",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    126.924
-                  ],
-                  [
-                    1,
-                    165.902
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1951.561
-                  ],
-                  [
-                    0,
-                    1300.516
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-136",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    536.848
-                  ],
-                  [
-                    1,
-                    629.914
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1627.493
-                  ],
-                  [
-                    0,
-                    2089.309
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-173",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    558.37
-                  ],
-                  [
-                    1,
-                    489.424
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1065.828
-                  ],
-                  [
-                    0,
-                    1052.778
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "scottarbeit__grace-800",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    1,
-                    1513.152
-                  ],
-                  [
-                    0,
-                    1257.694
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    3585.817
-                  ],
-                  [
-                    0,
-                    2760.079
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "sudo-tee__opencode.nvim-367",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    188.2
-                  ],
-                  [
-                    0,
-                    485.669
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    1248.115
-                  ],
-                  [
-                    1,
-                    1051.909
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tulipaenergy__tulipaenergymodel.jl-1653",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    388.008
-                  ],
-                  [
-                    0,
-                    307.674
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1106.851
-                  ],
-                  [
-                    1,
-                    1879.838
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tv-labs__lua-285",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    418.534
-                  ],
-                  [
-                    0,
-                    662.365
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1174.633
-                  ],
-                  [
-                    0,
-                    1215.979
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "tw0po1nt__fshttp.studio-111",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    911.019
-                  ],
-                  [
-                    0,
-                    1059.486
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1306.95
-                  ],
-                  [
-                    0,
-                    1725.349
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "widgrensit__asobi-259",
-              "bench": "longtail-swe",
-              "runs": [
-                [
-                  [
-                    0,
-                    464.918
-                  ],
-                  [
-                    0,
-                    561.547
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    1983.68
-                  ],
-                  [
-                    1,
-                    1725.809
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    202.822
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    961.084
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-01",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    124.375
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    810.565
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-06",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    79.517
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    560.081
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "go-fallback-10",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    162.072
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    451.101
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-01",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    95.162
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    603.119
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-03",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    95.023
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    523.637
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    58.022
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    414.606
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "python-fallback-04",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    77.859
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    387.963
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-03",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    49.312
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    331.456
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-06",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    87.783
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    909.614
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-07",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    1,
-                    54.936
-                  ]
-                ],
-                [
-                  [
-                    1,
-                    539.648
-                  ]
-                ]
-              ]
-            },
-            {
-              "id": "typescript-fallback-12",
-              "bench": "swe-bench-live",
-              "runs": [
-                [
-                  [
-                    0,
-                    73.32
-                  ]
-                ],
-                [
-                  [
-                    0,
-                    597.632
-                  ]
-                ]
-              ]
-            }
-          ]
-        }
-      ],
-      "records": [
-        {
-          "label": "432건 원자료",
-          "url": "https://github.com/rhiever/superpowers-benchmark/blob/main/data/scores.csv"
-        },
-        {
-          "label": "실험 설계",
-          "url": "https://github.com/rhiever/superpowers-benchmark/blob/main/docs/methods.md"
-        }
+        "해커 뉴스 이용자 comrade1234는 서버 몇 대의 로그를 읽고 설정을 손보는 일을 딥시크에 맡겼다. 이날따라 일을 꽤 잘했다. 신모델이 나왔다는 소식에 자리로 돌아가 버전을 확인하니, 방금까지 쓰던 게 바로 그 모델이었다.",
+        "딥시크는 14일 웹과 앱, API의 플래시 모델을 한꺼번에 교체했다. API로 불러 쓰는 이름도 요금도 그대로다. 새 버전인 1214는 여러 도구를 동시에 불러다 쓰면서 기다리는 시간을 줄였다고 회사는 설명했다.",
+        "해커 뉴스의 XCSme가 같은 문제 23개를 세 번씩 풀려 봤다. 10월판이 답 하나를 내놓는 데 평균 58.6초가 걸렸는데 이번에는 19.1초면 됐다. 통과율도 71%에서 80%로 올랐다. 그런데 69번을 다 돌린 뒤 계산한 비용은 19센트에서 29센트로 늘었다.",
+        "그럼 내 컴퓨터에 올려놓고 쓰면 어떨까. 레딧에선 Top-Eye-8104가 그래픽 메모리 12GB로도 돌아간다며 모델을 압축한 애토믹챗 버전을 공개했다. 여기에 시스템 메모리 64GB를 쓰고, 메모리에 다 안 들어가는 부분은 SSD에서 읽어 온다. 한참을 기다려야 답이 나오는지, 대화가 술술 이어지는지는 글에 없었다.",
+        "해커 뉴스에선 IronWolve가 숫자를 내놨다. 같은 애토믹챗 배포본을 자기 환경에 맞춰 변환한 뒤 개발 중인 자동차 게임의 코드를 검토시켰더니 초당 약 35토큰이 나왔다고 한다. 다만 이쪽은 RTX 5090을 썼다. 12GB 카드에서 얼마나 기다려야 하는지는 아직 모른다."
       ],
       "voices": {
         "x": {
-          "gist": "올슨이 플러그인을 켜 둔 건 시간이 더 걸리는 만큼 결과가 좋아진다고 믿었기 때문이다. 실험 뒤에는 모델을 교체할 때마다 전에 써 둔 지침이 여전히 도움이 되는지 재보자고 제안했다.",
-          "links": [
-            {
-              "label": "실험자 글",
-              "url": "https://nitter.ip6arpa.uk/randal_olson/status/2131888411804156002"
-            }
-          ],
+          "gist": "세바스찬 라슈카는 모델 구조를 바꾸지 않고 이만큼 성능을 올렸다는 데 놀랐다. 그런데도 모델 이름에서 달라진 건 맨 뒤의 날짜뿐이었다.",
           "quotes": [
             {
-              "who": "@randal_olson",
-              "url": "https://nitter.ip6arpa.uk/randal_olson/status/2131888411804156002",
-              "text": "Superpowers 플러그인이라면 더 기다릴 만하다고 생각했다. 그러다 직접 시험해 봤다.",
-              "role": "실험을 시작한 이유"
-            }
-          ]
-        },
-        "hn": {
-          "gist": "strobe가 지적한 건 채점 시점이다. 다음 주 기능 추가에 대비해 오늘 코드를 다르게 짜도, 지금 버그 하나만 고치는 시험에선 그 선택에 점수가 없다. 반대로 오늘 당장 지켜야 하는 규칙에 대해선 jjordan0c가 명령을 실행 전에 자동으로 고쳐 쓰는 훅을 예로 들었다.",
-          "links": [
-            {
-              "label": "토론",
-              "url": "https://news.ycombinator.com/item?id=50872677"
+              "text": "다른 데 같았으면 V4.2라고 불렀을 텐데요. 딥시크는 너무 겸손해요.",
+              "role": "세바스찬 라슈카가 새 모델 이름을 두고",
+              "who": "@rasbt",
+              "url": "https://nitter.ip6arpa.uk/rasbt/status/2132515811189305347"
             },
             {
-              "label": "명령을 바꾸는 훅",
-              "url": "https://news.ycombinator.com/item?id=50879662"
+              "text": "오픈AI였으면 생방송도 했을걸요.",
+              "role": "라슈카에게 단 답글",
+              "who": "@deepak_twt_",
+              "url": "https://nitter.ip6arpa.uk/deepak_twt_/status/2132521778740347018"
             }
           ],
-          "quotes": [
-            {
-              "who": "strobe",
-              "url": "https://news.ycombinator.com/item?id=50883248",
-              "text": "문제를 푼 다음 주에 어떤 일이 벌어질지 생각하고, 거기에 맞춰 지금 구현을 결정하기도 하죠.",
-              "role": "장기 설계의 가치"
-            },
-            {
-              "who": "jasongi",
-              "url": "https://news.ycombinator.com/item?id=50873250",
-              "text": "규칙을 어기면 안 되는 중요한 일이라면 샌드박스 권한과 매번 같은 방식으로 작동하는 검사로 강제해야 합니다.",
-              "role": "규칙 집행 방법"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "figures",
-      "short": "약물이 바뀐 그래프",
-      "category": "연구 검증 · 이미지 대조",
-      "title": "실험 약물이 바뀌었는데 두 논문의 미로 탈출 기록은 똑같았다",
-      "verdict": "그래프의 범례부터 읽어 보자. 위쪽의 LPS와 코직산이 아래쪽에선 에탄올과 사이코사포닌 A로 바뀐다.",
-      "news": [
-        "물에 빠진 쥐가 발판을 찾기까지 얼마나 걸릴까. 나흘째에 파란 선과 초록 선이 얼마나 벌어졌는지, 마지막 날 양 끝의 오차 막대는 얼마나 긴지 눈으로 좇아 보면 이상한 점이 보인다. 논문은 두 편인데 그래프를 한 번만 읽어도 된다.",
-        "케이시 핸머는 12월 10일 공개한 조사에서 2024년 논문의 그림 5C와 이듬해 다른 실험을 설명한 그림 5A가 측정점 20개, 오차 막대, 통계적 유의성 기호까지 일치한다고 보고했다. 뒤 논문이 앞 논문을 인용한 대목은 별도의 Y자 미로 실험 방법이었다고 한다.",
-        "핸머는 알츠하이머 분야 피인용 상위 연구자 200명의 공저 논문 약 2만 8천 편을 추렸다. 이 중 그림 파일을 구한 약 1만 4,700편에서 이미지 약 8만 6천 장을 꺼냈다. GPU로 같은 연구자의 논문끼리 대조한 뒤 두 차례 걸러 낸 후보 1,306쌍과 310쌍의 그림과 설명을 살폈다. 레딧 제목에 붙은 ‘100달러 미만’은 토큰 비용이다.",
-        "그가 중복을 지적한 17개 연구팀 중 위 사례처럼 서로 다른 실험에 붙인 그림이 논문의 주장에 영향을 준다고 본 곳은 6개였다. 같은 대조군을 출처 표시 없이 다시 쓴 경우도 있었다. 그림만으로 누가 왜 그렇게 했는지는 알 수 없다.",
-        "정작 가장 중요한 시험은 해 보지도 못했다. 얼마나 잘 잡아내는지 보려고 이미 철회되거나 문제가 제기된 논문 42편을 섞어 뒀는데, 공개 저장소에서 42편 모두 그림이 빠져 있었다."
-      ],
-      "sources": [
-        {
-          "label": "핸머의 조사와 사례별 원본",
-          "url": "https://science.caseyhandmer.com/alzheimers/"
-        },
-        {
-          "label": "방법과 한계",
-          "url": "https://science.caseyhandmer.com/alzheimers/#:~:text=We%20hid%20three%20researchers"
-        }
-      ],
-      "figure": "https://science.caseyhandmer.com/alzheimers/media/a9244c3b-dd22.png",
-      "voices": {
-        "x": {
-          "gist": "14일 핸머는 분석 과정에 깃 이력을 남기자고 했다. @morphillogical은 덮어쓸 수 없는 저장소와 분석 환경을 다시 만드는 도구 닉스(Nix)를 제안했다. @alexpotato는 모든 결정에 실명을 붙일 때의 부작용을 떠올렸다.",
           "links": [
             {
-              "label": "변경 기록을 남기는 방법",
-              "url": "https://nitter.ip6arpa.uk/morphillogical/status/2132309880635805947"
-            }
-          ],
-          "quotes": [
-            {
-              "who": "@CJHandmer",
-              "url": "https://nitter.ip6arpa.uk/CJHandmer/status/2132282464441979279",
-              "text": "분석에서 어떤 선택을 했는지 연구실 단위에 그치지 않고 개인에게까지 쉽게 연결할 수 있도록 깃 이력이 필요합니다.",
-              "role": "조사자 본인"
+              "label": "라슈카의 글",
+              "url": "https://nitter.ip6arpa.uk/rasbt/status/2132515811189305347"
             },
             {
-              "who": "@alexpotato",
-              "url": "https://nitter.ip6arpa.uk/alexpotato/status/2132294445492056216",
-              "text": "결정을 언제나 개인에게 귀속할 수 있는 데에는 장단점이 있습니다.",
-              "role": "익명 투표에 빗댄 반론"
+              "label": "윌리슨의 펠리컨",
+              "url": "https://nitter.ip6arpa.uk/simonw/status/2132480399901364253"
             }
           ]
         },
         "reddit": {
-          "gist": "grateful2you는 논문을 제출할 때마다 소프트웨어처럼 자동 검사하자고 했다. 그 검사에서 걸러진 그림을 받아 볼 편집자가 먼저 물어야 할 질문도 나왔다.",
-          "links": [
-            {
-              "label": "조사 관련 토론",
-              "url": "https://safereddit.com/r/singularity/comments/1yk2ya8/"
-            },
-            {
-              "label": "grateful2you",
-              "url": "https://safereddit.com/r/singularity/comments/1yk2ya8/#19u2y1yhztjwk"
-            }
-          ],
+          "gist": "속도를 묻는 댓글에 128GB 메모리를 쓰는 이용자가 우편 얘기를 꺼냈다. 곧바로 해결책이 달렸다.",
           "quotes": [
             {
-              "who": "u/Comfortable_Car6562",
-              "url": "https://safereddit.com/r/singularity/comments/1yk2ya8/#19u2qxu32s3y9",
-              "text": "다른 연구를 인용한 건지, 아니면 자기들 이미지인 것처럼 제시한 건지 확인했는지 궁금하네요.",
-              "role": "출처 확인을 요구"
+              "text": "그래서 토큰 하나에 몇 초 걸리나요?",
+              "role": "12GB 그래픽카드로 구동했다는 글에",
+              "who": "u/Electrical_Rub_6009",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/#19u56jpcdtw9u"
             },
             {
-              "who": "u/intronert",
-              "url": "https://safereddit.com/r/singularity/comments/1yk2ya8/#19u2sygnro0si",
-              "text": "다른 모든 과학적 결과처럼 이것도 독립적으로 재현해 발표해야 합니다.",
-              "role": "조사 자체의 재검증을 요구"
+              "text": "전 128GB짜리 스트릭스 헤일로를 쓰는데, 딥시크 팀에 질문을 우편으로 보내서 손글씨로 답장을 받는 게 더 빠르겠어요.",
+              "role": "다른 사양의 PC를 쓰는 이용자의 농담",
+              "who": "u/Christavito",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/#19u5b82k7h0v6"
+            },
+            {
+              "text": "그러니까 우편 배달 속도를 좀 늦춰야 한다는 말씀이죠?",
+              "role": "손편지 얘기에 달린 답글",
+              "who": "u/ChampionshipFit8368",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/#19u5bmqqtag84"
+            }
+          ],
+          "links": [
+            {
+              "label": "12GB 카드 토론",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/"
+            },
+            {
+              "label": "새 모델 출시 토론",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ykl0uz/"
             }
           ]
         },
         "hn": {
-          "gist": "guax가 “기존 데이터로 다른 이론을 세우면 뭐가 문제냐”고 묻자 hmstx는 측정 횟수를 짚었다. jaggederest는 철회된 논문의 그림을 없애면 나중에 다른 논문에서 재사용한 흔적도 못 찾는다고 지적했다.",
-          "links": [
-            {
-              "label": "토론",
-              "url": "https://news.ycombinator.com/item?id=50870018"
-            },
-            {
-              "label": "guax의 질문",
-              "url": "https://news.ycombinator.com/item?id=50874316"
-            },
-            {
-              "label": "증거 보존",
-              "url": "https://news.ycombinator.com/item?id=50871031"
-            }
-          ],
+          "gist": "요청 한 건의 가격 차이는 컸다. 그런데 매달 내는 구독료까지 계산에 넣으니, 한도를 얼마나 채워 쓰는지부터 따져야 했다.",
           "quotes": [
             {
-              "who": "hmstx",
-              "url": "https://news.ycombinator.com/item?id=50874938",
-              "text": "세 번 따로 측정했다고 해 놓고 한 번 측정한 값을 다시 골라 쓰진 않잖아요.",
-              "role": "guax에게 답변"
+              "text": "코드 분석을 시켰는데, 결과는 비슷하면서 딥시크가 두 배 빠르고 비용은 32분의 1이었어요.",
+              "role": "아스트라 6.3과 1214에 같은 요청 한 건을 보내 본 결과",
+              "who": "small_model",
+              "url": "https://news.ycombinator.com/item?id=50889518"
             },
             {
-              "who": "DoneWithAllThat",
-              "url": "https://news.ycombinator.com/item?id=50876337",
-              "text": "글쓴이는 부정행위를 주장하는 게 아니라고 거듭 강조합니다. 논문 사이의 이미지 중복만 이야기하고 있어요.",
-              "role": "판단의 범위"
+              "text": "구독 한도를 전부 쓸 수만 있다면, 그 작업에 드는 비용은 사실 둘이 꽤 비슷해요.",
+              "role": "오픈AI 월정액과 딥시크 API 요금을 비교하며",
+              "who": "2001zhaozhao",
+              "url": "https://news.ycombinator.com/item?id=50896794"
+            },
+            {
+              "text": "9월에 30달러를 충전했는데 거의 매일 짧은 요약을 몇 건씩 맡기고도 아직 한 번도 더 충전하지 않았어요.",
+              "role": "새 모델 출시 전부터 딥시크를 써 온 경험",
+              "who": "Silagi",
+              "url": "https://news.ycombinator.com/item?id=50890092"
+            }
+          ],
+          "links": [
+            {
+              "label": "해커 뉴스 토론",
+              "url": "https://news.ycombinator.com/item?id=50889013"
             }
           ]
         }
-      }
+      },
+      "id": "flash",
+      "category": "딥시크 · 로컬 AI",
+      "sources": [
+        {
+          "label": "딥시크 업데이트 내역",
+          "url": "https://api-docs.deepseek.com/updates/"
+        },
+        {
+          "label": "공식 평가 조건",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "label": "comrade1234",
+          "url": "https://news.ycombinator.com/item?id=50890749"
+        },
+        {
+          "label": "XCSme",
+          "url": "https://news.ycombinator.com/item?id=50898647"
+        },
+        {
+          "label": "12GB 구동 게시물",
+          "url": "https://safereddit.com/r/LocalLLaMA/comments/1yl7m4d/uncensored_deepseek_v41_flash_1214_on_12gb_vram/"
+        },
+        {
+          "label": "IronWolve",
+          "url": "https://news.ycombinator.com/item?id=50899993"
+        },
+        {
+          "label": "@pamelafox",
+          "url": "https://nitter.ip6arpa.uk/pamelafox/status/2132563547184071016"
+        }
+      ],
+      "clips": [
+        {
+          "title": "딥시크가 공개한 자전거 타는 펠리컨 · 10초",
+          "src": "https://video.twimg.com/amplify_video/2132451561867767809/vid/avc1/1920x1006/1xTOV1yJbOef6zho.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132451561867767809/img/HTD29DG4hKewj25z.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/deepseek_ai/status/2132452701372125495",
+          "caption": "펠리컨이 페달을 밟는 동안 조명과 시점이 바뀐다. 사이먼 윌리슨이 이 영상을 공유하자 파멜라 폭스가 물었다. “펠리컨이 진짜 저렇게 근육질인가요?”"
+        }
+      ],
+      "measurements": [
+        [
+          "초기판",
+          33.3,
+          64,
+          75,
+          6727
+        ],
+        [
+          "10월판 · 1017",
+          58.6,
+          19,
+          71,
+          13208
+        ],
+        [
+          "12월판 · 1214",
+          19.1,
+          29,
+          80,
+          5716
+        ]
+      ],
+      "dataLink": {
+        "label": "XCSme",
+        "url": "https://news.ycombinator.com/item?id=50898647"
+      },
+      "memory": [
+        {
+          "label": "라슈카의 메모리 계산기",
+          "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/"
+        },
+        {
+          "label": "codazoda",
+          "url": "https://news.ycombinator.com/item?id=50899240"
+        },
+        {
+          "label": "genatron",
+          "url": "https://news.ycombinator.com/item?id=50899666"
+        },
+        {
+          "label": "codazoda",
+          "url": "https://news.ycombinator.com/item?id=50900814"
+        }
+      ]
     }
   ],
-  "appendix": {
-    "title": "생산 라인 끝에서 비행기가 “저 비행기예요”라고 말한다면",
-    "byline": "Inside Anthropic 1회 · Welcome to Anthropic · 12월 11일 · 잭 클라크와 알렉스 앨버트",
-    "audio": "https://assets.claude.com/7054dac5d1b3172785dce0b43e6f2e3a9f4b45ba.mp3",
-    "points": [
+  "window": "12월 14~15일에 올라온 글과 답글을 15일 밤 10시 5분까지 읽었습니다. (한국 시간)",
+  "person": {
+    "name": "스티브 웨이",
+    "handle": "Steve Way · @TheSteveWay",
+    "role": "배우, 코미디언, 제작자",
+    "issueId": "skydive",
+    "profile": [
       {
-        "title": "신입 사원에게 읽어 준 슬랙.",
-        "text": "잭 클라크는 오퍼스 4 출시 무렵 수석과학자 재러드 캐플런이 쓴 메모를 꺼냈다. 새 모델은 전보다 자기 상황을 훨씬 잘 알아차리는 듯했고, 캐플런은 그게 꼭 좋은 일은 아니라고 덧붙였다. 모델이 지금 자신이 시험받고 있다는 사실까지 알아챈다면, 시험장에서 본 행동을 어디까지 믿을 수 있을까.",
-        "link": {
-          "label": "대본에서 읽기",
-          "url": "https://www.anthropic.com/podcast/welcome-to-anthropic#transcript:~:text=The%20new%20model%20seems%20significantly%20more%20situationally%20aware"
+        "label": "나이",
+        "value": "1990년 12월 28일생. 오늘 기준 만 35세.",
+        "source": {
+          "label": "약력",
+          "url": "https://en.wikipedia.org/wiki/Steve_Way_(actor)"
         }
       },
       {
-        "title": "“저 비행기예요.”",
-        "text": "클라크가 보잉의 생산 라인을 상상해 보라고 한다. 조립을 끝낸 비행기가 자기 정체를 말하는 일은 보잉에서 일어나지 않는다. “여기선 일어나요.” 알렉스 앨버트는 그 말을 받아, 의도한 적 없는 것까지 배우는 모델을 보면서 만든다기보다 기른다는 느낌이 든다고 말한다.",
-        "link": {
-          "label": "대본에서 읽기",
-          "url": "https://www.anthropic.com/podcast/welcome-to-anthropic#transcript:~:text=when%20you%20finish%20making%20the%20plane"
+        "label": "국적",
+        "value": "미국. 뉴저지주 출생.",
+        "source": {
+          "label": "약력",
+          "url": "https://en.wikipedia.org/wiki/Steve_Way_(actor)"
         }
       },
       {
-        "title": "그럼 누가 먼저 얘기할까.",
-        "text": "클라크가 직원들에게 내놓은 답은 회사가 다 이해할 때까지 기다리자는 쪽과 거리가 멀다. “우리 기술에서 까다로운 특성을 발견하면 세상에 알리세요. 그래야 다른 사람들도 그 문제에 매달릴 수 있어요.” 앞으로 앤트로픽이 예상 밖 행동을 발견한 시점과 외부에 공개한 시점을 함께 밝히는지 지켜볼 만하다.",
-        "link": {
-          "label": "대본에서 읽기",
-          "url": "https://www.anthropic.com/podcast/welcome-to-anthropic#transcript:~:text=be%20honest%20about%20stuff"
+        "label": "학력",
+        "value": "몬트클레어 주립대 졸업. 가장 자랑스러운 성취를 묻자 한 학기 일찍 대학을 마친 일이라고 답했다.",
+        "source": {
+          "label": "인터뷰 인용",
+          "url": "https://www.distractify.com/p/steve-way-ramy-muscular-dystrophy"
+        }
+      }
+    ],
+    "tweet": {
+      "text": "그래도 서른다섯에, 영영 잃어버린 줄 알았던 걸 되찾아서 정말 감사해.",
+      "original": "But I’m so grateful that at 35, I now have something I lost forever.",
+      "date": "영상 편집을 마치고 친구 대니 커츠먼에게 건넨 말",
+      "url": "https://nitter.ip6arpa.uk/OpenAI/status/2132580140375040288"
+    },
+    "impact": "TV에 나오기 전엔 길에서 “그 천재분 맞죠?”라는 질문을 여러 번 받았다고 한다. 사람들이 그를 스티븐 호킹으로 착각했다. 호킹이 세상을 떠난 뒤에도 그랬다. 웨이는 매번 맞다고 해 줬다. 드라마 〈라미〉가 방영되고부터는 다가오는 사람들이 그가 맡은 배역이 제일 웃긴다고 했다. 2020년 그가 직접 쓴 글에 나오는 이야기다.",
+    "bio": [
+      {
+        "when": "2016",
+        "what": "역사를 좋아해 가르치는 일에도 관심이 생겼다고 인터뷰에서 밝혔다. 고등학교에서 대체 교사로 일하며 학생들을 만났다.",
+        "source": {
+          "label": "인터뷰 소개",
+          "url": "https://www.distractify.com/p/steve-way-ramy-muscular-dystrophy"
+        }
+      },
+      {
+        "when": "2019~22",
+        "what": "훌루 드라마 〈라미〉에서 주인공 라미 하산의 친구 스티브로 출연했다.",
+        "source": {
+          "label": "출연작",
+          "url": "https://en.wikipedia.org/wiki/Steve_Way_(actor)"
+        }
+      },
+      {
+        "when": "2020",
+        "what": "〈옵서버〉에 기고해 자신과 닮은 사람을 드디어 TV에서 봤다는 시청자들의 말을 전했다. 장애가 있는 배우에게 배역이 얼마나 드물게 돌아가는지도 짚었다.",
+        "source": {
+          "label": "웨이의 글",
+          "url": "https://observer.com/2020/08/steve-way-disability-representation/"
+        }
+      },
+      {
+        "when": "2026",
+        "what": "훌루 드라마 〈Furious〉에 출연해 제42회 필름 인디펜던트 스피릿 어워드 신작 시리즈 부문 신인 연기상 후보에 올랐다.",
+        "source": {
+          "label": "후보 명단",
+          "url": "https://deadline.com/2026/12/spirit-awards-nominations-2027-list-1237238317/"
         }
       }
     ],
     "sources": [
       {
-        "label": "공식 대본",
-        "url": "https://www.anthropic.com/podcast/welcome-to-anthropic#transcript"
+        "label": "공식 사이트",
+        "url": "https://www.thesteveway.com/"
+      },
+      {
+        "label": "웨이의 글",
+        "url": "https://observer.com/2020/08/steve-way-disability-representation/"
+      },
+      {
+        "label": "의료 보장에 관한 인터뷰",
+        "url": "https://www.huffpost.com/entry/ramy-steve-way-disability-health-care-2020_n_5d2e3533e4b0a873f6430f2a"
       }
     ]
   },
-  "person": {
-    "name": "엘리자베스 빅",
-    "handle": "Elisabeth Bik",
-    "role": "미생물학자 · 연구 진실성 컨설턴트",
-    "issueId": "figures",
-    "profile": [
+  "appendix": {
+    "title": "클로드가 느낌표를 51개나 찍었다고요?",
+    "byline": "Inside Anthropic 2회 〈What could AI help us discover?〉 · 12월 11일 · 진행 알렉스 앨버트",
+    "audio": "https://assets.claude.com/be710a173e48c73864c58979b6d181c6019fedaa.mp3",
+    "sources": [
       {
-        "label": "나이",
-        "value": "1966년생, 만 59~60세. 공개 약력에서 생월일은 확인되지 않는다.",
-        "source": {
-          "label": "약력",
-          "url": "https://en.wikipedia.org/wiki/Elisabeth_Bik"
-        }
-      },
-      {
-        "label": "국적",
-        "value": "네덜란드",
-        "source": {
-          "label": "약력",
-          "url": "https://en.wikipedia.org/wiki/Elisabeth_Bik"
-        }
-      },
-      {
-        "label": "학력",
-        "value": "위트레흐트대 미생물학 석사·박사(1996). 박사과정에서 유행성 콜레라균을 연구했다.",
-        "source": {
-          "label": "학위",
-          "url": "https://en.wikipedia.org/wiki/Elisabeth_Bik"
-        }
+        "label": "에피소드와 전체 대본",
+        "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover"
       }
     ],
-    "tweet": {
-      "text": "과학은 앞선 과학 위에 세워집니다. 오류가 있거나 심지어 조작된 데이터가 담긴 논문은 논의하고, 바로잡고, 필요하다면 철회해야 합니다.",
-      "original": "Science builds upon science, and science publications that contain errors or even fraudulent data should be discussed, corrected, or even retracted.",
-      "date": "2021년 존 매덕스상 수상 소감",
-      "url": "https://senseaboutscience.org/activities/john-maddox-prize-2021-winners-announcement/"
-    },
-    "impact": "핸머가 앞선 연구로 인용한 빅의 2016년 논문은 사람이 직접 눈으로 찾아낸 중복을 세었다. 더 눈길이 가는 건 그 뒤의 추적이다. 빅과 동료들이 한 학술지에서 문제를 짚은 59편 가운데 철회된 것은 5편이었다. 사진 두 장이 겹친다는 발견과 편집부가 논문을 거두는 결정 사이에 어떤 일이 있는지 보여 주는 기록이다.",
-    "bio": [
+    "points": [
       {
-        "when": "2001",
-        "what": "스탠퍼드대 데이비드 렐먼 연구실에 합류했다. 15년간 사람과 동물의 몸에 사는 미생물 군집을 연구했다.",
-        "source": {
-          "label": "경력",
-          "url": "https://nl.wikipedia.org/wiki/Elisabeth_Bik"
+        "title": "한 번 더 해 봐.",
+        "text": "맷 듀런트는 클로드가 방대한 자료에서 눈여겨볼 만한 유전자 무리를 찾아냈을 때 몹시 흥분했다. 그러다 연구자로서 의심이 들었다. 처음부터 다시 시켜도 같은 걸 찾아낼까? 첫 시도와 같은 범위에선 재현이 안 됐다. 그 방식으론 비용도 너무 많이 들었다고 한다.",
+        "link": {
+          "label": "대본",
+          "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover#:~:text=it%20wasn%E2%80%99t%20able%20to%20repeat%20it"
         }
       },
       {
-        "when": "2014",
-        "what": "자신의 논문을 표절한 일을 계기로 다른 논문들을 살피다 박사학위 논문에서 똑같은 실험 이미지가 반복되는 걸 발견했다. 이후 분석 대상을 그림으로 넓혔다.",
-        "source": {
-          "label": "본인 소개",
-          "url": "https://scienceintegritydigest.com/about/"
+        "title": "그렇다면 조건을 좁혀 보면 어떨까.",
+        "text": "듀런트가 조건을 유리하게 바꾸고 수천 번 다시 돌리자 클로드는 몇 번이고 새삼스레 놀랐다. 한 번은 대문자에 느낌표를 쉰 개도 넘게 붙였단다. 방송 말미에 나온 구형 모델 약 5%, 최신 모델 약 95%라는 수치는 이때 같은 단서를 다시 찾아낸 비율이다. 방송 당시 연구진은 실험실 검증 결과를 기다리고 있었다.",
+        "link": {
+          "label": "대본",
+          "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover#:~:text=And%20how%20many%20times%20did%20you%20do%20this"
         }
       },
       {
-        "when": "2016",
-        "what": "공저자들과 40개 학술지 논문 2만 621편을 조사해 3.8%에서 부적절한 이미지 중복을 발견했다. 단순 복제와 회전·이동, 한 이미지 안에서 일부만 복제한 경우를 나눴다.",
-        "source": {
-          "label": "mBio 원문",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941872/"
-        }
-      },
-      {
-        "when": "2018",
-        "what": "Molecular and Cellular Biology 논문 960편을 검토한 후속 연구. 문제가 제기된 59편 중 41편은 정정, 5편은 철회, 13편은 조치 없이 끝났다.",
-        "source": {
-          "label": "MCB 원문",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6168979/"
-        }
-      },
-      {
-        "when": "2019",
-        "what": "독립 컨설턴트로 출판사와 연구기관의 연구 진실성 조사를 돕기 시작했다.",
-        "source": {
-          "label": "본인 소개",
-          "url": "https://scienceintegritydigest.com/about/"
-        }
-      },
-      {
-        "when": "2021",
-        "what": "논문 오류를 공개적으로 지적하며 겪은 압력에도 검증을 이어 가 존 매덕스상을 받았다.",
-        "source": {
-          "label": "선정 이유",
-          "url": "https://senseaboutscience.org/activities/john-maddox-prize-2021-winners-announcement/"
-        }
-      },
-      {
-        "when": "2024",
-        "what": "스탠퍼드대 메타연구 혁신센터(METRICS)에 무급 제휴 연구자로 합류했다.",
-        "source": {
-          "label": "본인 소개",
-          "url": "https://scienceintegritydigest.com/about/"
+        "title": "놀란 척도 실력일까.",
+        "text": "엠마뉘엘 아마이젠은 그럴싸하게 놀라는 데도 지식이 필요하다고 했다. 지금껏 학계가 어디까지 알았는지, 방금 나온 결과가 그 상식에서 얼마나 벗어났는지 알아야 하니까. 그걸 다 흉내 냈다면 차고에서 엔진 부품을 하나씩 만들어 조립한 뒤 시동까지 걸어 놓고는 “진짜 엔진은 아닌데요” 하는 셈이라고 했다.",
+        "link": {
+          "label": "대본",
+          "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover#:~:text=mimicking%20a%20car%20engine"
         }
       }
     ]
@@ -4378,6 +1378,9 @@ function renderCover() {
     lines.appendChild(el('li', { style: `--i:${i}` }, `<a href="#${iss.id}"><b>${i + 2}</b><span>${iss.short}<small>${iss.category}</small></span></a>`));
   });
 
+  for (const [id,code,title,info] of [['appendix','+','클로드는 왜 느낌표를 51개나 찍었을까','팟캐스트 부록'],['person','P','스티브 웨이','오늘의 인물']]){
+    if (EDITION[id]) lines.appendChild(el('li',{},`<a href="#${id}"><b>${code}</b><span>${title}<small>${info}</small></span></a>`));
+  }
   // 워드마크를 화면 폭에 꼭 맞춘다
   const wm = $('#wordmark');
   const fit = () => {
@@ -4460,69 +1463,56 @@ function renderNav() {
 /* =====================================================================
    기사별 데이터와 영상
    ===================================================================== */
-function renderBenchmark(iss) {
-  const box = el('section', {class:'block experiment'}, `
-    <h3 class="block-title">어떤 과제에서 결과가 뒤집혔나</h3>
-    <label>모델 <select>${iss.models.map((m,i)=>`<option value="${i}">${m.name}</option>`).join('')}</select></label>
-    <div class="summary" aria-live="polite"></div>
-    <p class="block-sub">한 칸이 한 과제입니다. 칸을 누르면 아래에 두 조건의 결과가 나옵니다. 모델을 바꿔도 같은 과제가 선택됩니다.</p>
-    <div class="matrix"></div>
-    <div class="detail" aria-live="polite"></div>
-    <p class="block-sub">앞 30칸은 Longtail-SWE에서 과거 성공과 실패가 모두 있었던 과제(조건별 2회), 뒤 12칸은 SWE-bench-Live(각 1회)입니다. 과제 안에서 먼저 평균을 내고 42개에 같은 가중치를 줬습니다. 시간은 검토 대기를 포함한 72회 실행의 중앙값입니다. 각 과제의 시간은 실행 평균입니다. 한두 번의 결과라 재실행하면 달라질 수 있습니다.</p>
-    <p class="news-src">Codex CLI 0.174.0 · high · 제한 60분 ${iss.records.map(linkHTML).join('')}</p>`);
-  const picker=$('select',box), matrix=$('.matrix',box);
-  const wins = a => a.reduce((s,r)=>s+r[0],0);
-  const rate = a => wins(a)/a.length;
-  const delta = t => Math.sign(rate(t.runs[1])-rate(t.runs[0]));
-  const duration = s => Math.floor(Math.round(s)/60)+'분 '+Math.round(s)%60+'초';
-  let selected = iss.models[0].tasks.findIndex(t=>t.id==='jvoegele__bond-48');
-  function draw(){
-    const tasks=iss.models[+picker.value].tasks;
-    const n = d => tasks.filter(t=>delta(t)===d).length;
-    const stats = [0,1].map(j=>{
-      const times=tasks.flatMap(t=>t.runs[j].map(r=>r[1])).sort((a,b)=>a-b);
-      return {pct:(100*tasks.reduce((s,t)=>s+rate(t.runs[j]),0)/tasks.length).toFixed(1),
-        time:duration((times[35]+times[36])/2)};
-    });
-    $('.summary',box).innerHTML=`<b>기본 → Superpowers</b> · 통과율 ${stats[0].pct}% → ${stats[1].pct}% · 시간 ${stats[0].time} → ${stats[1].time}
-      <div class="counts"><strong class="better">↑ 상승 ${n(1)}</strong><strong class="same">＝ 동일 ${n(0)}</strong><strong class="worse">↓ 하락 ${n(-1)}</strong></div>`;
-    matrix.replaceChildren();
-    function choose(i){
-      selected=i;
-      const t=tasks[i];
-      Array.from(matrix.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===selected)));
-      $('.detail',box).innerHTML=`<b>${i+1}. ${t.id}</b> · ${t.bench}
-        ${t.runs.map((a,k)=>`<div>${k?'Superpowers':'기본'}　${a.length}회 중 ${wins(a)}회 통과 · 평균 ${duration(a.reduce((s,r)=>s+r[1],0)/a.length)}</div>`).join('')}`;
-    }
-    tasks.forEach((t,i)=>{
-      const d=delta(t)+1;
-      const b=el('button',{type:'button',class:['worse','same','better'][d],'aria-label':`${i+1}번 ${t.id} ${['하락','동일','상승'][d]}`},`<small>${i+1}</small> ${['↓','＝','↑'][d]}`);
-      b.onclick=()=>choose(i);
-      b.onkeydown=e=>{
-        const cols=getComputedStyle(matrix).gridTemplateColumns.split(' ').length;
-        const j=i+({ArrowUp:-cols,ArrowDown:cols,ArrowLeft:-1,ArrowRight:1}[e.key]??NaN);
-        if(matrix.children[j]){e.preventDefault();matrix.children[j].focus();choose(j);}
-      };
-      matrix.appendChild(b);
-    });
-    choose(selected);
+function media(c){
+  return `<figure><video controls playsinline preload="none" poster="${c.poster}" aria-label="${c.title}" src="${c.src}"></video>
+    <figcaption><b>${c.title}</b>${c.caption}</figcaption>
+    <div class="news-src">${linkHTML({label:'영상 바로 보기',url:c.src})}${linkHTML({label:'원문',url:c.url})}</div></figure>`;
+}
+function weekly(iss){
+  const box=el('section',{class:'block inset'},`<h3 class="block-title">일주일에 며칠 쓰세요?</h3>
+    <p>스카이다이브에 한도를 전부 쓰고, 쓰는 날마다 똑같이 나눈다면 하루에 얼마나 될까.</p>
+    <label>주 <output for="days" id="per-week"></output>일 <input type="range" min="1" max="7" step="1" value="5" id="days"></label>
+    <table><thead><tr><th scope="col">요금제</th><th scope="col">주간 한도</th><th scope="col">하루 평균</th></tr></thead><tbody aria-live="polite"></tbody></table>
+    <p class="block-sub">오픈AI가 공개한 출시 시점의 추정치다. 하루 평균은 분 단위로 반올림했다. 프로는 유럽경제지역·영국·스위스를 제외한 지역, 비즈니스 프리미엄은 전 세계에서 맥용 앱으로 먼저 쓸 수 있다.</p>
+    <p class="news-src">${linkHTML(iss.sources[0])}</p>`);
+  const input=$('#days',box);
+  const fmt=m=>[Math.floor(m/60)?Math.floor(m/60)+'시간':'',m%60?m%60+'분':''].join(' ').trim();
+  function update(){
+    $('#per-week',box).textContent=input.value;
+    input.setAttribute('aria-valuetext','주 '+input.value+'일');
+    $('tbody',box).innerHTML=iss.limits.map(([name,minutes])=>`<tr><th scope="row">${name}</th><td>${fmt(minutes)}</td><td>${fmt(Math.round(minutes/input.value))}</td></tr>`).join('');
   }
-  picker.onchange=draw;
-  draw();
+  input.oninput=update;update();
   return box;
 }
-function renderMedia(iss){
-  const sec=el('section',{class:'block'},'<h3 class="block-title">두 게임을 직접 비교해 보기</h3>');
-  const grid=el('div',{class:'screenings'});
-  iss.clips.forEach((c,i)=>{
-    const fig=el('figure',{},`<video class="video-embed" aria-label="${c.title}" poster="${c.poster}" src="${c.src}" playsinline controls preload="none"></video>
-    <figcaption><b>${c.title}</b>${c.caption}</figcaption>
-    <p class="news-src">${linkHTML({label:'영상 재생',url:c.src})}${linkHTML({label:'제작자 원문',url:c.url})}
-    ${i===2?linkHTML({label:'마을 게임 플레이 ↗',url:iss.play}):''}</p>`);
-    grid.appendChild(fig);
-  });
-  sec.appendChild(grid);
-  return sec;
+function performanceChart(iss){
+  const metrics=[
+    ['답변당 평균 시간','초','세 버전 중 10월판이 가장 오래 걸렸다. 12월판은 초기판보다도 평균 14.2초 빨랐다.'],
+    ['69회 총비용','센트','초기판과 비교하면 비용이 절반 아래로 줄었다. 가장 저렴한 건 여전히 10월판이다.'],
+    ['통과율','%','10월판과 12월판은 9%포인트 차이다. 같은 23문제를 반복했으므로 69개의 서로 다른 문제를 푼 결과로 볼 수 없다.'],
+    ['답변당 토큰 수','토큰','10월판은 답 하나에 12월판보다 두 배 넘는 토큰을 썼다. 공개된 평균만으로는 각 버전의 총비용 차이를 설명하기 어렵다.']
+  ];
+  const box=el('section',{class:'block inset'},`<h3 class="block-title">제일 빠른 모델과 제일 싼 모델</h3>
+    <p>해커 뉴스의 XCSme가 딥시크 V4.1 플래시 세 버전에 AI Benchy의 같은 23문제를 세 차례씩 냈다. 추론 강도는 모두 ‘높음’으로 맞췄다.</p>
+    <div class="switches" role="group" aria-label="비교 지표">${metrics.map(([label])=>`<button type="button">${label}</button>`).join('')}</div>
+    <div class="measures" aria-live="polite"></div>
+    <p class="block-sub">비용은 실험자가 당시 요금으로 계산한 미국 달러 기준 금액이다. 개인 실험으로, 아래 레딧 글에 등장하는 PC에서 잰 수치는 아니다.</p>
+    <p class="news-src">${linkHTML({label:'XCSme의 측정표',url:iss.dataLink.url})}</p>`);
+  const buttons=Array.from(box.querySelectorAll('button'));
+  function show(j){
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
+    const [,unit,why]=metrics[j];
+    const max=j===2?100:Math.max(...iss.measurements.map(r=>r[j+1]));
+    $('.measures',box).innerHTML=iss.measurements.map(r=>`<div><span>${r[0]}</span><strong>${num(r[j+1])}${unit}</strong><div class="rail" aria-hidden="true"><div style="width:${r[j+1]*100/max}%"></div></div></div>`).join('')+`<p>${why}</p>`;
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+  return box;
+}
+function memoryNote(iss){
+  return el('aside',{class:'block inset'},`<h3 class="block-title">“혹시 기본값 그대로 두셨어요?”</h3>
+    <p>같은 날 세바스찬 라슈카의 메모리 계산기를 두고도 작은 소동이 있었다. 해커 뉴스의 codazoda는 메모리 32GB도 안 쓰고 젬마를 돌리는데 계산기엔 78.92GB가 뜬다며 고개를 갸웃했다.</p>
+    <p>genatron이 모델의 가중치를 몇 비트로 저장하는지 물었다. 계산기의 기본값은 16비트였다. 설정을 바꿔 본 codazoda가 돌아왔다. “그게 기본값인 줄 몰랐네요. 차이가 왜 그렇게 컸는지 상당 부분 설명이 돼요.” 여전히 조금 높긴 하다고 덧붙였다.</p>
+    <p class="news-src">${iss.memory.map(linkHTML).join('')}</p>`);
 }
 
 function quoteHTML(q, extra = '') {
@@ -4583,20 +1573,16 @@ function renderIssue(iss, idx) {
           <span class="chip">${iss.category}</span>
         </div>
         <h2 id="${iss.id}-h">${iss.title}</h2>
-        ${iss.leadSub ? `<p class="lead-sub">${iss.leadSub}</p>` : ''}
       </div>
     </header>
-    <div class="verdict"><span class="verdict-tag">읽기 전에</span><p>${iss.verdict}</p></div>
     <div class="issue-main">
-      <div>${iss.news.map((p,i)=>`<p class="news">${p}</p>${i===1 && iss.figure ? `<figure class="evidence"><a href="${iss.figure}"><img loading="lazy" src="${iss.figure}" alt="서로 다른 약물 실험에 쓰인 두 그래프. 네 집단의 5일치 측정점이 겹친다."></a><figcaption><b>같은 곡선, 다른 범례</b>위는 2024년 Frontiers in Pharmacology 그림 5C, 아래는 2025년 Frontiers in Cellular Neuroscience 그림 5A. 두 그래프에서 네 번째 날 파란 선의 오차 막대를 비교해 보자. <p class="news-src">${linkHTML(iss.sources[0])}${linkHTML({label:'비교 그림 확대',url:iss.figure})}</p></figcaption></figure>` : ''}`).join('')}<p class="news-src">뉴스 출처 ${iss.sources.map(linkHTML).join('')}</p></div>
+      <div>${iss.news.map((p,i)=>`<p class="news">${p}</p>${i===1 && iss.clips ? `<div class="screenings${iss.clips.length===1?' single':''}">${iss.clips.map(media).join('')}</div>` : ''}`).join('')}<p class="news-src">자료와 원문 ${iss.sources.map(linkHTML).join('')}</p></div>
 
     </div>`;
   reveal(art.querySelector('.issue-num'));
   reveal(art.querySelector('.issue-kicker'));
-  reveal(art.querySelector('.verdict'));
-
-  if (iss.clips) art.appendChild(renderMedia(iss));
-  if (iss.models) art.appendChild(renderBenchmark(iss));
+  if (iss.limits) art.appendChild(weekly(iss));
+  if (iss.measurements) art.appendChild(performanceChart(iss));
   const voiceSources = SOURCES.filter(({ key }) => {
     const voice = iss.voices?.[key];
     return voice?.gist || voice?.debate?.length || voice?.quotes?.length;
@@ -4616,6 +1602,7 @@ function renderIssue(iss, idx) {
     art.appendChild(vb);
   }
 
+  if (iss.memory) art.appendChild(memoryNote(iss));
   return art;
 }
 
@@ -4630,7 +1617,7 @@ function renderAppendix() {
   sec.innerHTML = `<h2 class="sec-title" id="appendix-title">팟캐스트 부록</h2>
     <h3 class="block-title">${p.title}</h3>
     <p class="block-sub">${p.byline}</p>
-    <audio controls preload="none" aria-label="Inside Anthropic 1회" src="${p.audio}"></audio><p class="news-src">${linkHTML({label:"원본 오디오 · 8분 45초",url:p.audio})}</p><ol class="appendix-list">${p.points.map(point => `<li><b>${point.title}</b> ${point.text} ${linkHTML(point.link)}</li>`).join('')}</ol>
+    <audio controls preload="none" aria-label="Inside Anthropic 2회" src="${p.audio}"></audio><p class="news-src">${linkHTML({label:"원본 오디오 · 36분 5초",url:p.audio})}</p><ol class="appendix-list">${p.points.map(point => `<li><b>${point.title}</b> ${point.text} ${linkHTML(point.link)}</li>`).join('')}</ol>
     <p class="news-src">${p.sources.map(linkHTML).join('')}</p>`;
 }
 
@@ -4660,7 +1647,7 @@ function renderPerson() {
         ${p.profile?.length ? `<dl class="person-facts">${p.profile.map(f => `<dt>${f.label}</dt><dd>${f.value}${f.source ? ' ' + linkHTML(f.source) : ''}</dd>`).join('')}</dl>` : ''}
         <h4 class="person-career">주요 경력</h4>
         <ul class="bio">${p.bio.map(b => `<li><b>${b.when}</b><span>${b.what}${b.source ? ' ' + linkHTML(b.source) : ''}</span></li>`).join('')}</ul>
-        ${p.sources && p.sources.length ? `<p class="bio-src">이력 출처: ${p.sources.map(linkHTML).join(', ')}</p>` : ''}
+        ${p.sources && p.sources.length ? `<p class="bio-src">이력 출처 ${p.sources.map(linkHTML).join(', ')}</p>` : ''}
       </aside>
     </div></div>`;
   revealIO.observe(sec.querySelector('.person-quote'));
