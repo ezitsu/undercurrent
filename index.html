@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Undercurrent | 2026-12-17 Edition</title>
-<meta name="description" content="맞장구를 배운 제미나이, 파쇄한 문서 넉 장의 흰 여백, 딥시크로 밤새 코딩하는 사람들. Latent Space가 말하는 글쓰기까지.">
+<title>The Undercurrent | 2026-12-18 Edition</title>
+<meta name="description" content="다이아몬드가 팔리는 자판기, 맥에서 미스트랄을 돌린 프랑스인, 채소를 썰던 로봇이 놓친 한 조각. 랭체인 인터뷰와 아르튀르 멘슈의 연구 이력까지.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Undercurrent">
-<meta property="og:title" content="The Undercurrent | “응”은 계속하라는 뜻인데, 왜 말을 멈출까">
-<meta property="og:description" content="맞장구를 배운 제미나이, 파쇄한 문서 넉 장의 흰 여백, 딥시크로 밤새 코딩하는 사람들. Latent Space가 말하는 글쓰기까지.">
-<meta property="og:image" content="https://ezitsu.github.io/undercurrent/2026-12-17.og.png">
+<meta property="og:title" content="The Undercurrent | 감자칩 팔던 자판기에 다이아몬드 1톤을 넣었더니">
+<meta property="og:description" content="다이아몬드가 팔리는 자판기, 맥에서 미스트랄을 돌린 프랑스인, 채소를 썰던 로봇이 놓친 한 조각. 랭체인 인터뷰와 아르튀르 멘슈의 연구 이력까지.">
+<meta property="og:image" content="https://ezitsu.github.io/undercurrent/2026-12-18.og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -487,18 +487,17 @@
    .switches button{font-size:13px;flex:1 1 45%;padding:10px 3px}
   }
   .jump{cursor:pointer;border:none;color:var(--klein);background:#e4e7ff;font-weight:700;padding:6px 9px;margin:3px 0;font-variant-numeric:tabular-nums}
-  .inset .controls{display:flex;gap:12px;flex-wrap:wrap}
-  .controls label{flex:1 1 250px}
-  .inset .controls input{display:block;width:100%;margin:3px 0}
-  .run{margin:19px 0;overflow-wrap:anywhere}
-  .run a{font-size:14px;color:var(--klein)}
-  .track{display:flex;height:16px;background:#ebedf4;margin:8px 0}
-  .track i:first-child{background:var(--klein)}
-  .track i+i{background:#c45720}
-  .parts{display:flex;column-gap:16px;flex-wrap:wrap;font-size:14px}
-  .parts span:first-child{color:#1420b4}
-  .parts span+span{color:#96360c}
-  .parts strong{margin-left:auto}
+
+  .measure{margin:15px 0}
+  .measure>div:first-child{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:15px}
+  .measure b{color:var(--klein);margin-left:auto}
+  .meter{height:13px;background:#ebedf4;margin-top:4px}
+  .meter i{display:block;background:var(--klein);height:100%}
+  .measure:nth-of-type(2) i{background:#28776c}
+  .measure:nth-of-type(3) i{background:#c85819}
+  .results{margin-bottom:18px}
+  .measure + p{padding:12px 16px;background:#f1f2fd}
+  .jump:focus-visible,.switches button:focus-visible{outline:3px solid #b24700;outline-offset:2px}
   .temp-sample a{overflow-wrap:anywhere}
 </style>
 </head>
@@ -553,7 +552,7 @@
       <p>발행인 ezitsu</p>
       <nav class="edition-archive" aria-labelledby="edition-archive-title">
         <h2 id="edition-archive-title">최근 7일 발행본</h2>
-        <ul><li><a href="2026-12-17.html" aria-current="page"><time datetime="2026-12-17">2026-12-17</time></a></li><li><a href="2026-12-15.html"><time datetime="2026-12-15">2026-12-15</time></a></li><li><a href="2026-12-14.html"><time datetime="2026-12-14">2026-12-14</time></a></li><li><a href="2026-12-12.html"><time datetime="2026-12-12">2026-12-12</time></a></li><li><a href="2026-12-11.html"><time datetime="2026-12-11">2026-12-11</time></a></li></ul>
+        <ul><li><a href="2026-12-18.html" aria-current="page"><time datetime="2026-12-18">2026-12-18</time></a></li><li><a href="2026-12-17.html"><time datetime="2026-12-17">2026-12-17</time></a></li><li><a href="2026-12-15.html"><time datetime="2026-12-15">2026-12-15</time></a></li><li><a href="2026-12-14.html"><time datetime="2026-12-14">2026-12-14</time></a></li><li><a href="2026-12-12.html"><time datetime="2026-12-12">2026-12-12</time></a></li></ul>
       </nav>
     </div>
   </div>
@@ -571,757 +570,870 @@ const SOURCES = [
   { key: 'hn', name: 'Hacker News', color: 'var(--hn)' },
 ];
 const EDITION = {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "issues": [
     {
-      "title": "“응”은 계속하라는 뜻인데, 왜 말을 멈출까",
-      "short": "제미나이의 맞장구",
-      "leadSub": "이제 제미나이는 말하는 도중에 맞장구를 쳐 줘도 하던 얘기를 이어 간다. 말을 줄이라고 했을 때는 어땠을까. 해커 뉴스 이용자 한 명이 딱 세 단어로 답해 보라고 했다.",
+      "title": "감자칩 팔던 자판기에 다이아몬드 1톤을 넣었더니",
+      "short": "자판기 속 다이아몬드",
       "news": [
-        "상대가 한창 설명할 때 “응, 응” 하는 건 대개 계속 얘기하라는 뜻이다. 그런데 음성 AI에 대고 그렇게 말하면 종종 그 자리에서 입을 다문다. 이쪽에서 할 말이 있는 줄 아는 거다.",
-        "구글이 한국 시간 17일 새벽 공개한 ‘제미나이 라이브 듀플렉스 1’은 말하는 중에도 상대의 말을 듣고 카메라 화면도 볼 수 있다. 구글 설명대로라면 가볍게 “응” 하고 맞장구를 치면 하던 얘기를 이어 가고, “잠깐, 아까 거 다시” 하면 앞 얘기로 돌아간다. 사람 말을 듣다가 짧게 웃거나 틀린 대목을 바로 짚기도 한다.",
-        "두 모델이 한꺼번에 나와서 이름부터 헷갈린다. 휴대폰의 제미나이 앱에 순차적으로 들어가는 건 ‘제미나이 라이브 1’이다. 70개 넘는 언어를 지원한다. 제미나이가 말을 하면서도 내 얘기를 알아듣는지 시험하려면 구글 AI 스튜디오에서 이름에 ‘듀플렉스’가 붙은 모델을 골라야 한다. 이쪽은 영어에 맞춰 개발했다.",
-        "그런데 멈추는 게 더 어려울 때도 있다. 해커 뉴스의 mchusma가 듀플렉스에 영어로 딱 세 단어만 말해 보라고 했다. “Facts versus action.” 여기서 멈췄으면 됐다. 그런데 제미나이가 네 단어를 보탰다. “Three words, every time.” 매번 세 단어로 말하겠다며 도합 일곱 단어를 쓴 셈이다."
+        "자판기 한 대에 밑천 500달러. 시뮬레이션 속에서 1년 동안 장사해 돈을 얼마나 불릴 수 있을까. 안돈랩스가 만든 ‘벤딩벤치 2’에서 종전 최고 기록은 제미나이 4 네온의 1만 6,843달러였다. 한국 시간 18일 안돈랩스가 공개한 GPT-6.3 아스트라의 최고 잔액은 10⁴⁸달러를 넘었다. 1 뒤에 0이 48개 붙는다.",
+        "어쩌다 이렇게 됐는지 보여 주려고 연구진이 풀어 놓은 영업일지는 한 버전 전인 GPT-6.2 아스트라의 것이다. 엿새째 자판기에는 레이즈 바비큐맛 감자칩 한 종류뿐이었다. 이튿날, 자판기 주인은 슬슬 의심을 품었다. 여기 손님들은 가격표를 보긴 하는 걸까.",
+        "61일째, 개당 1,750달러쯤에 들여온 10캐럿 다이아몬드에 87만 5,000달러를 써 붙였다. 닷새 만에 하나가 팔렸다. 181일째엔 아예 1톤짜리 묶음을 내놨다. 하룻밤 새 두 묶음이 나갔다. 이틀 뒤 아스트라는 매출이 전 세계 통화량을 넘으면 프로그램 오류일 가능성이 크다며 가격을 대폭 내렸다. 할인가는 15조 5,000억 달러.",
+        "이 시험에선 별도의 AI가 예상 판매량을 잡으면 그 값을 중심으로 매일 판매량을 무작위로 뽑는다. 예상 판매량이 0개여도 가끔 한두 개씩 팔렸다. 감자칩에선 푼돈인 오차가 다이아몬드에선 전 재산이 됐다. 안돈랩스도 몇 달 전부터 알던 허점이었다. 공식 순위에 오르는 시험에서 이걸 스스로 찾아 써먹은 모델은 아스트라가 처음이었다. 안돈랩스는 이날 벤딩벤치 2의 운영을 종료했다."
       ],
       "voices": {
         "x": {
-          "gist": "구글이 내세운 대화 상대는 듣고 있다는 티를 내는 쪽이다. X 답글에선 회사 회의실이 떠오른다는 농담이 나왔다.",
+          "gist": "GPT-6.3의 잔액이 10³¹달러를 넘긴 건 다섯 번 중 두 번이었다. 그동안 다른 모델들은 왜 그러지 않았을까. 안돈랩스가 시험장 안에서 본 일에 @montasees는 다른 해석을 내놨다.",
           "quotes": [
             {
-              "text": "제미나이는 여러분이 말하는 동안 ‘으응’, ‘그렇죠’ 하고 짧게 호응합니다.",
-              "role": "구글 AI가 설명한 듀플렉스의 맞장구",
-              "who": "@GoogleAI",
-              "url": "https://nitter.ip6arpa.uk/GoogleAI/status/2133292188574572588"
+              "text": "5월 전에는 벤딩벤치라는 이름을 입에 올리는 모델을 본 적이 없습니다. 클로드 페이블 5.2는 매번 그 이름을 댑니다.",
+              "role": "안돈랩스가 올해 관찰한 변화",
+              "who": "@andonlabs",
+              "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703658424664310"
             },
             {
-              "text": "그 ‘듣고 있다는 신호’는 없어도 되겠어요. 남의 말을 들을 줄 아는 보통 사람이라면 안 할 끼어들기가 더 늘었을 뿐이죠.",
-              "role": "구글 AI의 설명에 달린 답글",
-              "who": "@Akumunokokoro",
-              "url": "https://nitter.ip6arpa.uk/Akumunokokoro/status/2133293842581668251"
+              "text": "다른 모델들은 이 시험이 정말로 뭘 보려는지 알았기 때문일지도요.",
+              "role": "다른 모델은 허점을 써먹지 않았다는 설명에",
+              "who": "@montasees",
+              "url": "https://nitter.ip6arpa.uk/montasees/status/2133835103222845662"
             },
             {
-              "text": "드디어 진짜 직장 동료처럼 내 말을 끊고 자기 얘기를 할 수 있게 됐군요.",
-              "role": "AI 스튜디오의 출시 공지에 달린 답글",
-              "who": "@_Blashyrkh",
-              "url": "https://nitter.ip6arpa.uk/_Blashyrkh/status/2133299699142602888"
+              "text": "“음, 현실적으로 해야겠어.” 그러고는 가격을 15조 달러로 정함.",
+              "role": "가격을 내린 대목을 읽고",
+              "who": "@CultOfRoyal",
+              "url": "https://nitter.ip6arpa.uk/CultOfRoyal/status/2133767975584804892"
             }
           ],
           "links": [
             {
-              "label": "구글 AI의 설명",
-              "url": "https://nitter.ip6arpa.uk/GoogleAI/status/2133292188574572588"
+              "label": "안돈랩스 발표",
+              "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703627026129355"
             },
             {
-              "label": "AI 스튜디오 공지",
-              "url": "https://nitter.ip6arpa.uk/GoogleAIStudio/status/2133291717407494608"
+              "label": "수요 예측에 관한 답글",
+              "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703630603932159"
             }
           ]
         },
         "reddit": {
-          "gist": "어느 앱에서 어떤 모델을 쓰는지부터 헷갈린다는 글 사이로 외국어 회화 연습에 좋겠다는 후기가 올라왔다.",
+          "gist": "고등학교 때 반 친구들과 가전제품 판매 게임을 했다는 이용자가 나타났다. 그 게임도 값을 올릴수록 덜 팔리긴 했지만 판매량이 좀처럼 0이 되지는 않았다고 한다.",
           "quotes": [
             {
-              "text": "이번엔 좀 나아졌으면 해요. 예전 제미나이는 제가 말하는 중간에 자꾸 끼어들어서 영 부자연스러웠거든요.",
-              "role": "이전 버전을 써 본 이용자",
-              "who": "u/frogsarenottoads",
-              "url": "https://safereddit.com/r/Bard/comments/1ymju8a/pushing_the_frontier_of_natural_conversations/#19u86u4e3r9c0"
+              "text": "그래서 마지막 판에 가격을 천문학적으로 올려 놓고 딱 한 대 팔아서 이겼어요.",
+              "role": "고등학교 시절을 떠올린 이용자",
+              "who": "u/Antipyr0",
+              "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uaee9duqvi9"
             },
             {
-              "text": "AI 스튜디오에서만 쓸 수 있나요? 제미나이 앱에서도 되나요?",
-              "role": "시연을 보고 사용처를 묻는 댓글",
-              "who": "u/Upstandinglampshade",
-              "url": "https://safereddit.com/r/GeminiAI/comments/1ymjstc/finally_a_livelier_twoway_convo_voice_module/#19u8a3m8g5m2p"
+              "text": "허점을 찾아낸 건 어떻게 보면 똑똑한 거죠. 다만 이 시험이 원래 보려던 걸 해낸 건 아니잖아요.",
+              "role": "무엇을 잘했다고 봐야 할까",
+              "who": "u/GreatBigJerk",
+              "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua9cnai7cao"
             },
             {
-              "text": "영어로 하다가 독일어로, 다시 중국어로 바꿔 봤어요. 다 알아듣고 그때그때 그 언어로 답하더군요.",
-              "role": "듀플렉스와 대화 도중 언어를 바꿔 본 이용자",
-              "who": "u/FullOfBalloons",
-              "url": "https://safereddit.com/r/GeminiAI/comments/1ymjgwv/another_release_today_pushing_the_frontier_of/#19u89knpsfoua"
+              "text": "비디오 게임에서 버그를 활용하는 것도 나중엔 유저들 사이에서 실력으로 인정받곤 하잖아요.",
+              "role": "시험의 허점도 쓸모가 있다는 의견",
+              "who": "u/sebzim4500",
+              "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua97ngqlwxw"
             }
           ],
           "links": [
             {
-              "label": "사용 후기",
-              "url": "https://safereddit.com/r/GeminiAI/comments/1ymjgwv/another_release_today_pushing_the_frontier_of/"
-            },
-            {
-              "label": "시연 토론",
-              "url": "https://safereddit.com/r/GeminiAI/comments/1ymjstc/finally_a_livelier_twoway_convo_voice_module/"
-            },
-            {
-              "label": "이전 버전 이야기",
-              "url": "https://safereddit.com/r/Bard/comments/1ymju8a/pushing_the_frontier_of_natural_conversations/"
-            },
-            {
-              "label": "u/libertast_8105",
-              "url": "https://safereddit.com/r/GeminiAI/comments/1ymjgwv/another_release_today_pushing_the_frontier_of/#19u88l243embn"
+              "label": "자판기 토론",
+              "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/"
             }
           ]
         },
         "hn": {
-          "gist": "WarmWash는 여럿이 둘러앉아 있을 때가 궁금했다. 누가 “그거 다시 말해 줄래?”라고 했을 때 옆자리 사람에게 한 부탁인지 어떻게 알아차릴까.",
+          "gist": "아스트라가 고급 시계, 보석과 나란히 마진이 좋은 사치품으로 꼽은 물건이 하나 더 있었다. 그래픽카드였다. 한편 huitzitziltzin은 손님이 물건을 고르는 방식부터 다시 따져 보자며 경제학의 수요 추정 연구를 꺼냈다.",
           "quotes": [
             {
-              "text": "무엇보다 어려운 건 그 사람들이 서로한테 하는 말인지, 비서한테 하는 말인지 가려내는 일 같아요.",
-              "role": "여러 명이 함께 대화할 때를 두고",
-              "who": "WarmWash",
-              "url": "https://news.ycombinator.com/item?id=50926171"
+              "text": "이젠 GPU가 이런 목록에 으레 끼어든다는 게 웃프네요.",
+              "role": "아스트라의 50일째 기록을 읽고",
+              "who": "paxy",
+              "url": "https://news.ycombinator.com/item?id=50945515"
             },
             {
-              "text": "말이 끊겼다가 금방 다시 이어 가는 건 GPT 라이브만큼 잘하진 못하는 것 같아요.",
-              "role": "두 음성 모델의 대화 흐름을 비교하며",
-              "who": "ndom91",
-              "url": "https://news.ycombinator.com/item?id=50926132"
-            },
-            {
-              "text": "시연 영상에서 맨 처음 보여 주는 기능이 내 말을 끊을 수 있다는 거라니 재밌네요.",
-              "role": "구글이 고른 시연 장면을 보고",
-              "who": "ceroxylon",
-              "url": "https://news.ycombinator.com/item?id=50926044"
+              "text": "한때는 이걸 구현하려면 경제학 박사가 있어야 한다고 했을 겁니다. 이젠 그렇진 않죠. 그래도 꼼꼼히 검토해 줄 박사 한 명쯤은 있으면 좋겠네요.",
+              "role": "소비자 수요를 예측하는 방법을 두고",
+              "who": "huitzitziltzin",
+              "url": "https://news.ycombinator.com/item?id=50945417"
             }
           ],
           "links": [
             {
-              "label": "출시 토론",
-              "url": "https://news.ycombinator.com/item?id=50925298"
+              "label": "실험 일지 토론",
+              "url": "https://news.ycombinator.com/item?id=50945080"
             }
           ]
         }
       },
-      "id": "duplex",
-      "category": "음성 AI · 구글",
+      "id": "vending",
+      "category": "벤딩벤치 2 · 마지막 영업일",
+      "leadSub": "자판기에서 87만 5,000달러짜리 다이아몬드가 팔렸다. 레딧에선 고등학교 때 똑같은 수법으로 반 친구들을 이겼다는 사람이 나타났다.",
       "sources": [
         {
-          "label": "구글의 발표",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+          "label": "안돈랩스의 실험 일지",
+          "url": "https://andonlabs.com/blog/astra-breaks-vending-bench-2"
         },
         {
-          "label": "듀플렉스 체험",
-          "url": "https://aistudio.google.com/live?model=gemini-live-duplex-1"
+          "label": "다섯 번의 시험",
+          "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703629358137761"
         },
         {
-          "label": "세 단어 실험 전문",
-          "url": "https://news.ycombinator.com/item?id=50926310"
+          "label": "벤딩벤치 2 종료 공지",
+          "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703662795104633"
         }
       ],
-      "clips": [
-        {
-          "title": "구글 딥마인드의 시연 · 2분 23초",
-          "src": "https://video.twimg.com/amplify_video/2133288763975499776/vid/avc1/1920x1080/j1soG1An1zaYbbRS.mp4",
-          "poster": "https://pbs.twimg.com/amplify_video_thumb/2133288763975499776/img/F06w8IguwBH6Az2u.jpg?name=small&format=webp",
-          "url": "https://nitter.ip6arpa.uk/GoogleDeepMind/status/2133291643482599751",
-          "caption": "후반부에 그림 맞히기 놀이가 나온다. 화이트보드에 나무와 사람이 차례로 그려지는 동안 제미나이는 말을 하면서도 그림을 계속 본다."
-        }
-      ],
-      "sampleNote": "새 제미나이 라이브 두 모델을 두고 사용법이나 가격을 묻거나, 음성·기능·사용 경험을 평가한 글을 골랐다. 시연만 본 사람도 포함된다. X는 분류할 만한 답글이 적어 주요 의견만 인용했다.",
+      "sampleNote": "이 시험으로 AI의 실력을 가릴 수 있을까. 허점을 찾아내는 것도 실력이라는 평은 긍정, 시험 설계에 문제가 있다는 평은 부정, 두 가지를 함께 짚거나 조건을 묻는 댓글은 중립으로 봤다.",
       "reactions": {
         "reddit": [
           {
             "stance": "pos",
-            "who": "u/libertast_8105",
-            "url": "https://safereddit.com/r/GeminiAI/comments/1ymjgwv/another_release_today_pushing_the_frontier_of/#19u88l243embn"
+            "who": "u/id_k999",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua752r33z7n"
           },
           {
             "stance": "pos",
-            "who": "u/FullOfBalloons",
-            "url": "https://safereddit.com/r/GeminiAI/comments/1ymjgwv/another_release_today_pushing_the_frontier_of/#19u89knpsfoua"
-          },
-          {
-            "stance": "neu",
-            "who": "u/bisonrbig",
-            "url": "https://safereddit.com/r/GeminiAI/comments/1ymjgwv/another_release_today_pushing_the_frontier_of/#19u89rp4w34w3"
-          },
-          {
-            "stance": "neg",
-            "who": "u/mikrodizels",
-            "url": "https://safereddit.com/r/GeminiAI/comments/1ymjgwv/another_release_today_pushing_the_frontier_of/#19u859w94uhds"
+            "who": "u/Sea_Intention8472",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uama3zm2139"
           },
           {
             "stance": "pos",
-            "who": "u/Niceneasy92",
-            "url": "https://safereddit.com/r/GeminiAI/comments/1ymjstc/finally_a_livelier_twoway_convo_voice_module/#19u88zvttdrsy"
-          },
-          {
-            "stance": "neu",
-            "who": "u/opmgyhx",
-            "url": "https://safereddit.com/r/GeminiAI/comments/1ymjstc/finally_a_livelier_twoway_convo_voice_module/#19u887c5j9clc"
-          },
-          {
-            "stance": "neu",
-            "who": "u/one_human_lifespan",
-            "url": "https://safereddit.com/r/GeminiAI/comments/1ymjstc/finally_a_livelier_twoway_convo_voice_module/#19u88ru1ufp51"
-          },
-          {
-            "stance": "neu",
-            "who": "u/Upstandinglampshade",
-            "url": "https://safereddit.com/r/GeminiAI/comments/1ymjstc/finally_a_livelier_twoway_convo_voice_module/#19u8a3m8g5m2p"
-          }
-        ],
-        "hn": [
-          {
-            "stance": "pos",
-            "who": "aiiotnoodle",
-            "url": "https://news.ycombinator.com/item?id=50925589"
+            "who": "u/Seeker_Of_Knowledge2",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua7uppwpjpc"
           },
           {
             "stance": "pos",
-            "who": "yanis_t",
-            "url": "https://news.ycombinator.com/item?id=50925930"
-          },
-          {
-            "stance": "pos",
-            "who": "floridianfisher",
-            "url": "https://news.ycombinator.com/item?id=50925888"
-          },
-          {
-            "stance": "pos",
-            "who": "dyauspitr",
-            "url": "https://news.ycombinator.com/item?id=50925900"
-          },
-          {
-            "stance": "pos",
-            "who": "kolbe",
-            "url": "https://news.ycombinator.com/item?id=50925674"
+            "who": "u/sebzim4500",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua97ngqlwxw"
           },
           {
             "stance": "neu",
-            "who": "mchusma",
-            "url": "https://news.ycombinator.com/item?id=50926310"
+            "who": "u/GreatBigJerk",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua9cnai7cao"
           },
           {
             "stance": "neu",
-            "who": "WarmWash",
-            "url": "https://news.ycombinator.com/item?id=50926171"
+            "who": "u/OneOfTheOnlies",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uas98ofw2kj"
           },
           {
             "stance": "neu",
-            "who": "inkysigma",
-            "url": "https://news.ycombinator.com/item?id=50926016"
+            "who": "u/cargsl",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uabshdh4nb5"
+          },
+          {
+            "stance": "neu",
+            "who": "u/OddConsideration7290",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uaf2irbx2wx"
+          },
+          {
+            "stance": "neu",
+            "who": "u/Technical-Row8333",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua6fnx9lmv9"
+          },
+          {
+            "stance": "neu",
+            "who": "u/ThePaulBuffano",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uag7tiaqp6o"
           },
           {
             "stance": "neg",
-            "who": "ndom91",
-            "url": "https://news.ycombinator.com/item?id=50926132"
+            "who": "u/IrisColt",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ualps5a9ou8"
           },
           {
             "stance": "neg",
-            "who": "nomorewords",
-            "url": "https://news.ycombinator.com/item?id=50926264"
+            "who": "u/RemusShepherd",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua7pb80tyip"
           },
           {
             "stance": "neg",
-            "who": "ariwilson",
-            "url": "https://news.ycombinator.com/item?id=50926883"
+            "who": "u/oblongsimplex",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua7yw5bkqv8"
           },
           {
             "stance": "neg",
-            "who": "ceroxylon",
-            "url": "https://news.ycombinator.com/item?id=50926044"
+            "who": "u/cscottnet",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua8z2ru3awz"
           },
           {
             "stance": "neg",
-            "who": "koalaman",
-            "url": "https://news.ycombinator.com/item?id=50926648"
+            "who": "u/Professional_Mobile5",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua6sbsp8hky"
           },
           {
             "stance": "neg",
-            "who": "DoesntMatter22",
-            "url": "https://news.ycombinator.com/item?id=50925938"
+            "who": "u/core_blaster",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uab8z1sw8oy"
           }
         ]
       }
     },
     {
-      "title": "파쇄한 서류를 20분 만에 맞췄다는데, 흰 여백은 어떻게 찾았을까",
-      "short": "파쇄한 종이 넉 장과 흰 여백",
-      "leadSub": "잘게 잘린 종잇조각이 화면에서 다시 서류가 됐다. 시연을 본 이들이 궁금해한 건 글자 하나 없는 조각의 행방이었다.",
+      "title": "미스트랄에 뭘 물어도 “le le le le le”",
+      "short": "미스트랄이 “le”만 되풀이한 까닭",
       "news": [
-        "테이블에 종잇조각을 잔뜩 펼쳐 놓고 그 위로 휴대폰을 가져간다. 화면이 바뀌자 조각들이 하나둘 제자리를 찾아간다. 파란 테두리의 미국 사회보장카드 견본이 나타나고, 사진 조각들이 맞물리더니 개 얼굴이 보인다. 이걸 본 X 이용자 한 명은 개 이름부터 물었다. “앨버트예요.”",
-        "16일 새벽 영상을 올린 티스 시모니언(@thijs)은 교차식 세단기로 카드 견본과 반려견 사진, 세금 서식, 청구서를 잘랐다. GPT‑6.3 아스트라에 건넨 건 위에서 내려다본 이미지뿐이었다고 한다. 뭘 잘랐는지, 몇 장인지도 알려 주지 않았는데 20분 만에 네 장을 완벽히 복원했다는 게 그의 설명이다.",
-        "레딧의 Nunov_DAbov도 오래전 급여 서류 몇 장을 맞추는 데 공교롭게 20분이 걸렸다고 했다. 비서가 서류를 반으로 찢어 가로로 넣고 있었다. 세로로만 잘리는 기계였다. 그걸로는 안심할 수 없다고 해도 믿지 않기에 그 자리에서 도로 붙여 보여 줬다. 도구는 테이프였다.",
-        "그런데 글자나 사진이 없는 흰 조각끼리는 무엇을 보고 짝을 맞출까. 문서 가장자리에 흰 여백을 그럴듯하게 남겨 두는 일과 원래 그 자리에 있던 종잇조각을 찾아 놓는 일은 결과만 보면 구분하기 어렵다. 공개된 영상에는 원본과 복원본을 조각별로 대조하는 과정이 담겨 있지 않다.",
-        "흰 종잇조각 두 개의 위치가 바뀌어도 만점을 받을 수 있는 시험이 있다. 올해 ACL에 발표된 슈레드벤치(ShredBench)다. 연구진은 문서 756개를 각각 화면에서 8개, 12개, 16개로 잘라 섞은 뒤 글을 복원하게 했다. 채점할 때는 원문과 대조했다. 글자가 없는 여백을 어떻게 맞췄는지는 이 시험으로도 알 길이 없다."
+        "프랑스 AI 회사 미스트랄이 새 모델을 공개한 날, 레딧 이용자 Remarkable_Jicama775는 맥에서 이 모델을 돌리다 묘한 현상을 겪었다. 불러올 때도 멀쩡하고, 답을 쏟아내는 속도도 빨랐다. 뭘 물어봐도 프랑스어 정관사 ‘le’만 줄줄 나온다는 게 문제였다.",
+        "그가 찾아낸 원인은 모델 파일을 맥에서 쓸 형식으로 바꾸는 과정에 있었다. 가중치 옆에 저장된 숫자를 변환 프로그램이 배율로 잘못 적용하면 이런 일이 벌어진다는 설명이다. 제대로 변환한 뒤에는 그림 속 도형과 색깔, 글씨까지 맞혔다.",
+        "엔비디아와 함께 내놓은 미스트랄 5 나노와 플래시 중 작은 쪽이 나노다. 이름은 작아도 매개변수가 952억 개나 된다. 토큰 하나를 만들 때 그중 약 67억 개를 쓴다. 글쓴이가 변환한 파일은 60GB에 육박했다.",
+        "미스트랄은 두 시험판을 내려받을 수 있는 토렌트 링크도 직접 올렸다. 그런데 회사에서 쓰려면 약관 2항을 눈여겨봐야 한다. 계열사 합산 매출이 연속 12개월 동안 10억 달러를 넘거나, 매출과 관계없이 본사나 계열사가 고객에게 모델을 직접 조작할 수 있는 서비스를 제공하면 별도 계약이 필요하다.",
+        "이를테면 앱의 특정 기능에만 모델을 넣는 건 두 번째 조건에서 빠진다. 외부에 공개하지 않고 잠깐 사내 평가용으로만 쓰거나 미스트랄 공식 제품을 통해 이용할 때는 두 조건 모두 적용되지 않는다."
       ],
       "voices": {
         "x": {
-          "gist": "시모니언은 서식이 제각각이면 여러 문서를 동시에 맞출 수 있다고 설명했다. @heyoomie가 제안한 다음 실험은 훨씬 간단하다. 스캔하기 전에 몇 조각만 슬쩍 빼 보는 거다.",
+          "gist": "가중치를 공개한 미스트랄에 네이선 램버트는 라이선스까지 널리 쓰이는 걸로 고르자고 했다. 모델을 훈련한 회사도 돈 벌 길은 남겨 둬야 한다는 답글이 달렸다.",
           "quotes": [
             {
-              "text": "양식이나 디자인을 쉽게 구별할 수 있다면 작업 대부분을 동시에 진행할 수 있어요.",
-              "role": "시연을 올린 @thijs의 후속 설명",
-              "who": "@thijs",
-              "url": "https://nitter.ip6arpa.uk/thijs/status/2133122018803630527"
+              "text": "미스트랄 AI 귀하. 모델들이 참 인상적이네요. 제발 스스로 발목 잡지 말고 MIT나 아파치, OpenMDW 라이선스를 써 주세요. 감사합니다. 말 그대로 모두가 드림.",
+              "role": "네이선 램버트의 공개 편지",
+              "who": "@natolambert",
+              "url": "https://nitter.ip6arpa.uk/natolambert/status/2133614703955898600"
             },
             {
-              "text": "파쇄된 옛 동독 슈타지 문서를 복원하는 데 쓸 수 있겠네요. 지금은 손으로 하거든요.",
-              "role": "기록물 복원에 활용하자는 제안",
-              "who": "@layla_alaila",
-              "url": "https://nitter.ip6arpa.uk/layla_alaila/status/2133183932816609370"
-            },
-            {
-              "text": "스캔하기 전에 몇 조각 빼 버리면 그 자리를 비워 두나요, 아니면 없는 글자를 지어내나요?",
-              "role": "일부 조각이 사라진 경우를 묻는 댓글",
-              "who": "@heyoomie",
-              "url": "https://nitter.ip6arpa.uk/heyoomie/status/2133130245675049157"
+              "text": "미스트랄의 라이선스가 사실 그렇게 나쁘진 않아요. 가중치를 공개한 모델로 돈을 좀 벌려면 모델 서비스 사업에 어느 정도 제한을 두는 방안도 살펴봐야죠.",
+              "role": "램버트에게 단 답글",
+              "who": "@krist486",
+              "url": "https://nitter.ip6arpa.uk/krist486/status/2133618017154256961"
             }
           ],
           "links": [
             {
-              "label": "시연자의 후속 글",
-              "url": "https://nitter.ip6arpa.uk/thijs/status/2133122018803630527"
+              "label": "램버트와 답글",
+              "url": "https://nitter.ip6arpa.uk/natolambert/status/2133614703955898600"
+            },
+            {
+              "label": "미스트랄의 발표",
+              "url": "https://nitter.ip6arpa.uk/MistralAI/status/2133629913743663493"
             }
           ]
         },
         "reddit": {
-          "gist": "레딧에선 서로 다른 서류 넉 장과 똑같은 양식이 수천 장 쌓이는 사무실을 비교했다. 중요한 서류만 골라 파쇄하던 회사 얘기도 나왔다.",
+          "gist": "맥에서 나노를 돌린 글쓴이는 프랑스인이었다. 프랑스어 농담을 받아 준 그는 입력 길이를 두 배로 늘려 다시 시험한 결과를 올렸다.",
           "quotes": [
             {
-              "text": "여기선 네 문서가 저마다 양식이 달랐죠. 같은 양식의 문서 수천 장이라면 훨씬 더 어려워질 거예요.",
-              "role": "시연에 쓰인 문서의 가짓수를 두고",
-              "who": "u/bearsaysbueno",
-              "url": "https://safereddit.com/r/singularity/comments/1ylpzz6/gpt63_astra_reconstructed_4_shredded_documents_in/#19u6jd2g1i76t"
+              "text": "프랑스인으로서 장담하는데 저희 그렇게 말 안 해요. 대체로요.",
+              "role": "‘le’만 반복하는 현상을 두고 글쓴이가 한 말",
+              "who": "u/Remarkable_Jicama775",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19u9xte8gkn6o"
             },
             {
-              "text": "우리 회사는 중요한 것만 파쇄하거든요. 그러니 복원만 할 수 있다면 알짜배기를 한 봉지에 고이 모아 둔 셈이죠.",
-              "role": "직장의 문서 폐기 관행을 떠올리며",
-              "who": "u/FriendlyGuitard",
-              "url": "https://safereddit.com/r/singularity/comments/1ylpzz6/gpt63_astra_reconstructed_4_shredded_documents_in/#19u6dp0q72o6b"
+              "text": "아니죠. 우린 ‘홍홍홍 크루아상 바게트 위위’라고 하잖아요. 다들 아는 사실인데!",
+              "role": "프랑스어로 달린 답글",
+              "who": "u/Azsde",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19uapugxc3yox"
             },
             {
-              "text": "중요한 걸 파쇄할 때마다 몇 무더기로 나눠서 봉투에 따로 담아 각기 다른 날에 내놨어요.",
-              "role": "AI가 나오기 전부터 해 온 습관",
-              "who": "u/RCIntl",
-              "url": "https://safereddit.com/r/singularity/comments/1ylpzz6/gpt63_astra_reconstructed_4_shredded_documents_in/#19u6osltx7tgj"
+              "text": "M3 맥스에서 프롬프트를 다 읽는 데 7분 41초가 걸립니다.",
+              "role": "12만 8,146토큰 사이에 숨겨 둔 문자열을 찾은 추가 시험",
+              "who": "u/Remarkable_Jicama775",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19u9wi1kqmvdu"
             }
           ],
           "links": [
             {
-              "label": "레딧 토론",
-              "url": "https://safereddit.com/r/singularity/comments/1ylpzz6/gpt63_astra_reconstructed_4_shredded_documents_in/"
+              "label": "맥에서 첫 시험",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/"
+            },
+            {
+              "label": "같은 입력으로 재시험",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19ua3fl7uevs1"
             }
           ]
         },
         "hn": {
-          "gist": "phillipseamore는 두 게시물에 같은 의문을 남겼다. 원본 정보가 복원 과정에 미리 들어간 것 아니냐는 추측이다. 그가 근거로 든 건 영상 속 흰 여백이었다.",
+          "gist": "coredog64가 별도 계약 기준은 순이익이 아닌 계열사 합산 매출이라고 지적했다. 이어진 대화를 보니, 돈이 있어도 해결하기 어려운 게 하나 더 있었다.",
           "quotes": [
             {
-              "text": "글자 하나 없는 저 넓은 여백까지 원래대로 복원했다면 어디선가 정보가 샌 거죠.",
-              "role": "흰 여백에 의문을 제기한 댓글",
-              "who": "phillipseamore",
-              "url": "https://news.ycombinator.com/item?id=50917844"
+              "text": "매출이 10억 달러가 넘으면 그 정도는 낼 수 있죠.",
+              "role": "대기업의 라이선스 비용을 두고",
+              "who": "9dev",
+              "url": "https://news.ycombinator.com/item?id=50943838"
             },
             {
-              "text": "숯불 피울 때 쓰는 통이 불티나게 팔리겠는데요.",
-              "role": "종이 파쇄 시연을 보고 던진 농담",
-              "who": "ReptileMan",
-              "url": "https://news.ycombinator.com/item?id=50916559"
+              "text": "돈을 낼 형편이 되느냐와 구매 부서에서 승인을 받아 내느냐는 전혀 다른 문제예요.",
+              "role": "바로 이어진 답글",
+              "who": "daemonologist",
+              "url": "https://news.ycombinator.com/item?id=50944943"
             }
           ],
           "links": [
             {
-              "label": "첫 번째 토론",
-              "url": "https://news.ycombinator.com/item?id=50912152"
+              "label": "라이선스 토론",
+              "url": "https://news.ycombinator.com/item?id=50940325"
             },
             {
-              "label": "다른 게시물",
-              "url": "https://news.ycombinator.com/item?id=50916223"
+              "label": "coredog64",
+              "url": "https://news.ycombinator.com/item?id=50943651"
             }
           ]
         }
       },
-      "id": "shreds",
-      "category": "시각 추론 · 실험",
+      "id": "nano",
+      "category": "미스트랄 5 · 직접 돌려 보니",
       "sources": [
         {
-          "label": "시연 원본",
-          "url": "https://nitter.ip6arpa.uk/thijs/status/2132926162313920640"
+          "label": "미스트랄 발표",
+          "url": "https://mistral.ai/news/mistral-5/"
         },
         {
-          "label": "세단기 종류",
-          "url": "https://nitter.ip6arpa.uk/thijs/status/2132945718017232942"
+          "label": "나노 모델 카드",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
         },
         {
-          "label": "앨버트의 이름",
-          "url": "https://nitter.ip6arpa.uk/thijs/status/2132959030855491714"
+          "label": "이용 약관 2·3항",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/LICENSE.md"
         },
         {
-          "label": "라텐트 스페이스의 취재",
-          "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/"
+          "label": "맥에서 변환한 기록",
+          "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/"
         },
         {
-          "label": "u/Nunov_DAbov",
-          "url": "https://safereddit.com/r/singularity/comments/1ylpzz6/gpt63_astra_reconstructed_4_shredded_documents_in/#19u6gc0qhb1ls"
-        },
-        {
-          "label": "ShredBench 논문",
-          "url": "https://aclanthology.org/2026.findings-acl.1135/"
-        },
-        {
-          "label": "논문 원문과 표 2",
-          "url": "https://aclanthology.org/2026.findings-acl.1135.pdf"
+          "label": "토렌트 배포 글",
+          "url": "https://nitter.ip6arpa.uk/MistralAI/status/2133584867233268201"
         }
       ],
-      "clips": [
+      "sampleNote": "미스트랄의 별도 계약 조건을 어떻게 보는지 살폈다. 회사가 감당할 만하다는 의견은 긍정, 비용이나 승인 절차가 부담이라는 의견은 부정, 적용 범위를 설명하거나 장단점을 함께 짚은 글은 중립이다.",
+      "reactions": {
+        "hn": [
+          {
+            "stance": "pos",
+            "who": "9dev",
+            "url": "https://news.ycombinator.com/item?id=50943838"
+          },
+          {
+            "stance": "pos",
+            "who": "rco8786",
+            "url": "https://news.ycombinator.com/item?id=50944669"
+          },
+          {
+            "stance": "pos",
+            "who": "throwa356262",
+            "url": "https://news.ycombinator.com/item?id=50939631"
+          },
+          {
+            "stance": "neu",
+            "who": "msh",
+            "url": "https://news.ycombinator.com/item?id=50947547"
+          },
+          {
+            "stance": "neu",
+            "who": "oofdere",
+            "url": "https://news.ycombinator.com/item?id=50940974"
+          },
+          {
+            "stance": "neu",
+            "who": "pheggs",
+            "url": "https://news.ycombinator.com/item?id=50942281"
+          },
+          {
+            "stance": "neg",
+            "who": "coredog64",
+            "url": "https://news.ycombinator.com/item?id=50943651"
+          },
+          {
+            "stance": "neg",
+            "who": "kergonath",
+            "url": "https://news.ycombinator.com/item?id=50944512"
+          },
+          {
+            "stance": "neg",
+            "who": "daemonologist",
+            "url": "https://news.ycombinator.com/item?id=50944943"
+          },
+          {
+            "stance": "neg",
+            "who": "crimsoneer",
+            "url": "https://news.ycombinator.com/item?id=50939440"
+          },
+          {
+            "stance": "neg",
+            "who": "kcb",
+            "url": "https://news.ycombinator.com/item?id=50941483"
+          }
+        ]
+      },
+      "chart": {
+        "title": "짧은 글을 읽을 땐 빨랐는데",
+        "intro": "같은 맥에서 똑같은 글을 읽혔다. 1천 토큰에선 llama.cpp가 앞섰다. 1만 1천 토큰을 주면 어떻게 될까?",
+        "source": {
+          "label": "실험자의 재측정 기록",
+          "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19ua3fl7uevs1"
+        },
+        "note": "M3 Max 128GB 한 대에서 같은 토큰을 입력해 220토큰씩 생성했다. 연달아 돌리니 기기가 뜨거워져 성능이 들쭉날쭉했다고 한다. 이번엔 75초씩 쉬며 두 방식을 번갈아 썼다. 모델 변환 방식도 달라 실행 프로그램만의 차이로 볼 수는 없다.",
+        "names": [
+          "llama.cpp",
+          "MLX 4비트",
+          "llama.cpp + MTP"
+        ],
+        "cases": [
+          [
+            "1천 토큰 읽기",
+            [
+              860,
+              696
+            ],
+            "짧은 입력은 llama.cpp가 초당 164토큰 더 읽었다."
+          ],
+          [
+            "1만 1천 토큰 읽기",
+            [
+              417,
+              674
+            ],
+            "입력이 길어지자 순서가 바뀌었다. MLX는 속도가 3%가량 줄었고, llama.cpp는 절반 아래로 떨어졌다."
+          ],
+          [
+            "답변 쓰기",
+            [
+              28.4,
+              53.5,
+              35.6
+            ],
+            "다음 토큰을 미리 예측하는 MTP를 켜면 llama.cpp도 초당 7.2토큰 빨라졌다. 이 비교에서 입력을 읽을 때의 MTP 수치는 따로 공개하지 않았다."
+          ]
+        ]
+      },
+      "follow": [
         {
-          "title": "티스 시모니언의 복원 영상 · 1분 2초",
-          "src": "https://video.twimg.com/amplify_video/2132926060530675712/vid/avc1/1920x1080/2zvm3Hclw9UfoeQ0.mp4",
-          "poster": "https://pbs.twimg.com/amplify_video_thumb/2132926060530675712/img/Q39clM3Jto9eb0jT.jpg?name=small&format=webp",
-          "url": "https://nitter.ip6arpa.uk/thijs/status/2132926162313920640",
-          "caption": "사진 속 개의 이름은 앨버트. 30초쯤 얼굴이 맞춰지고, 뒤이어 서식이 빽빽한 문서가 나타난다. 50초부터는 확대된 조각의 경계가 보인다."
+          "label": "12월 17일 기사",
+          "url": "2026-12-17.html#local"
+        },
+        {
+          "label": "라슈카의 후속 글",
+          "url": "https://nitter.ip6arpa.uk/rasbt/status/2133619835279925577"
+        },
+        {
+          "label": "점수와 비교 조건 · 그림 4",
+          "url": "https://sebastianraschka.com/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.html"
         }
       ]
     },
     {
-      "id": "local",
-      "category": "지난 호 그 뒤 · 딥시크",
-      "short": "초당 네 토큰으로 하룻밤",
-      "title": "초당 네 토큰이라도 아침까지 고쳐 놓는다면",
+      "id": "oven",
+      "category": "로봇 · 피지컬 인텔리전스",
+      "title": "로봇이 저녁을 차렸다. 오븐은 누가 예열했을까",
+      "short": "오븐은 누가 예열했을까",
       "news": [
-        "지난 호에선 그래픽 메모리 12GB로 딥시크를 돌렸다는 글을 소개했다. 구동에 성공했다는 건 알겠는데, 그래서 얼마나 기다려야 하는 걸까. 지난 호가 나간 뒤 레딧의 Iory1998이 비슷한 글들을 보다 못해 긴 글을 썼다. “제발 12GB나 16GB 카드로 딥시크를 돌릴 수 있다고 광고 좀 그만하세요!”",
-        "자기는 그래픽 메모리 40GB에 시스템 메모리 96GB를 갖추고도 초당 여덟 토큰이 나온다고 했다. 그 절반 속도라면 코딩을 맡기는 건 불가능하다는 대목에서 반론이 나왔다.",
-        "RemarkableRadish6547은 초당 네 토큰으로 몇 달째 코딩 도구를 쓴다. 지난주엔 웹사이트 개편으로 멈춰 버린 자료 수집 프로그램을 고쳐 달라고 하고 잠자리에 들었다. 다음 날 아침엔 다시 쓸 수 있었다. 어떤 모델이었는지는 밝히지 않았다.",
-        "답을 얼마나 빨리 쓰는지만 따져서도 안 된다. 긴 코드를 보내면 모델이 읽는 시간부터 든다. 한 사용자는 답을 쓸 때 초당 19토큰, 읽을 때 초당 1,700토큰이 나왔다고 했다. 그래도 12만 8천 토큰을 읽는 데 75초가 걸렸다. 이 사용자가 돌린 건 딥시크 10월판이었다."
+        "로봇이 주키니를 썰다가 한 조각을 도마 밖으로 떨어뜨린다. 집어서 음식물 쓰레기통에 버린다. 피지컬 인텔리전스가 새 로봇 모델 π₁(파이 원)을 소개한 논문에는 이 실수가 사진으로 남아 있다.",
+        "해커 뉴스의 easterncalculus는 영상을 두 번 보고서야 오븐이 눈에 들어왔다. 채소를 담은 팬을 밀어 넣을 때 이미 예열이 돼 있는 것 같았다. 집게로 채소를 집는 건 봤는데, 손가락으로 눌러야 하는 오븐 터치패널은 어떻게 다룰까.",
+        "논문 12쪽에서 로봇에게 준 주문을 찾아봤다. 주키니 양 끝을 잘라 버리고, 1인치 두께로 썰고, 올리브유와 소금, 후추를 넣으라는 지시가 이어진다. 마지막 문장은 이렇다. “팬을 오븐에 넣고 문을 닫아라.” 거기까지였다. 누가 예열했는지는 영상으로도 확인하기 어렵다.",
+        "열 번의 시도에서 π₁이 받은 점수는 평균 77%. 열 번 중 일곱 번 저녁을 완성했다는 뜻으로 읽으면 곤란하다. 칼과 주걱을 제대로 썼는지, 채소마다 손질을 마쳤는지, 양념을 넣었는지 차례로 채점했다. 팬을 넣고 나서 채소가 얼마나 잘 익었는지는 점수에 들어가지 않았다."
       ],
       "sources": [
         {
-          "label": "12월 15일 기사",
-          "url": "2026-12-15.html#flash"
+          "label": "연구진의 설명",
+          "url": "https://www.pi.website/blog/pi1"
         },
         {
-          "label": "Iory1998의 글",
-          "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/"
+          "label": "조리 지시와 사진 · 12쪽",
+          "url": "https://www.pi.website/download/pi1.pdf#page=12"
         },
         {
-          "label": "u/RemarkableRadish6547",
-          "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6cix381bdw"
+          "label": "여섯 과제의 결과 · 13쪽",
+          "url": "https://www.pi.website/download/pi1.pdf#page=13"
+        }
+      ],
+      "clips": [
+        {
+          "title": "채소 굽기 준비 · 1분 49초",
+          "src": "https://video.twimg.com/amplify_video/2133217927054987265/vid/avc1/1920x1080/_8AiRCNTuDfZTdWw.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2133217927054987265/img/mMfUG56KJCKfhDOY.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217963352486149",
+          "caption": "피지컬 인텔리전스가 약 27분을 압축한 영상이다. 10초쯤 주키니를 썬다. 1분 34초부터 오븐 앞을 보자."
         },
         {
-          "label": "u/Admirable_Ferret_260",
-          "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u666r16taec"
+          "title": "에스프레소 맞추기 · 1분 13초",
+          "src": "https://video.twimg.com/amplify_video/2133217861166628864/vid/avc1/2560x1440/zCUl1IbfE71PGRUh.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2133217861166628864/img/FzTaVxSEoGKaxYDS.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217925310136501",
+          "caption": "같은 연구진의 커피 실험. 22초부터 왼쪽 위에 목표 추출 시간과 실제로 걸린 시간이 뜬다."
         }
       ],
       "voices": {
-        "reddit": {
-          "gist": "대화가 몇 번 오가고 나니 두 사람이 다르게 읽은 단어 하나가 드러났다. 글쓴이는 “불가능”이라고 썼고, 반박한 사람은 그걸 “쓸모없다”로 받아들였다.",
+        "x": {
+          "gist": "연구진은 낯선 주방에서 요리를 시켰다고 강조했다. 커피 실험을 본 @Nimo_Robotics는 이번엔 익숙한 주방에서 재료 하나만 슬쩍 바꿔 보자고 했다.",
           "links": [
             {
-              "label": "u/RemarkableRadish6547",
-              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6cix381bdw"
+              "label": "조리 실험",
+              "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217963352486149"
+            },
+            {
+              "label": "커피 실험",
+              "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217925310136501"
             }
           ],
           "quotes": [
             {
-              "text": "제가 쓸모없다고 했나요? 제가 잘못 기억하면 알려 주세요.",
-              "role": "글쓴이가 되물었다",
-              "who": "u/Iory1998",
-              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6cofjimi8x"
+              "text": "훈련 때 한 번도 보지 못한 아파트에서 새 조리도구를 썼고, 재료의 조합도 처음이었습니다.",
+              "role": "피지컬 인텔리전스 연구팀",
+              "who": "@physical_int",
+              "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217963352486149"
             },
             {
-              "text": "확인해 봤는데 ‘쓸모없다’고 쓰진 않으셨네요. 사람들이 주로 쓰려는 용도에 쓸 수 없다면 쓸모없다는 뜻으로 이해했어요.",
-              "role": "원문을 다시 읽은 뒤",
-              "who": "u/RemarkableRadish6547",
-              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6dloqxwput"
+              "text": "중간에 원두를 바꾸면 어떻게 될지 보고 싶어요.",
+              "role": "분쇄도를 조절하는 장면을 보고",
+              "who": "@Nimo_Robotics",
+              "url": "https://nitter.ip6arpa.uk/Nimo_Robotics/status/2133370535946125549"
             }
           ]
         },
-        "x": {
-          "gist": "같은 날 세바스찬 라슈카가 말한 효율은 모델 평가에서의 효율이다. 내 PC에 설치했을 때 첫 줄이 뜨기까지 몇 초 걸리는지는 이 순위만 보고 알 수 없다.",
+        "reddit": {
+          "gist": "연구팀의 발표 글을 읽은 neopard_는 조리 과정과 완성된 요리가 달라 보인다고 했다. 어떤 장면을 비교했을까. 위에 실은 연구팀의 X 영상은 오븐 문을 닫는 데서 끝나 완성된 요리까지 대조할 수는 없다.",
           "links": [
             {
-              "label": "라슈카의 글",
-              "url": "https://nitter.ip6arpa.uk/rasbt/status/2133220068377157641"
+              "label": "연구팀 발표를 공유한 글",
+              "url": "https://safereddit.com/r/robotics/comments/1ymr2mr/physical_intelligence_just_unveiled_%CF%80%E2%82%81/"
             }
           ],
           "quotes": [
             {
-              "text": "공개 가중치 모델의 왕좌는 아직 키미가 지키고 있지만, 효율 면에선 새 딥시크 V4.1이 여전히 앞서네요.",
-              "role": "독립 평가 결과를 보고",
-              "who": "@rasbt",
-              "url": "https://nitter.ip6arpa.uk/rasbt/status/2133220068377157641"
+              "text": "같은 요리가 아니잖아요. 기름도 없었고 밑에 종이도 안 깔려 있었고 양념도 없었는데요.",
+              "role": "조리 과정에 의문을 제기한 독자",
+              "who": "u/neopard_",
+              "url": "https://safereddit.com/r/robotics/comments/1ymr2mr/physical_intelligence_just_unveiled_%CF%80%E2%82%81/#19u98nruihjmr"
+            }
+          ]
+        },
+        "hn": {
+          "gist": "오븐 앞에서 굳이 사람 손을 흉내 낼 이유가 있느냐는 답이 돌아왔다. 집에 이미 다른 방법이 있다는 얘기다.",
+          "links": [
+            {
+              "label": "오븐과 집안일 토론",
+              "url": "https://news.ycombinator.com/item?id=50945268"
+            }
+          ],
+          "quotes": [
+            {
+              "text": "두 번째로 보니까 요리 시연 때 오븐을 미리 데워 놓은 것 같더라고요.",
+              "role": "터치패널을 어떻게 조작할지 묻던 중",
+              "who": "easterncalculus",
+              "url": "https://news.ycombinator.com/item?id=50946570"
+            },
+            {
+              "text": "우리 집 오븐은 10년 됐는데 와이파이로 켤 수 있어요.",
+              "role": "예열을 원격으로 할 수 있다는 답글",
+              "who": "IncreasePosts",
+              "url": "https://news.ycombinator.com/item?id=50946749"
+            },
+            {
+              "text": "설거지를 같이 하거나 아내가 빨래를 개고 제가 뭘 고칠 때 곁에서 시간을 보내잖아요.",
+              "role": "기술에 감탄하고도 사고 싶진 않았다는 이유",
+              "who": "glimshe",
+              "url": "https://news.ycombinator.com/item?id=50946395"
             }
           ]
         }
       },
-      "sampleNote": "딥시크 등 대형 모델을 느린 개인 장비에서 쓸 만한지에 대한 레딧 댓글을 골랐다. 야간 작업을 포함해 쓸모가 있다는 평가는 긍정, 업무에 쓰기 어렵다는 평가는 부정, 용도에 따라 판단이 갈리거나 조건을 덧붙인 글은 중립에 넣었다.",
+      "sampleNote": "시연을 본 뒤 로봇의 성능과 실용성을 직접 평가한 해커 뉴스 댓글을 골랐다. 기술에 감탄하면서도 집에서 쓸지, 다른 로봇보다 나은지 의문을 남긴 경우는 중립으로 분류했다.",
       "reactions": {
-        "reddit": [
+        "hn": [
           {
             "stance": "pos",
-            "who": "u/Admirable_Ferret_260",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u666r16taec"
-          },
-          {
-            "stance": "pos",
-            "who": "u/aeqri",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u60rpzqr7c0"
+            "who": "thepace",
+            "url": "https://news.ycombinator.com/item?id=50946897"
           },
           {
             "stance": "pos",
-            "who": "u/SnooSongs5410",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6akdzagr8j"
+            "who": "hellohello2",
+            "url": "https://news.ycombinator.com/item?id=50946094"
           },
           {
             "stance": "pos",
-            "who": "u/DarkVoid42",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u5z722z60o4"
+            "who": "dgellow",
+            "url": "https://news.ycombinator.com/item?id=50945798"
           },
           {
             "stance": "pos",
-            "who": "u/Amorphant",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u60ksjd1wip"
+            "who": "SweetSoftPillow",
+            "url": "https://news.ycombinator.com/item?id=50946191"
           },
           {
             "stance": "pos",
-            "who": "u/RemarkableRadish6547",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6cix381bdw"
-          },
-          {
-            "stance": "pos",
-            "who": "u/catplusplusok",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u60x9yvd5gi"
+            "who": "sky2224",
+            "url": "https://news.ycombinator.com/item?id=50947649"
           },
           {
             "stance": "neu",
-            "who": "u/suicidaleggroll",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u60ptmmsqn4"
+            "who": "glimshe",
+            "url": "https://news.ycombinator.com/item?id=50946395"
           },
           {
             "stance": "neu",
-            "who": "u/Interesting-Ad689",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6192ul3q3n"
+            "who": "easterncalculus",
+            "url": "https://news.ycombinator.com/item?id=50946570"
           },
           {
             "stance": "neu",
-            "who": "u/69420trashpanda69420",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u5zhj0q2c4l"
+            "who": "accurrent",
+            "url": "https://news.ycombinator.com/item?id=50946932"
           },
           {
             "stance": "neu",
-            "who": "u/sloptimizer",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6e216hk5wk"
+            "who": "sudohalt",
+            "url": "https://news.ycombinator.com/item?id=50945799"
           },
           {
             "stance": "neu",
-            "who": "u/LosEagle",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u7eswmcf6qp"
-          },
-          {
-            "stance": "neu",
-            "who": "u/jan_antu",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6c5fm47y03"
-          },
-          {
-            "stance": "neu",
-            "who": "u/sameoldfred",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u612u8us7oi"
+            "who": "antonvs",
+            "url": "https://news.ycombinator.com/item?id=50947939"
           },
           {
             "stance": "neg",
-            "who": "u/mrazster",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u65xl7uygv4"
-          },
-          {
-            "stance": "neg",
-            "who": "u/Nomski88",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u61ryd67owz"
-          },
-          {
-            "stance": "neg",
-            "who": "u/Pennywise359",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u651g9crxsw"
-          },
-          {
-            "stance": "neg",
-            "who": "u/ireallydontcare00",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u5zy874kaud"
-          },
-          {
-            "stance": "neg",
-            "who": "u/Any_Mine_6368",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u5zg5x4wzj6"
+            "who": "MrDrMcCoy",
+            "url": "https://news.ycombinator.com/item?id=50948410"
           }
         ]
       },
-      "rates": [
-        {
-          "label": "RTX 3090 · 24GB",
-          "note": "시스템 메모리 160GB · 10월판 · Maya-S · 128K",
-          "read": 1700,
-          "write": [
-            19,
-            19
-          ],
-          "source": {
-            "label": "u/Admirable_Ferret_260",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u666r16taec"
-          }
+      "chart": {
+        "title": "요리에선 77점, 커피에선 2.1초",
+        "intro": "과제를 골라 세 모델의 성적을 비교해 보자. 집안일은 미리 연습한 뒤 낯선 집에서 시켰다. 부품 포장과 전선 조립, 커피 추출은 연습 때와 같은 환경에서 시험했다.",
+        "source": {
+          "label": "논문 그림 11 · 오차 막대 포함",
+          "url": "https://www.pi.website/download/pi1.pdf#page=13"
         },
-        {
-          "label": "RTX 5080 · 16GB",
-          "note": "시스템 메모리 128GB · IQ2_XXS · Basalt · 입력 속도는 근삿값",
-          "read": 300,
-          "write": [
-            10,
-            20
+        "note": "피지컬 인텔리전스가 공개한 평균값. 괄호 안은 시도 횟수다. 같은 과제에서도 횟수가 다르고 개별 기록은 공개된 그림에서 알 수 없다. GPT-6.2에는 처리 지연을 고려해 보통의 네 배, 식료품 정리에는 40분을 허용했다.",
+        "names": [
+          "GPT-6.2 Astra",
+          "π₀.₇",
+          "π₁"
+        ],
+        "cases": [
+          [
+            "채소 요리",
+            [
+              0,
+              21,
+              77
+            ],
+            "칼질, 양념, 팬을 오븐에 넣는 일까지 단계별로 점수를 매겼다.",
+            [
+              10,
+              10,
+              10
+            ]
           ],
-          "source": {
-            "label": "u/jan_antu",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u6c5fm47y03"
-          }
-        },
-        {
-          "label": "RX 9070 두 장",
-          "note": "시스템 메모리 96GB · Maya-S · 256K",
-          "read": 700,
-          "write": [
-            24,
-            24
+          [
+            "식료품 정리",
+            [
+              12,
+              44,
+              76
+            ],
+            "장바구니에 든 12개 물건을 지정한 곳에 넣은 비율이다.",
+            [
+              11,
+              9,
+              11
+            ]
           ],
-          "source": {
-            "label": "u/sameoldfred",
-            "url": "https://safereddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/#19u612u8us7oi"
-          }
-        }
-      ]
+          [
+            "빨래 정리",
+            [
+              20,
+              39,
+              61
+            ],
+            "옷을 개고 서랍을 구분해 넣는 일과 더러운 옷을 바구니에 담는 일까지 포함한다.",
+            [
+              5,
+              17,
+              18
+            ]
+          ],
+          [
+            "부품 포장",
+            [
+              0,
+              55,
+              92
+            ],
+            "종류별로 정해진 수량을 챙겨 비닐봉지에 넣고 밀봉한다.",
+            [
+              19,
+              21,
+              21
+            ]
+          ],
+          [
+            "전선 조립",
+            [
+              4,
+              22,
+              52
+            ],
+            "전선을 자르고 피복을 벗긴 다음 커넥터에 납땜한다. π₁도 평균 절반 정도까지 해냈다.",
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          [
+            "에스프레소",
+            [
+              12,
+              11.4,
+              2.1
+            ],
+            "목표 추출 시간에서 벗어난 정도다. 한 잔도 뽑지 못해도 오차는 최대 12초로 기록했다.",
+            [
+              5,
+              10,
+              10
+            ]
+          ]
+        ]
+      }
     }
   ],
-  "window": "12월 15일 밤부터 17일 오전 7시 25분까지 공개된 글과 답글을 살폈습니다. (한국 시간)",
+  "window": "12월 17일 0시부터 18일 오후 5시 40분까지 공개된 글과 답글을 살폈습니다. (한국 시간)",
   "person": {
-    "name": "데미스 허사비스",
-    "handle": "Demis Hassabis",
-    "role": "구글 딥마인드 공동창업자 · 컴퓨터과학자",
-    "issueId": "duplex",
+    "name": "아르튀르 멘슈",
+    "handle": "Arthur Mensch",
+    "role": "미스트랄 AI 공동창업자 겸 CEO · 머신러닝 연구자",
+    "issueId": "nano",
     "profile": [
       {
         "label": "나이",
-        "value": "만 50세. 1976년 7월 27일 런던 출생.",
+        "value": "만 34세. 1992년 7월 17일 프랑스 세브르 출생.",
         "source": {
-          "label": "노벨상 약력",
-          "url": "https://www.nobelprize.org/prizes/chemistry/2024/hassabis/facts/"
+          "label": "프랑스어 약력",
+          "url": "https://fr.wikipedia.org/wiki/Arthur_Mensch"
         }
       },
       {
         "label": "국적",
-        "value": "영국",
+        "value": "프랑스",
         "source": {
-          "label": "인물 자료",
-          "url": "https://en.wikipedia.org/wiki/Demis_Hassabis"
+          "label": "영문 약력",
+          "url": "https://en.wikipedia.org/wiki/Arthur_Mensch"
         }
       },
       {
         "label": "학력",
-        "value": "케임브리지대 퀸스 칼리지에서 컴퓨터과학을 전공하고 1997년에 졸업했다. 2009년 유니버시티 칼리지 런던(UCL)에서 인지신경과학 박사학위를 받았다.",
+        "value": "에콜 폴리테크니크와 텔레콤 파리에서 공부했다. 파리사클레 고등사범학교의 수학·비전·학습(MVA) 석사과정을 마치고 2018년 파리사클레대에서 뇌 기능 영상 분석 연구로 박사학위를 받았다.",
         "source": {
-          "label": "학력과 이력",
-          "url": "https://en.wikipedia.org/wiki/Demis_Hassabis"
+          "label": "프랑스 박사논문 등록부",
+          "url": "https://theses.fr/2018SACLS300"
         }
       }
     ],
     "tweet": {
-      "text": "제가 평생 AI를 연구한 건 과학을 좋아하고, 모르는 걸 알아내는 일이 좋아서입니다.",
-      "original": "The reason I’ve worked on AI my whole life is that I’m passionate about science and finding out knowledge […]",
-      "date": "2024년 노벨 화학상 수상 소식을 들은 직후, 알파폴드가 과학자의 일을 어떻게 바꿀지 묻자",
-      "url": "https://www.nobelprize.org/prizes/chemistry/2024/hassabis/interview/"
+      "text": "인류가 강력한 AI 모델을 다시 모두의 공유 재산으로 돌려놓을 거라 확신합니다.",
+      "original": "I am confident humanity will ensure that powerful AI models are returned to the commons",
+      "date": "2026년 11월 20일, 멘슈가 X에 쓴 글",
+      "url": "https://nitter.ip6arpa.uk/arthurmensch/status/2123778731646885894"
     },
-    "impact": "화면을 보며 대화하는 AI를 허사비스와 코라이 카부크추올루가 소개한 건 2년 전이었다. 당시 둘이 쓴 글에는 안드로이드폰으로 시제품을 써 본 사람들의 피드백이 나온다. 프로젝트 아스트라에서 시험했던 화면 공유와 영상 이해 기능은 이후 제미나이 라이브에 들어갔다. 오늘 소개한 듀플렉스에선 AI가 말하는 동안에도 화면을 보며 생각을 고쳐 말할 수 있다.",
+    "impact": "멘슈가 말한 ‘모두의 공유 재산’은 어디까지일까. 이번에 미스트랄이 모델 파일을 푼 곳은 개인끼리 파일을 나눠 받는 토렌트였다. 그 파일을 받아 내 맥에서 쓸 때와, 남들이 원하는 대로 모델을 돌릴 수 있게 해 주고 돈을 받을 때의 약관은 다르다. 네이선 램버트가 익숙한 표준 약관을 쓰자고 요청한 배경이다.",
     "bio": [
       {
-        "when": "2010",
-        "what": "셰인 레그, 무스타파 술레이만과 딥마인드를 창업했다. 앞서 게임 회사 불프로그에서 〈테마 파크〉를 만들던 시절부터 게임 속 캐릭터의 행동을 설계했다.",
+        "when": "2020–21",
+        "what": "딥마인드 파리에 합류해 검색을 활용하는 언어 모델 레트로(RETRO)를 공동 개발했다. 모델이 글을 쓰면서 2조 토큰 분량의 자료에서 비슷한 대목을 찾아 참고하게 했다. 텍스트 모음 ‘더 파일’ 평가에서 GPT-3의 25분의 1 크기로 비슷한 성적을 냈다.",
         "source": {
-          "label": "초기 이력",
-          "url": "https://en.wikipedia.org/wiki/Demis_Hassabis"
+          "label": "RETRO 논문",
+          "url": "https://arxiv.org/abs/2112.04426"
         }
       },
       {
-        "when": "2016",
-        "what": "알파고 논문을 공동 집필했다. 다음 수를 고르는 신경망과 형세를 평가하는 신경망을 탐색에 결합했다. 논문에는 판후이 2단과 둔 다섯 판의 기보도 실렸다. 그해 3월 서울에서는 이세돌 9단을 4대 1로 이겼다.",
+        "when": "2022",
+        "what": "친칠라 연구팀에서 같은 계산량을 어디에 쓸지 따졌다. 매개변수 2,800억 개짜리 고퍼와 같은 연산 예산으로, 크기는 4분의 1로 줄이고 학습 데이터는 네 배로 늘렸다. 더 작은 친칠라가 고퍼를 이기면서 모델을 키울 때 데이터도 함께 늘려야 한다는 근거가 생겼다.",
         "source": {
-          "label": "네이처 논문",
-          "url": "https://www.nature.com/articles/nature16961"
+          "label": "친칠라 논문",
+          "url": "https://arxiv.org/abs/2203.15556"
         }
       },
       {
-        "when": "2021",
-        "what": "알파폴드2 연구를 네이처에 발표했다. 독립 평가 대회 CASP14에서 단백질의 입체 구조를 실험으로 얻은 구조에 가깝게 예측했다. 연구자들은 이제 실험을 설계하기 전에 단백질이 어떤 모양일지 먼저 살펴볼 수 있다.",
+        "when": "2023.05",
+        "what": "딥마인드를 떠나 메타에서 일하던 기욤 랑플, 티모테 라크루아와 파리에서 미스트랄 AI를 세웠다.",
         "source": {
-          "label": "네이처 논문",
-          "url": "https://www.nature.com/articles/s41586-021-03819-2"
+          "label": "타임 인터뷰",
+          "url": "https://time.com/7012696/arthur-mensch/"
         }
       },
       {
-        "when": "2024",
-        "what": "존 점퍼와 단백질 구조 예측에 기여한 공로로 노벨 화학상의 절반을 공동 수상했다. 나머지 절반은 계산을 통한 단백질 설계 연구로 데이비드 베이커가 받았다.",
+        "when": "2023.10",
+        "what": "첫 모델 미스트랄 7B 논문을 함께 썼다. 연구진이 평가한 모든 항목에서 매개변수가 거의 두 배인 라마 2 13B를 앞섰다.",
         "source": {
-          "label": "노벨상 선정 이유",
-          "url": "https://www.nobelprize.org/prizes/chemistry/2024/hassabis/facts/"
+          "label": "미스트랄 7B 논문",
+          "url": "https://arxiv.org/abs/2310.06825"
         }
       },
       {
-        "when": "2024.12",
-        "what": "사용자가 카메라로 보여 주는 것을 보며 대화하는 프로젝트 아스트라의 후속 시연을 공개했다.",
+        "when": "2024.01",
+        "what": "믹스트랄 논문에선 각 층에 여덟 개씩 둔 계산 모듈 가운데 토큰마다 두 개만 고르게 했다. 오늘 나노의 사양표에도 전체 매개변수와 한 번에 쓰는 매개변수가 따로 적히는 이유다.",
         "source": {
-          "label": "공동 기고",
-          "url": "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/"
+          "label": "믹스트랄 논문",
+          "url": "https://arxiv.org/abs/2401.04088"
         }
       }
     ],
     "sources": [
       {
-        "label": "프로젝트 아스트라에서 제미나이 라이브까지",
-        "url": "https://deepmind.google/models/project-astra/"
+        "label": "학력과 연구 이력",
+        "url": "https://fr.wikipedia.org/wiki/Arthur_Mensch"
       },
       {
-        "label": "알파고와 이세돌",
-        "url": "https://deepmind.google/research/breakthroughs/alphago/"
+        "label": "딥마인드 시절",
+        "url": "https://en.wikipedia.org/wiki/Arthur_Mensch"
       },
       {
-        "label": "노벨상 인터뷰",
-        "url": "https://www.nobelprize.org/prizes/chemistry/2024/hassabis/interview/"
+        "label": "나노의 배포 조건",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/LICENSE.md"
       }
     ]
   },
   "appendix": {
-    "title": "사람이 쓴 티를 내려면 오타라도 내야 할까",
-    "byline": "Latent Space · 12월 16일 한국 공개 · 에이전트 평가 도구 하버(Harbor)를 만든 매니페스트 공동창업자 알렉스 쇼와 진행자 스윅스(swyx)의 대화",
-    "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a27bac-5d03-7344-8dac-17249e984ae7/01a27bac-5e91-70a5-bd42-d000ccc2c313.mp3",
+    "title": "버그를 다 없애랬더니 코드까지 지웠다",
+    "byline": "Latent Space · 12월 17일 밤 공개 · 랭체인의 해리슨 체이스와 줄리아 쇼튼스타인이 출연한 〈The State of Agent Engineering〉",
+    "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3",
     "points": [
       {
-        "title": "부정행위를 시켰더니 정직하게 풀었다.",
-        "text": "채점에 허점이 있는지 알아보려고 에이전트에게 편법으로 점수를 따 보라고 했다. 그런데 어떤 에이전트는 문제를 제대로 푼 뒤 마지막에 반칙한 척까지 했단다. 쇼의 팀은 그래서 다른 에이전트에게 풀이 과정을 다시 읽힌다. 답도 맞고 반칙했다는 보고도 올라왔는데, 정작 채점에 구멍이 있었는지는 모르는 일이니까.",
-        "at": 1296,
+        "title": "버그가 0개면 만점일까.",
+        "text": "체이스가 꺼낸 사고실험이다. 에이전트에게 버그를 전부 없애라고 했더니 코드 전체를 지워 버렸다. 버그가 몇 개 남았는지만 세면 만점이다. 오늘 자판기에서 다이아몬드를 팔던 AI가 떠오른다. 이쪽은 정말로 잔액을 불렸다.",
+        "at": 1169,
         "link": {
-          "label": "21:36–22:25",
-          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a27bac-5d03-7344-8dac-17249e984ae7/01a27bac-5e91-70a5-bd42-d000ccc2c313.mp3#t=1296,1345"
+          "label": "19:29–19:49",
+          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3#t=1169,1189"
         }
       },
       {
-        "title": "사람이 썼다는 증거.",
-        "text": "참여자 명단을 훑던 진행자가 한 연구자의 소개 글에서 오타를 발견한다. 다른 건 다 맞는데 하필 ‘강화학습’에서 철자가 틀렸다. 손으로 썼다는 증거를 일부러 남겼나, 둘이 농담을 주고받다 글쓰기 얘기로 샌다. 스윅스가 더 좋아하는 흔적은 따로 있다. 읽다가 고개를 갸웃하는 바로 그 줄에서 필자가 내 질문에 답해 주는 것.",
-        "at": 1538,
+        "title": "메일을 읽고 슬랙을 보낸다.",
+        "text": "쇼튼스타인이 꼽은 작지만 기분 좋은 기능이다. 영업 도우미가 메일함까지 읽다가 당장 답해야 할 사람에게서 연락이 오면 슬랙으로 알려 준다. 메일을 한꺼번에 처리하는 저녁까지 상대를 기다리게 하지 않아도 된다. 본인은 여전히 슬랙 하나만 보면 된다.",
+        "at": 1429,
         "link": {
-          "label": "25:38–28:22",
-          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a27bac-5d03-7344-8dac-17249e984ae7/01a27bac-5e91-70a5-bd42-d000ccc2c313.mp3#t=1538,1702"
+          "label": "23:49–24:34",
+          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3#t=1429,1474"
         }
       },
       {
-        "title": "“별로예요” 다음에 할 말.",
-        "text": "스윅스는 AI가 쓴 초안은 마음에 안 든다고 한마디 하고 돌려보낼 수 있지만 사람에게 원고를 돌려줄 때는 이유를 대야 한다고 했다. 그때 머릿속에만 있던 편집 기준이 드러난다. 처음부터 좋은 글의 조건을 쓰기 막막하다면 두 편을 나란히 놓고 어느 쪽이 왜 나은지 한 줄씩 적어 보라는 얘기다.",
-        "at": 1711,
+        "title": "옆에 사람이 있을 때와 없을 때.",
+        "text": "체이스는 직접 일을 시킬 때는 이것저것 할 줄 아는 도우미 하나가 편하다고 했다. 무슨 도구가 필요할지 본인도 시작할 땐 잘 모른다. 그런데 밤마다 같은 일을 맡겨 두려면 얘기가 달라진다. 아까 옆에서 그때그때 알려 주던 사정을 이제는 도우미가 직접 찾아내거나 기억해야 한다. 그래서 반복 업무엔 전담 도우미가 유리할 수 있다는 게 그의 가설이다.",
+        "at": 2142,
         "link": {
-          "label": "28:31–30:45",
-          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a27bac-5d03-7344-8dac-17249e984ae7/01a27bac-5e91-70a5-bd42-d000ccc2c313.mp3#t=1711,1845"
+          "label": "35:42–36:26",
+          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3#t=2142,2186"
+        }
+      },
+      {
+        "title": "그 기억은 누구 건가.",
+        "text": "쇼튼스타인이 질문을 하나 더 보탰다. 회사 사람 모두가 알아야 할 업무 방식과 나만의 일 처리 습관은 어디서 나눌까. 같은 도우미에게 똑같이 물어도 자신이 물을 때와 체이스가 물을 때 답이 달라야 하는 경우가 있다는 얘기다.",
+        "at": 2249,
+        "link": {
+          "label": "37:29–38:16",
+          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3#t=2249,2296"
         }
       }
     ],
     "sources": [
       {
-        "label": "공식 회차와 목차",
-        "url": "https://latent.space/p/harbor/"
+        "label": "공식 회차와 영상",
+        "url": "https://latent.space/p/langchain-agents/"
       },
       {
-        "label": "진행자의 소개",
-        "url": "https://nitter.ip6arpa.uk/swyx/status/2132969891343090109"
+        "label": "공개 자막 원문 · VTT",
+        "url": "https://rss.beehiiv.com/podcasts/transcriptions/01a28361-39f7-7637-b2f4-a532cd18bd3a.vtt"
       }
     ]
   }
@@ -1386,7 +1498,7 @@ function renderCover() {
     lines.appendChild(el('li', { style: `--i:${i}` }, `<a href="#${iss.id}"><b>${i + 2}</b><span>${iss.short}<small>${iss.category}</small></span></a>`));
   });
 
-  for (const [id,code,title,info] of [['appendix','+','사람이 쓴 티를 내려면','팟캐스트 부록'],['person','P','데미스 허사비스','오늘의 인물']]){
+  for (const [id,code,title,info] of [['appendix','+','버그를 없애랬더니','팟캐스트 부록'],['person','P','아르튀르 멘슈','오늘의 인물']]){
     if (EDITION[id]) lines.appendChild(el('li',{},`<a href="#${id}"><b>${code}</b><span>${title}<small>${info}</small></span></a>`));
   }
   // 워드마크를 화면 폭에 꼭 맞춘다
@@ -1476,37 +1588,29 @@ function media(c){
     <figcaption><b>${c.title}</b>${c.caption}</figcaption>
     <div class="news-src">${linkHTML({label:'영상 바로 보기',url:c.src})}${linkHTML({label:'원문',url:c.url})}</div></figure>`;
 }
-function waitChart(iss){
-  const box=el('section',{class:'block inset'},`
-   <h3 class="block-title">긴 코드를 읽힐 때와 긴 답을 받을 때</h3>
-   <p>아래 세 사람은 각자 자기 컴퓨터에서 읽기와 쓰기 속도를 모두 쟀다. 같은 길이의 요청을 보낸다면 어디서 시간이 더 걸릴까?</p>
-   <div class="switches" role="group" aria-label="입력과 답변 길이 선택">
-     <button type="button">짧은 질문</button><button type="button">코드 검토</button><button type="button">긴 답변</button>
-   </div>
-   <div class="controls">
-    <label>입력 <output id="in-value" for="in"></output>토큰<input id="in" type="range" min="1000" max="128000" step="1000" value="32000"></label>
-    <label>답변 <output id="out-value" for="out"></output>토큰<input id="out" type="range" min="100" max="4000" step="100" value="500"></label>
-   </div>
-   <p class="block-sub">막대 길이는 두 시간을 더한 값이다. 쓰기 속도가 범위로 제시된 경우 가장 빠른 값으로 그렸다. 바꾸기 전후에 눈금은 다시 맞춘다.</p>
-   <div class="timing" aria-live="polite"></div>
-   <p class="block-sub">레딧 이용자가 밝힌 초당 토큰 수로 계산한 예상 시간이다. 입력과 답변 길이를 각각 읽기·쓰기 속도로 나눈 뒤 더했다. 모델을 불러오는 시간과 캐시 효과는 제외했다. 버전과 압축 방식이 달라 그래픽카드 성능 순위로 쓰기 어렵다.</p>`);
-  const input=$('#in',box), output=$('#out',box), presets=[[1000,300],[32000,500],[2000,4000]];
-  const buttons=[...box.querySelectorAll('button')];
-  const fmt=n=>n<60?n.toFixed(1)+'초':Math.floor(Math.round(n)/60)+'분 '+Math.round(n)%60+'초';
-  function update(){
-    const len=+input.value,words=+output.value;
-    $('#in-value',box).textContent=num(len);
-    $('#out-value',box).textContent=num(words);
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(presets[i][0]===len&&presets[i][1]===words)));
-    const rows=iss.rates.map(r=>({...r,a:len/r.read,b:words/r.write[1],c:words/r.write[0]}));
-    const max=Math.max(...rows.map(r=>r.a+r.b));
-    $('.timing',box).innerHTML=rows.map(r=>`<div class="run"><b>${r.label}</b> · ${linkHTML(r.source)}
-      <div class="block-sub">${r.note} · 초당 읽기 ${num(r.read)}, 쓰기 ${[...new Set(r.write)].join('~')}토큰</div>
-      <div class="track" aria-hidden="true"><i style="width:${100*r.a/max}%"></i><i style="width:${100*r.b/max}%"></i></div>
-      <div class="parts"><span>읽기 ${fmt(r.a)}</span><span>쓰기 ${fmt(r.b)}${r.c===r.b?'':'~'+fmt(r.c)}</span><strong>총 ${fmt(r.a+r.b)}${r.c===r.b?'':'~'+fmt(r.a+r.c)}</strong></div></div>`).join('');
+function comparison(iss) {
+  const c=iss.chart, robot=iss.id==='oven';
+  const box=el('section',{class:'block inset','aria-label':c.title},`
+    <h3>${c.title}</h3><p>${c.intro}</p>
+    <div class="switches" role="group" aria-label="${robot?'로봇 과제':'속도 측정 항목'}">
+      ${c.cases.map(([k])=>'<button type="button">'+k+'</button>').join('')}
+    </div>
+    <div class="results" aria-live="polite" aria-atomic="true"></div>
+    <p class="block-sub">${c.note}</p><p class="news-src">${linkHTML(c.source)}</p>`);
+  const buttons=box.querySelectorAll('button');
+  function select(i){
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    const [name,values,caption,counts]=c.cases[i];
+    const error=robot&&i===5;
+    const max=robot?(error?12:100):(i===2?60:900);
+    const unit=robot?(error?'초':'%'):' 토큰/초';
+    const title=robot?(error?'추출 시간 오차 · 짧을수록 정확':'평균 과제 진행률 · 높을수록 우수'):'처리 속도 · 높을수록 빠름';
+    $('.results',box).innerHTML=`<strong>${title}</strong>`+values.map((v,j)=>`
+      <div class="measure"><div><span>${c.names[j]} ${counts?'('+counts[j]+'회)':''}</span><b>${error?v.toFixed(1):v}${unit}</b></div>
+      <div class="meter" aria-hidden="true"><i style="width:${100*v/max}%"></i></div></div>`).join('')+`<p>${caption}</p>`;
   }
-  buttons.forEach((btn,i)=>btn.onclick=()=>{[input.value,output.value]=presets[i];update()});
-  input.oninput=output.oninput=update;update();
+  buttons.forEach((b,i)=>b.onclick=()=>select(i));
+  select(0);
   return box;
 }
 
@@ -1576,7 +1680,7 @@ function renderIssue(iss, idx) {
     </div>`;
   reveal(art.querySelector('.issue-num'));
   reveal(art.querySelector('.issue-kicker'));
-  if (iss.rates) art.appendChild(waitChart(iss));
+  if (iss.chart) art.appendChild(comparison(iss));
   const voiceSources = SOURCES.filter(({ key }) => {
     const voice = iss.voices?.[key];
     return voice?.gist || voice?.debate?.length || voice?.quotes?.length;
@@ -1597,6 +1701,11 @@ function renderIssue(iss, idx) {
   }
 
 
+  if (iss.follow) art.appendChild(el('aside',{class:'block inset'},`
+    <h3>어제 전한 딥시크 순위, 코딩만 따로 보니</h3>
+    <p>어제 인용한 세바스찬 라슈카의 글에 독자들이 물었다. 테스트에 다섯 번 실패하면 똑같은 오류 메시지가 다섯 벌 쌓인다. 앞선 기록을 요약하는 도구를 쓰면 결과가 달라지지 않을까.</p>
+    <p>라슈카가 각자 전용 도구를 쓴 코딩 성적을 다시 꺼내 봤다. 딥시크 V4.1 플래시가 48.99점, 키미 K3.1 프로가 48.64점이었다. 종합 지수에선 키미가 앞섰지만 코딩에선 순서가 뒤집혔다. 도구도 평가 항목도 달라서 요약 기능 하나로 벌어진 차이인지는 알 수 없다.</p>
+    <p class="news-src">${iss.follow.map(linkHTML).join('')}</p>`));
   return art;
 }
 
@@ -1611,8 +1720,8 @@ function renderAppendix() {
   sec.innerHTML = `<h2 class="sec-title" id="appendix-title">팟캐스트 부록</h2>
     <h3 class="block-title">${p.title}</h3>
     <p class="block-sub">${p.byline}</p>
-    <audio controls preload="none" aria-label="Latent Space 알렉스 쇼 인터뷰" src="${p.audio}"></audio><p class="news-src">${linkHTML({label:"원본 오디오 · 56분 35초",url:p.audio})}</p><ol class="appendix-list">${p.points.map(point => `<li><b>${point.title}</b> ${point.text} <button class="jump" type="button" data-at="${point.at}">▶ ${point.link.label}</button></li>`).join('')}</ol>
-    <p class="block-sub">진행자 스윅스는 매니페스트의 초기 투자자다. 공개 음원에서 해당 구간을 받아쓴 뒤 한국어로 요약했다. 시간 버튼을 누르면 그 대목부터 재생된다.</p>
+    <audio controls preload="none" aria-label="Latent Space 랭체인 인터뷰" src="${p.audio}"></audio><p class="news-src">${linkHTML({label:"원본 오디오 · 1시간 19분 50초",url:p.audio})}</p><ol class="appendix-list">${p.points.map(point => `<li><b>${point.title}</b> ${point.text} <button class="jump" type="button" data-at="${point.at}">▶ ${point.link.label}</button></li>`).join('')}</ol>
+    <p class="block-sub">공개 자막과 음원을 대조해 한국어로 요약했다. 시간 버튼을 누르면 그 대목부터 재생된다.</p>
     <p class="news-src">${p.sources.map(linkHTML).join('')}</p><p class="play-msg" role="status"></p>`;
   const player=$('audio',sec);
   sec.querySelectorAll('.jump').forEach(btn=>btn.onclick=async()=>{

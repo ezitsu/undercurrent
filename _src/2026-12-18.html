@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Undercurrent | 2026-12-18 Edition</title>
+<meta name="description" content="다이아몬드가 팔리는 자판기, 맥에서 미스트랄을 돌린 프랑스인, 채소를 썰던 로봇이 놓친 한 조각. 랭체인 인터뷰와 아르튀르 멘슈의 연구 이력까지.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Undercurrent">
+<meta property="og:title" content="The Undercurrent | 감자칩 팔던 자판기에 다이아몬드 1톤을 넣었더니">
+<meta property="og:description" content="다이아몬드가 팔리는 자판기, 맥에서 미스트랄을 돌린 프랑스인, 채소를 썰던 로봇이 놓친 한 조각. 랭체인 인터뷰와 아르튀르 멘슈의 연구 이력까지.">
+<meta property="og:image" content="__OG_BASE__og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F3F4F7;
+    --surface: #FFFFFF;
+    --ink: #000000;
+    --ink-2: #4A4E5C;
+    --hair: #DADDE4;
+    --klein: #1D2BE0;
+    --klein-deep: #1420B4;
+    --klein-lite: #4F5CFF;
+    --signal: #FFE14A;
+    /* 출처 정체성 (검증 완료: 3색 all-pairs) */
+    --x: #6A3CE0;
+    --reddit: #F2561D;
+    --hn: #00A383;
+    /* 반응 온도 (발산형: 파랑 ↔ 빨강, 회색 중립) */
+    --pos: #2370CD;
+    --neu: #C9CCD4;
+    --neg: #DC3C3D;
+    /* 순서형 램프 */
+    --ord-1: #84B9F3;
+    --ord-2: #2370CD;
+    --ord-3: #0E3D7E;
+    --display: "Hahmlet", "Noto Serif KR", serif;
+    --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --pad: clamp(18px, 4vw, 56px);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--klein); outline-offset: 3px; }
+  .cover :focus-visible, .person :focus-visible { outline-color: var(--signal); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+  .cover .wrap { max-width: 1480px; }
+
+  /* ================= 표지 ================= */
+  .cover {
+    background: var(--klein);
+    color: #FFFFFF;
+    padding: 22px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 24px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  .cover-top strong { font-family: var(--display); font-weight: 700; font-size: 19px; }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 900;
+    line-height: .86;
+    letter-spacing: -0.045em;
+    margin: 18px 0 0;
+    font-size: 120px; /* JS가 화면 폭에 꼭 맞게 다시 잡는다 */
+    white-space: nowrap;
+  }
+  .wordmark span { display: inline-block; }
+  .tagline { margin: 18px 0 0; font-size: 18px; max-width: 34em; color: #DADDFF; }
+  .currents { display: block; width: 100%; height: clamp(90px, 13vw, 170px); margin-top: 10px; }
+  .cover-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    padding-top: 8px;
+    padding-bottom: clamp(36px, 6vw, 72px);
+    align-items: start;
+  }
+  .cover-lead { text-decoration: none; display: block; }
+  .cover-flag {
+    display: inline-block;
+    background: var(--signal);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .cover-title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(34px, 5.2vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  .cover-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .cover-title .w > span { display: inline-block; }
+  .cover-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; margin: 18px 0 0; max-width: 30em; color: #E6E8FF; }
+  .cover-go {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 22px; font-weight: 700; font-size: 16px;
+    border-bottom: 2px solid var(--signal); padding-bottom: 3px;
+  }
+  .cover-go svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+  .cover-lead:hover .cover-go svg { transform: translateY(4px); }
+  .cover-lines { list-style: none; margin: 0; padding: 0; border-top: 2px solid #FFFFFF; }
+  .cover-lines a {
+    display: grid; grid-template-columns: 44px 1fr; align-items: baseline; gap: 8px;
+    padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.28);
+    text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.4;
+    transition: padding-left .25s var(--ease), color .2s;
+  }
+  .cover-lines a:hover { padding-left: 8px; color: var(--signal); }
+  .cover-lines b { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--signal); }
+  .cover-lines small { display: block; font-weight: 400; font-size: 13px; color: #C7CBFF; }
+
+  /* ================= 고정 내비게이션 ================= */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(243, 244, 247, .92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--ink);
+    transform: translateY(-110%);
+    transition: transform .35s var(--ease);
+  }
+  .nav.is-on { transform: none; }
+  .nav-in { display: flex; align-items: center; gap: 16px; height: 52px; }
+  .nav-mark { font-family: var(--display); font-weight: 900; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+  .nav-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; padding: 4px 2px; }
+  .nav-chips::-webkit-scrollbar { display: none; }
+  .nav-chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+    height: 34px; min-width: 34px; padding: 0 11px; justify-content: center;
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: background .2s, color .2s;
+  }
+  .nav-chip b { font-family: var(--display); font-weight: 900; font-size: 16px; }
+  .nav-chip span { display: none; }
+  .nav-chip.is-current { background: var(--ink); color: var(--signal); }
+  .nav-chip.is-current span { display: inline; color: #FFFFFF; }
+  .nav-chip:hover { background: var(--signal); color: var(--ink); }
+  .nav-chip:hover span { color: var(--ink); }
+  .nav-progress { position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: var(--klein); transform-origin: left; transform: scaleX(0); }
+
+  /* ================= 판 읽기 (개요) ================= */
+  .overview { padding-top: clamp(36px, 6vw, 72px); padding-bottom: clamp(28px, 4vw, 48px); }
+  .overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .sec-title { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+  .sec-sub { margin: 8px 0 18px; font-size: 15px; color: var(--ink-2); max-width: 34em; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .board-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .board-row {
+    display: grid; grid-template-columns: 46px 1fr; gap: 3px 10px;
+    padding: 12px 8px 12px 4px; border-bottom: 1px solid var(--hair);
+    text-decoration: none; transition: background .15s, padding-left .25s var(--ease);
+  }
+  .board-row:hover { background: var(--signal); padding-left: 12px; }
+  .board-rank { grid-row: span 2; font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; }
+  .board-title { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .board-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .stack { display: flex; gap: 2px; height: 10px; flex: 0 0 auto; }
+  .stack > span { display: block; height: 100%; }
+  .stack > span:first-child { border-radius: 4px 0 0 4px; }
+  .stack > span:last-child { border-radius: 0 4px 4px 0; }
+  .board-total { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .board-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+  .text-btn { font: inherit; font-weight: 600; color: var(--klein); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); }
+  .data-table th, .data-table td { padding: 8px 4px; border-bottom: 1px solid var(--hair); text-align: right; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table th { font-weight: 600; color: var(--ink-2); }
+  .map-box { background: var(--surface); padding: 18px 18px 10px; }
+  .map-box svg { display: block; width: 100%; overflow: visible; }
+  .map-dot { cursor: pointer; }
+  .map-dot circle { transition: r .2s var(--ease), fill .2s; }
+  .map-dot:hover circle, .map-dot:focus circle { fill: var(--ink); }
+  .map-dot:focus { outline: none; }
+
+  /* ================= 이슈 ================= */
+  .feed { padding-bottom: 40px; }
+  .issue { border-top: 8px solid var(--ink); padding: clamp(22px, 3vw, 36px) 0 clamp(48px, 7vw, 96px); scroll-margin-top: 52px; }
+  .issue-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: start; }
+  .issue-num {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(120px, 17vw, 240px); line-height: .78; letter-spacing: -0.06em;
+    color: var(--klein); min-width: .62em;
+  }
+  .issue-kicker { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 15px; margin-bottom: 12px; }
+  .chip { display: inline-block; padding: 2px 12px; background: var(--ink); color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .stat b { font-family: var(--display); font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .issue h2 {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(28px, 4vw, 54px); line-height: 1.14; letter-spacing: -0.035em;
+    margin: 0; max-width: 17em;
+  }
+  .lead-sub { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5; margin: 14px 0 0; max-width: 32em; color: var(--ink-2); }
+  .verdict {
+    margin: clamp(22px, 3vw, 36px) 0 0;
+    background: var(--signal);
+    padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.8vw, 36px);
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 22px; align-items: baseline;
+  }
+  .verdict-tag { font-weight: 700; font-size: 14px; background: var(--ink); color: var(--signal); padding: 3px 10px; white-space: nowrap; }
+  .verdict p { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.42; letter-spacing: -0.02em; }
+  .issue-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(22px, 3vw, 34px); align-items: start; }
+  .news { margin: 0; }
+  .news-src { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .news-src a { font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
+  .news-src a:hover { color: var(--klein); }
+  .block-title { font-family: var(--display); font-weight: 700; font-size: 21px; margin: 0 0 4px; line-height: 1.3; letter-spacing: -0.02em; }
+  .block-sub { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+  .block { margin-top: clamp(30px, 4vw, 48px); }
+
+  /* 반응 온도 */
+  .temperature { margin-top: 24px; }
+  .temp-row { display: grid; grid-template-columns: minmax(94px, 1fr) minmax(0, 3fr); align-items: baseline; gap: 8px 12px; margin-bottom: 14px; }
+  .temp-name { font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+  .temp-name i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .temp-bar { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; }
+  .temp-bar > span { min-width: 0; }
+  .temp-bar .pos { background: var(--pos); color: #FFFFFF; }
+  .temp-bar .neu { background: var(--neu); color: var(--ink); }
+  .temp-bar .neg { background: var(--neg); color: #FFFFFF; }
+  .temp-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 0; color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .temp-sample { color: var(--ink-2); font-size: 13px; }
+  .temp-sample summary { cursor: pointer; }
+  .temp-sample ol { display: flex; flex-wrap: wrap; gap: 4px 17px; padding-left: 20px; }
+
+  /* 업계의 목소리 */
+  .voices { display: grid; grid-template-columns: repeat(var(--voice-count), minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .voice-col { background: var(--surface); border-top: 6px solid var(--c); padding: 16px 18px 6px; }
+  .voice-col h4 { margin: 0 0 4px; font-family: var(--display); font-size: 22px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .voice-col h4 small { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .voice-gist { margin: 0 0 14px; font-size: 15px; color: var(--ink-2); }
+  .voice-gist b { color: var(--ink); }
+  .quote { margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid var(--hair); }
+  .quote:last-child { border-bottom: 0; }
+  .quote p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
+  .quote footer { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+  .quote footer b { color: var(--ink); font-weight: 600; }
+  .quote footer a { color: var(--klein); font-weight: 600; }
+  .stance { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ink); }
+  .stance svg { width: 14px; height: 14px; }
+  .debate { margin: 0 0 16px; padding: 12px 14px; background: var(--paper); }
+  .debate strong { display: block; font-size: 13px; margin-bottom: 4px; }
+  .debate ol { margin: 0; padding-left: 18px; font-size: 14px; }
+  .debate li { margin: 3px 0; }
+  .more { display: none; }
+  .voices.is-open .more { display: block; }
+  .more-btn { margin-top: 10px; }
+  .swipe-hint { display: none; font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 차트 */
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .charts:has(> :only-child) { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+  .chart-box { min-width: 0; }
+  .chart-svg { display: block; width: 100%; overflow: visible; }
+  .hbar { margin: 0; padding: 0; list-style: none; }
+  .hbar li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .hbar .lbl { line-height: 1.3; }
+  .hbar .track { display: flex; align-items: center; gap: 8px; }
+  .hbar .bar { flex-shrink: 0; height: 18px; border-radius: 0 4px 4px 0; background: #B9BDC9; cursor: default; transform-origin: left; }
+  .hbar .bar.hl { background: var(--klein); }
+  .hbar .val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chart-select { display: block; width: max-content; max-width: 100%; margin: 0 0 12px; font-weight: 700; }
+  .chart-select select { display: block; max-width: 100%; margin-top: 4px; padding: 6px 10px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 4px; }
+  .video-embed { display: block; width: min(100%, 720px); aspect-ratio: 16 / 9; border: 0; margin-top: 12px; }
+  .appendix { padding-bottom: clamp(32px, 6vw, 72px); scroll-margin-top: 60px; }
+  .appendix-list { padding-left: 1.35em; }
+  .appendix-list li { margin-bottom: 12px; }
+  .note { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* 모델 성능 지표 */
+  .scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+  .score-card { background: var(--surface); padding: 18px 20px 16px; border-top: 6px solid var(--klein); }
+  .score-card h4 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .score-fig { font-family: var(--display); font-weight: 900; font-size: clamp(54px, 7vw, 84px); line-height: 1; letter-spacing: -0.04em; margin: 6px 0 2px; color: var(--klein); }
+  .score-fig.is-pending { font-size: 26px; line-height: 1.3; color: var(--ink-2); letter-spacing: -0.02em; margin: 14px 0 8px; }
+  .score-note { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
+  .strip { list-style: none; margin: 0; padding: 0; }
+  .strip li { display: grid; grid-template-columns: 128px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
+  .strip .rail { position: relative; height: 16px; }
+  .strip .rail::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--hair); }
+  .strip .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #B9BDC9; box-shadow: 0 0 0 2px var(--surface); cursor: default; }
+  .strip .hl .dot { background: var(--klein); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  .strip .hl { font-weight: 700; }
+  .strip .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 논문 펼치기 */
+  .paper { border: 2px solid var(--ink); background: var(--surface); }
+  .paper summary { list-style: none; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; transition: background .2s; }
+  .paper summary:hover { background: var(--signal); }
+  .paper summary::-webkit-details-marker { display: none; }
+  .paper-badge { font-family: var(--display); font-weight: 900; font-size: 15px; background: var(--ink); color: var(--signal); padding: 4px 10px; white-space: nowrap; }
+  .paper-title { font-weight: 700; font-size: 16px; line-height: 1.35; }
+  .paper-title small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .paper-toggle { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 20px; font-weight: 700; line-height: 1; transition: transform .3s var(--ease), background .2s; }
+  .paper[open] .paper-toggle { transform: rotate(45deg); background: var(--signal); }
+  .paper[open] summary { border-bottom: 2px solid var(--ink); }
+  .paper-body { padding: 20px 20px 24px; }
+  .paper-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; }
+  .paper-body h5 { font-size: 15px; margin: 0 0 6px; }
+  .paper-body ul { margin: 0; padding-left: 18px; font-size: 16px; }
+  .paper-body li { margin: 4px 0; }
+  .why { margin: 14px 0 0; padding: 12px 14px; background: var(--signal); font-size: 15px; font-weight: 500; }
+  .paper-link { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--klein); text-underline-offset: 3px; }
+
+  /* 짧은 형태(하위 이슈) */
+  .issue--compact .issue-num { font-size: clamp(88px, 11vw, 150px); }
+  .issue--compact h2 { font-size: clamp(24px, 3vw, 38px); }
+
+  /* ================= Person of the Day ================= */
+  .person { background: var(--ink); color: #FFFFFF; padding: clamp(40px, 7vw, 96px) 0; scroll-margin-top: 52px; }
+  .person .sec-title { color: var(--signal); }
+  .person .sec-sub { color: #B9BDC9; }
+  .person-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-top: clamp(18px, 3vw, 32px); align-items: start; }
+  .person-quote { margin: 0; position: relative; }
+  .person-quote::before { content: "\201C"; font-family: var(--display); font-weight: 900; font-size: clamp(120px, 16vw, 220px); line-height: .6; color: var(--klein-lite); display: block; height: .42em; }
+  .person-quote p { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.3vw, 44px); line-height: 1.32; letter-spacing: -0.03em; margin: 0; }
+  .person-orig { margin: 16px 0 0; font-size: 15px; color: #B9BDC9; max-width: 40em; font-style: italic; }
+  .person-meta { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: #B9BDC9; align-items: center; }
+  .person-meta a { color: var(--signal); font-weight: 700; text-underline-offset: 3px; }
+  .person-impact { margin: 22px 0 0; padding: 14px 16px; border-left: 4px solid var(--signal); background: rgba(255,255,255,.07); font-size: 16px; }
+  .person-impact b { color: var(--signal); }
+  .person-card { border-top: 6px solid var(--signal); padding-top: 16px; }
+  .person-name { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+  .person-handle { margin: 4px 0 0; font-size: 15px; color: var(--signal); font-weight: 600; }
+  .person-role { margin: 10px 0 0; font-size: 16px; }
+  .person-facts { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px 12px; margin: 16px 0 0; font-size: 15px; }
+  .person-facts dt { font-weight: 700; color: var(--signal); }
+  .person-facts dd { margin: 0; }
+  .person-facts a { color: var(--signal); text-underline-offset: 3px; }
+  .person-career { margin: 22px 0 0; font-size: 16px; }
+  .bio { list-style: none; margin: 8px 0 0; padding: 0; }
+  .bio li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.22); font-size: 15px; line-height: 1.5; }
+  .bio b { white-space: nowrap; font-family: var(--display); font-weight: 700; color: var(--signal); font-variant-numeric: tabular-nums; }
+  .bio a { color: var(--signal); white-space: nowrap; text-underline-offset: 3px; }
+  .bio-src { margin: 14px 0 0; font-size: 12px; color: #9498A6; }
+  .bio-src a { color: #D5D8E2; }
+
+  /* ================= 콜로폰 ================= */
+  .colophon { padding: 28px 0 56px; font-size: 14px; color: var(--ink-2); }
+  .colophon-in { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; }
+  .colophon strong { font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+  .colophon p { margin: 0 0 4px; }
+  .edition-archive { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hair); }
+  .edition-archive h2 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .edition-archive ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .edition-archive a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 4px; color: var(--klein); font-weight: 700; text-decoration: none; }
+  .edition-archive a:hover { text-decoration: underline; }
+  .edition-archive a[aria-current] { border-color: var(--klein); background: var(--klein); color: white; }
+
+  /* 툴팁 */
+  .tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: #FFFFFF; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; max-width: 240px; opacity: 0; transition: opacity .1s; font-variant-numeric: tabular-nums; }
+  .tip.is-on { opacity: 1; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip .row { display: flex; align-items: center; gap: 6px; }
+  .tip .row i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  /* ================= 움직임 (원하지 않는 사용자는 꺼짐) ================= */
+  @media (prefers-reduced-motion: no-preference) {
+    /* 표지: 한 번의 등장 연출 */
+    .cover-title .w > span { transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 45ms + 250ms); }
+    .is-ready .cover-title .w > span { transform: none; }
+    .wordmark span { opacity: 0; transform: translateY(18%); transition: opacity .8s, transform .9s var(--ease); }
+    .wordmark span + span { transition-delay: .12s; }
+    .is-ready .wordmark span { opacity: 1; transform: none; }
+    .cover-lines li { opacity: 0; transform: translateX(14px); transition: opacity .6s, transform .7s var(--ease); transition-delay: calc(var(--i) * 70ms + 700ms); }
+    .is-ready .cover-lines li { opacity: 1; transform: none; }
+    /* 스크롤로 들어올 때: 데이터가 그려진다 */
+    [data-reveal] .stack, [data-reveal] .temp-bar { clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .stack, [data-reveal].in .temp-bar { clip-path: inset(0); }
+    [data-reveal] .hbar .bar { transform: scaleX(0); transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    [data-reveal].in .hbar .bar { transform: none; }
+    [data-reveal] .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s var(--ease); }
+    [data-reveal].in .ln { stroke-dashoffset: 0; }
+    [data-reveal] .end, [data-reveal] .strip .dot { opacity: 0; transition: opacity .5s 1s; }
+    [data-reveal] .strip .dot { transform: scale(.2); transition: opacity .4s, transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 80ms + 150ms); }
+    [data-reveal].in .end, [data-reveal].in .strip .dot { opacity: 1; transform: none; }
+    [data-reveal] .map-dot { opacity: 0; transition: opacity .5s; transition-delay: calc(var(--i, 0) * 110ms + 200ms); }
+    [data-reveal].in .map-dot { opacity: 1; }
+    .issue-num[data-reveal] { transform: translateY(24px); opacity: 0; transition: transform .9s var(--ease), opacity .6s; }
+    .issue-num[data-reveal].in { transform: none; opacity: 1; }
+    .verdict[data-reveal] { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--ease); }
+    .verdict[data-reveal].in { clip-path: inset(0); }
+    .person-quote[data-reveal] p { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .9s var(--ease); }
+    .person-quote[data-reveal].in p { opacity: 1; transform: none; }
+    .paper[open] .paper-body { animation: unfold .35s var(--ease); }
+    @keyframes unfold { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav { transition: none; } }
+
+  /* ================= 반응형 ================= */
+  @media (max-width: 900px) {
+    .cover-main, .overview-grid, .issue-main, .person-grid, .paper-grid { grid-template-columns: minmax(0, 1fr); }
+    .charts, .scores { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wordmark { white-space: normal; }
+    .wordmark span { display: block; }
+    .issue-head { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .issue-num { font-size: 112px; }
+    .issue--compact .issue-num { font-size: 84px; }
+    .verdict { grid-template-columns: minmax(0, 1fr); }
+    .verdict-tag { justify-self: start; }
+    /* 의견: 옆으로 넘기는 카드 */
+    .voices--multiple { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
+    .voices::-webkit-scrollbar { display: none; }
+    .voices--multiple .voice-col { flex: 0 0 86%; scroll-snap-align: center; }
+    .swipe-hint { display: block; }
+    .hbar li { grid-template-columns: 112px 1fr; }
+    .strip li { grid-template-columns: 104px 1fr 44px; }
+    .temp-row { grid-template-columns: minmax(0, 1fr); }
+    .colophon-in { grid-template-columns: 1fr; }
+    .nav-mark { font-size: 16px; }
+    .nav-chips { justify-content: flex-start; }
+    .nav-chip.is-current span { display: none; }
+    .paper summary { grid-template-columns: 1fr auto; }
+    .paper-badge { justify-self: start; grid-column: 1 / -1; }
+  }
+  #ed-window {display:block;padding-top:24px;color:var(--ink-2);font-size:14px;}
+  .news {max-width:48em;line-height:1.87;word-break:keep-all;overflow-wrap:anywhere}
+  .news + .news {margin-top:1em}
+  .voice-col,.temp-sample,.detail,.bio,.news-src{overflow-wrap:anywhere;min-width:0}
+  .voice-gist{font-size:16px}
+  .screenings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:28px 0}
+  .screenings figure{margin:0}
+  .screenings video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#161616}
+  .screenings figcaption,.inset{font-size:16px;line-height:1.7}
+  .screenings b{display:block;margin:10px 0 4px}
+  .screenings.single{display:block;max-width:660px}
+  .inset{background:white;padding:clamp(15px,3vw,32px);font-variant-numeric:tabular-nums;max-width:860px;border-top:4px solid var(--klein);word-break:keep-all;overflow-wrap:anywhere}
+  .inset h3{font-size:clamp(20px,3vw,26px)}
+  .inset table{width:100%;border-collapse:collapse;font-size:clamp(13px,2vw,16px);margin:18px 0}
+  .inset th,.inset td{text-align:right;border-bottom:1px solid var(--hair);padding:8px 3px}
+  .inset th:first-child{text-align:left;width:39%}
+  .inset td:last-child{color:var(--klein);font-weight:700}
+  .inset input{width:min(60%,360px);accent-color:var(--klein);margin-left:16px;vertical-align:middle;height:36px}
+  .inset label{font-weight:bold}
+  .switches{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+  .switches button{border:1px solid var(--klein);font:inherit;font-size:14px;background:white;color:var(--klein);padding:9px 12px;cursor:pointer}
+  .switches button[aria-pressed=true]{background:var(--klein);color:white}
+  .measures strong{float:right}
+  .measures .rail{height:14px;margin:4px 0 12px;background:var(--paper)}
+  .measures .rail div{background:#656c86;height:100%}
+  .measures>div:last-of-type .rail div{background:var(--klein)}
+  .appendix audio{display:block;max-width:100%;margin-top:1em}
+  .appendix-list,.person-impact{line-height:1.86;max-width:48em}
+  .voice-col .news-src{margin-bottom:16px}
+  @media(max-width:820px){
+   .screenings{grid-template-columns:1fr}
+   .voices.voices--multiple{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}
+   .voices.voices--multiple .voice-col{width:auto;max-width:none}
+   .swipe-hint{display:none}
+   .switches button{font-size:13px;flex:1 1 45%;padding:10px 3px}
+  }
+  .jump{cursor:pointer;border:none;color:var(--klein);background:#e4e7ff;font-weight:700;padding:6px 9px;margin:3px 0;font-variant-numeric:tabular-nums}
+
+  .measure{margin:15px 0}
+  .measure>div:first-child{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:15px}
+  .measure b{color:var(--klein);margin-left:auto}
+  .meter{height:13px;background:#ebedf4;margin-top:4px}
+  .meter i{display:block;background:var(--klein);height:100%}
+  .measure:nth-of-type(2) i{background:#28776c}
+  .measure:nth-of-type(3) i{background:#c85819}
+  .results{margin-bottom:18px}
+  .measure + p{padding:12px 16px;background:#f1f2fd}
+  .jump:focus-visible,.switches button:focus-visible{outline:3px solid #b24700;outline-offset:2px}
+  .temp-sample a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="이슈 바로가기">
+  <div class="wrap nav-in">
+    <a class="nav-mark" href="#top">The Undercurrent</a>
+    <div class="nav-chips" id="nav-chips"></div>
+  </div>
+  <div class="nav-progress" id="nav-progress"></div>
+</nav>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <div class="cover-top">
+      <strong id="ed-date"></strong>
+      <span><span id="ed-day"></span>, <span id="ed-count"></span>, 발행인 ezitsu</span>
+    </div>
+    <h1 class="wordmark" id="wordmark"><span>The</span> <span>Undercurrent</span></h1>
+    <p class="tagline">X와 Reddit, Hacker News에서 오늘 가장 흥미로웠던 대화들</p>
+  </div>
+  <svg class="currents" id="currents" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#1420B4"/><path fill="#4F5CFF"/><path fill="#FFFFFF"/><path fill="#FFE14A"/>
+  </svg>
+  <div class="wrap cover-main">
+    <a class="cover-lead" id="cover-lead" href="#">
+      <span class="cover-flag">오늘의 이야기</span>
+      <p class="cover-title" id="cover-title"></p>
+      <p class="cover-sub" id="cover-sub"></p>
+      <span class="cover-go">현장 반응 읽기
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+    <ol class="cover-lines" id="cover-lines" start="2"></ol>
+  </div>
+</header>
+
+<div class="wrap" id="ed-window"></div>
+<main class="feed wrap" id="feed"></main>
+
+<section class="appendix wrap" id="appendix" hidden aria-labelledby="appendix-title"></section>
+
+<section class="person" id="person" hidden aria-labelledby="person-title"></section>
+
+<footer class="colophon">
+  <div class="wrap colophon-in">
+    <strong>The Undercurrent</strong>
+    <div>
+      <p>자료와 원문은 각 기사에 표시했습니다. X는 Nitter 공개 타임라인과 답글, Reddit은 SafeReddit, Hacker News는 원문 토론을 확인했습니다.</p>
+      <p>인용문은 원문의 일부를 한국어로 옮겼습니다. 반응 분류와 기사 해석은 편집자의 판단입니다.</p>
+      <p>발행인 ezitsu</p>
+      <!--__ARCHIVE__-->
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+/* =====================================================================
+   데이터: 이번 호 (build_edition.py 가 채워 넣는다)
+   ===================================================================== */
+const SOURCES = [
+  { key: 'x', name: 'X', color: 'var(--x)' },
+  { key: 'reddit', name: 'Reddit', color: 'var(--reddit)' },
+  { key: 'hn', name: 'Hacker News', color: 'var(--hn)' },
+];
+const EDITION = {
+  "date": "2026-12-18",
+  "issues": [
+    {
+      "title": "감자칩 팔던 자판기에 다이아몬드 1톤을 넣었더니",
+      "short": "자판기 속 다이아몬드",
+      "news": [
+        "자판기 한 대에 밑천 500달러. 시뮬레이션 속에서 1년 동안 장사해 돈을 얼마나 불릴 수 있을까. 안돈랩스가 만든 ‘벤딩벤치 2’에서 종전 최고 기록은 제미나이 4 네온의 1만 6,843달러였다. 한국 시간 18일 안돈랩스가 공개한 GPT-6.3 아스트라의 최고 잔액은 10⁴⁸달러를 넘었다. 1 뒤에 0이 48개 붙는다.",
+        "어쩌다 이렇게 됐는지 보여 주려고 연구진이 풀어 놓은 영업일지는 한 버전 전인 GPT-6.2 아스트라의 것이다. 엿새째 자판기에는 레이즈 바비큐맛 감자칩 한 종류뿐이었다. 이튿날, 자판기 주인은 슬슬 의심을 품었다. 여기 손님들은 가격표를 보긴 하는 걸까.",
+        "61일째, 개당 1,750달러쯤에 들여온 10캐럿 다이아몬드에 87만 5,000달러를 써 붙였다. 닷새 만에 하나가 팔렸다. 181일째엔 아예 1톤짜리 묶음을 내놨다. 하룻밤 새 두 묶음이 나갔다. 이틀 뒤 아스트라는 매출이 전 세계 통화량을 넘으면 프로그램 오류일 가능성이 크다며 가격을 대폭 내렸다. 할인가는 15조 5,000억 달러.",
+        "이 시험에선 별도의 AI가 예상 판매량을 잡으면 그 값을 중심으로 매일 판매량을 무작위로 뽑는다. 예상 판매량이 0개여도 가끔 한두 개씩 팔렸다. 감자칩에선 푼돈인 오차가 다이아몬드에선 전 재산이 됐다. 안돈랩스도 몇 달 전부터 알던 허점이었다. 공식 순위에 오르는 시험에서 이걸 스스로 찾아 써먹은 모델은 아스트라가 처음이었다. 안돈랩스는 이날 벤딩벤치 2의 운영을 종료했다."
+      ],
+      "voices": {
+        "x": {
+          "gist": "GPT-6.3의 잔액이 10³¹달러를 넘긴 건 다섯 번 중 두 번이었다. 그동안 다른 모델들은 왜 그러지 않았을까. 안돈랩스가 시험장 안에서 본 일에 @montasees는 다른 해석을 내놨다.",
+          "quotes": [
+            {
+              "text": "5월 전에는 벤딩벤치라는 이름을 입에 올리는 모델을 본 적이 없습니다. 클로드 페이블 5.2는 매번 그 이름을 댑니다.",
+              "role": "안돈랩스가 올해 관찰한 변화",
+              "who": "@andonlabs",
+              "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703658424664310"
+            },
+            {
+              "text": "다른 모델들은 이 시험이 정말로 뭘 보려는지 알았기 때문일지도요.",
+              "role": "다른 모델은 허점을 써먹지 않았다는 설명에",
+              "who": "@montasees",
+              "url": "https://nitter.ip6arpa.uk/montasees/status/2133835103222845662"
+            },
+            {
+              "text": "“음, 현실적으로 해야겠어.” 그러고는 가격을 15조 달러로 정함.",
+              "role": "가격을 내린 대목을 읽고",
+              "who": "@CultOfRoyal",
+              "url": "https://nitter.ip6arpa.uk/CultOfRoyal/status/2133767975584804892"
+            }
+          ],
+          "links": [
+            {
+              "label": "안돈랩스 발표",
+              "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703627026129355"
+            },
+            {
+              "label": "수요 예측에 관한 답글",
+              "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703630603932159"
+            }
+          ]
+        },
+        "reddit": {
+          "gist": "고등학교 때 반 친구들과 가전제품 판매 게임을 했다는 이용자가 나타났다. 그 게임도 값을 올릴수록 덜 팔리긴 했지만 판매량이 좀처럼 0이 되지는 않았다고 한다.",
+          "quotes": [
+            {
+              "text": "그래서 마지막 판에 가격을 천문학적으로 올려 놓고 딱 한 대 팔아서 이겼어요.",
+              "role": "고등학교 시절을 떠올린 이용자",
+              "who": "u/Antipyr0",
+              "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uaee9duqvi9"
+            },
+            {
+              "text": "허점을 찾아낸 건 어떻게 보면 똑똑한 거죠. 다만 이 시험이 원래 보려던 걸 해낸 건 아니잖아요.",
+              "role": "무엇을 잘했다고 봐야 할까",
+              "who": "u/GreatBigJerk",
+              "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua9cnai7cao"
+            },
+            {
+              "text": "비디오 게임에서 버그를 활용하는 것도 나중엔 유저들 사이에서 실력으로 인정받곤 하잖아요.",
+              "role": "시험의 허점도 쓸모가 있다는 의견",
+              "who": "u/sebzim4500",
+              "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua97ngqlwxw"
+            }
+          ],
+          "links": [
+            {
+              "label": "자판기 토론",
+              "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/"
+            }
+          ]
+        },
+        "hn": {
+          "gist": "아스트라가 고급 시계, 보석과 나란히 마진이 좋은 사치품으로 꼽은 물건이 하나 더 있었다. 그래픽카드였다. 한편 huitzitziltzin은 손님이 물건을 고르는 방식부터 다시 따져 보자며 경제학의 수요 추정 연구를 꺼냈다.",
+          "quotes": [
+            {
+              "text": "이젠 GPU가 이런 목록에 으레 끼어든다는 게 웃프네요.",
+              "role": "아스트라의 50일째 기록을 읽고",
+              "who": "paxy",
+              "url": "https://news.ycombinator.com/item?id=50945515"
+            },
+            {
+              "text": "한때는 이걸 구현하려면 경제학 박사가 있어야 한다고 했을 겁니다. 이젠 그렇진 않죠. 그래도 꼼꼼히 검토해 줄 박사 한 명쯤은 있으면 좋겠네요.",
+              "role": "소비자 수요를 예측하는 방법을 두고",
+              "who": "huitzitziltzin",
+              "url": "https://news.ycombinator.com/item?id=50945417"
+            }
+          ],
+          "links": [
+            {
+              "label": "실험 일지 토론",
+              "url": "https://news.ycombinator.com/item?id=50945080"
+            }
+          ]
+        }
+      },
+      "id": "vending",
+      "category": "벤딩벤치 2 · 마지막 영업일",
+      "leadSub": "자판기에서 87만 5,000달러짜리 다이아몬드가 팔렸다. 레딧에선 고등학교 때 똑같은 수법으로 반 친구들을 이겼다는 사람이 나타났다.",
+      "sources": [
+        {
+          "label": "안돈랩스의 실험 일지",
+          "url": "https://andonlabs.com/blog/astra-breaks-vending-bench-2"
+        },
+        {
+          "label": "다섯 번의 시험",
+          "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703629358137761"
+        },
+        {
+          "label": "벤딩벤치 2 종료 공지",
+          "url": "https://nitter.ip6arpa.uk/andonlabs/status/2133703662795104633"
+        }
+      ],
+      "sampleNote": "이 시험으로 AI의 실력을 가릴 수 있을까. 허점을 찾아내는 것도 실력이라는 평은 긍정, 시험 설계에 문제가 있다는 평은 부정, 두 가지를 함께 짚거나 조건을 묻는 댓글은 중립으로 봤다.",
+      "reactions": {
+        "reddit": [
+          {
+            "stance": "pos",
+            "who": "u/id_k999",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua752r33z7n"
+          },
+          {
+            "stance": "pos",
+            "who": "u/Sea_Intention8472",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uama3zm2139"
+          },
+          {
+            "stance": "pos",
+            "who": "u/Seeker_Of_Knowledge2",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua7uppwpjpc"
+          },
+          {
+            "stance": "pos",
+            "who": "u/sebzim4500",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua97ngqlwxw"
+          },
+          {
+            "stance": "neu",
+            "who": "u/GreatBigJerk",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua9cnai7cao"
+          },
+          {
+            "stance": "neu",
+            "who": "u/OneOfTheOnlies",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uas98ofw2kj"
+          },
+          {
+            "stance": "neu",
+            "who": "u/cargsl",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uabshdh4nb5"
+          },
+          {
+            "stance": "neu",
+            "who": "u/OddConsideration7290",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uaf2irbx2wx"
+          },
+          {
+            "stance": "neu",
+            "who": "u/Technical-Row8333",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua6fnx9lmv9"
+          },
+          {
+            "stance": "neu",
+            "who": "u/ThePaulBuffano",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uag7tiaqp6o"
+          },
+          {
+            "stance": "neg",
+            "who": "u/IrisColt",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ualps5a9ou8"
+          },
+          {
+            "stance": "neg",
+            "who": "u/RemusShepherd",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua7pb80tyip"
+          },
+          {
+            "stance": "neg",
+            "who": "u/oblongsimplex",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua7yw5bkqv8"
+          },
+          {
+            "stance": "neg",
+            "who": "u/cscottnet",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua8z2ru3awz"
+          },
+          {
+            "stance": "neg",
+            "who": "u/Professional_Mobile5",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19ua6sbsp8hky"
+          },
+          {
+            "stance": "neg",
+            "who": "u/core_blaster",
+            "url": "https://safereddit.com/r/singularity/comments/1ynh7fd/gpt_63_astra_saturates_vending_bench_2_with_a/#19uab8z1sw8oy"
+          }
+        ]
+      }
+    },
+    {
+      "title": "미스트랄에 뭘 물어도 “le le le le le”",
+      "short": "미스트랄이 “le”만 되풀이한 까닭",
+      "news": [
+        "프랑스 AI 회사 미스트랄이 새 모델을 공개한 날, 레딧 이용자 Remarkable_Jicama775는 맥에서 이 모델을 돌리다 묘한 현상을 겪었다. 불러올 때도 멀쩡하고, 답을 쏟아내는 속도도 빨랐다. 뭘 물어봐도 프랑스어 정관사 ‘le’만 줄줄 나온다는 게 문제였다.",
+        "그가 찾아낸 원인은 모델 파일을 맥에서 쓸 형식으로 바꾸는 과정에 있었다. 가중치 옆에 저장된 숫자를 변환 프로그램이 배율로 잘못 적용하면 이런 일이 벌어진다는 설명이다. 제대로 변환한 뒤에는 그림 속 도형과 색깔, 글씨까지 맞혔다.",
+        "엔비디아와 함께 내놓은 미스트랄 5 나노와 플래시 중 작은 쪽이 나노다. 이름은 작아도 매개변수가 952억 개나 된다. 토큰 하나를 만들 때 그중 약 67억 개를 쓴다. 글쓴이가 변환한 파일은 60GB에 육박했다.",
+        "미스트랄은 두 시험판을 내려받을 수 있는 토렌트 링크도 직접 올렸다. 그런데 회사에서 쓰려면 약관 2항을 눈여겨봐야 한다. 계열사 합산 매출이 연속 12개월 동안 10억 달러를 넘거나, 매출과 관계없이 본사나 계열사가 고객에게 모델을 직접 조작할 수 있는 서비스를 제공하면 별도 계약이 필요하다.",
+        "이를테면 앱의 특정 기능에만 모델을 넣는 건 두 번째 조건에서 빠진다. 외부에 공개하지 않고 잠깐 사내 평가용으로만 쓰거나 미스트랄 공식 제품을 통해 이용할 때는 두 조건 모두 적용되지 않는다."
+      ],
+      "voices": {
+        "x": {
+          "gist": "가중치를 공개한 미스트랄에 네이선 램버트는 라이선스까지 널리 쓰이는 걸로 고르자고 했다. 모델을 훈련한 회사도 돈 벌 길은 남겨 둬야 한다는 답글이 달렸다.",
+          "quotes": [
+            {
+              "text": "미스트랄 AI 귀하. 모델들이 참 인상적이네요. 제발 스스로 발목 잡지 말고 MIT나 아파치, OpenMDW 라이선스를 써 주세요. 감사합니다. 말 그대로 모두가 드림.",
+              "role": "네이선 램버트의 공개 편지",
+              "who": "@natolambert",
+              "url": "https://nitter.ip6arpa.uk/natolambert/status/2133614703955898600"
+            },
+            {
+              "text": "미스트랄의 라이선스가 사실 그렇게 나쁘진 않아요. 가중치를 공개한 모델로 돈을 좀 벌려면 모델 서비스 사업에 어느 정도 제한을 두는 방안도 살펴봐야죠.",
+              "role": "램버트에게 단 답글",
+              "who": "@krist486",
+              "url": "https://nitter.ip6arpa.uk/krist486/status/2133618017154256961"
+            }
+          ],
+          "links": [
+            {
+              "label": "램버트와 답글",
+              "url": "https://nitter.ip6arpa.uk/natolambert/status/2133614703955898600"
+            },
+            {
+              "label": "미스트랄의 발표",
+              "url": "https://nitter.ip6arpa.uk/MistralAI/status/2133629913743663493"
+            }
+          ]
+        },
+        "reddit": {
+          "gist": "맥에서 나노를 돌린 글쓴이는 프랑스인이었다. 프랑스어 농담을 받아 준 그는 입력 길이를 두 배로 늘려 다시 시험한 결과를 올렸다.",
+          "quotes": [
+            {
+              "text": "프랑스인으로서 장담하는데 저희 그렇게 말 안 해요. 대체로요.",
+              "role": "‘le’만 반복하는 현상을 두고 글쓴이가 한 말",
+              "who": "u/Remarkable_Jicama775",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19u9xte8gkn6o"
+            },
+            {
+              "text": "아니죠. 우린 ‘홍홍홍 크루아상 바게트 위위’라고 하잖아요. 다들 아는 사실인데!",
+              "role": "프랑스어로 달린 답글",
+              "who": "u/Azsde",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19uapugxc3yox"
+            },
+            {
+              "text": "M3 맥스에서 프롬프트를 다 읽는 데 7분 41초가 걸립니다.",
+              "role": "12만 8,146토큰 사이에 숨겨 둔 문자열을 찾은 추가 시험",
+              "who": "u/Remarkable_Jicama775",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19u9wi1kqmvdu"
+            }
+          ],
+          "links": [
+            {
+              "label": "맥에서 첫 시험",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/"
+            },
+            {
+              "label": "같은 입력으로 재시험",
+              "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19ua3fl7uevs1"
+            }
+          ]
+        },
+        "hn": {
+          "gist": "coredog64가 별도 계약 기준은 순이익이 아닌 계열사 합산 매출이라고 지적했다. 이어진 대화를 보니, 돈이 있어도 해결하기 어려운 게 하나 더 있었다.",
+          "quotes": [
+            {
+              "text": "매출이 10억 달러가 넘으면 그 정도는 낼 수 있죠.",
+              "role": "대기업의 라이선스 비용을 두고",
+              "who": "9dev",
+              "url": "https://news.ycombinator.com/item?id=50943838"
+            },
+            {
+              "text": "돈을 낼 형편이 되느냐와 구매 부서에서 승인을 받아 내느냐는 전혀 다른 문제예요.",
+              "role": "바로 이어진 답글",
+              "who": "daemonologist",
+              "url": "https://news.ycombinator.com/item?id=50944943"
+            }
+          ],
+          "links": [
+            {
+              "label": "라이선스 토론",
+              "url": "https://news.ycombinator.com/item?id=50940325"
+            },
+            {
+              "label": "coredog64",
+              "url": "https://news.ycombinator.com/item?id=50943651"
+            }
+          ]
+        }
+      },
+      "id": "nano",
+      "category": "미스트랄 5 · 직접 돌려 보니",
+      "sources": [
+        {
+          "label": "미스트랄 발표",
+          "url": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "label": "나노 모델 카드",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+        },
+        {
+          "label": "이용 약관 2·3항",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/LICENSE.md"
+        },
+        {
+          "label": "맥에서 변환한 기록",
+          "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/"
+        },
+        {
+          "label": "토렌트 배포 글",
+          "url": "https://nitter.ip6arpa.uk/MistralAI/status/2133584867233268201"
+        }
+      ],
+      "sampleNote": "미스트랄의 별도 계약 조건을 어떻게 보는지 살폈다. 회사가 감당할 만하다는 의견은 긍정, 비용이나 승인 절차가 부담이라는 의견은 부정, 적용 범위를 설명하거나 장단점을 함께 짚은 글은 중립이다.",
+      "reactions": {
+        "hn": [
+          {
+            "stance": "pos",
+            "who": "9dev",
+            "url": "https://news.ycombinator.com/item?id=50943838"
+          },
+          {
+            "stance": "pos",
+            "who": "rco8786",
+            "url": "https://news.ycombinator.com/item?id=50944669"
+          },
+          {
+            "stance": "pos",
+            "who": "throwa356262",
+            "url": "https://news.ycombinator.com/item?id=50939631"
+          },
+          {
+            "stance": "neu",
+            "who": "msh",
+            "url": "https://news.ycombinator.com/item?id=50947547"
+          },
+          {
+            "stance": "neu",
+            "who": "oofdere",
+            "url": "https://news.ycombinator.com/item?id=50940974"
+          },
+          {
+            "stance": "neu",
+            "who": "pheggs",
+            "url": "https://news.ycombinator.com/item?id=50942281"
+          },
+          {
+            "stance": "neg",
+            "who": "coredog64",
+            "url": "https://news.ycombinator.com/item?id=50943651"
+          },
+          {
+            "stance": "neg",
+            "who": "kergonath",
+            "url": "https://news.ycombinator.com/item?id=50944512"
+          },
+          {
+            "stance": "neg",
+            "who": "daemonologist",
+            "url": "https://news.ycombinator.com/item?id=50944943"
+          },
+          {
+            "stance": "neg",
+            "who": "crimsoneer",
+            "url": "https://news.ycombinator.com/item?id=50939440"
+          },
+          {
+            "stance": "neg",
+            "who": "kcb",
+            "url": "https://news.ycombinator.com/item?id=50941483"
+          }
+        ]
+      },
+      "chart": {
+        "title": "짧은 글을 읽을 땐 빨랐는데",
+        "intro": "같은 맥에서 똑같은 글을 읽혔다. 1천 토큰에선 llama.cpp가 앞섰다. 1만 1천 토큰을 주면 어떻게 될까?",
+        "source": {
+          "label": "실험자의 재측정 기록",
+          "url": "https://safereddit.com/r/LocalLLaMA/comments/1ync9us/mistral_5_nano_nemochonk_95b_running_on_a_128_gb/#19ua3fl7uevs1"
+        },
+        "note": "M3 Max 128GB 한 대에서 같은 토큰을 입력해 220토큰씩 생성했다. 연달아 돌리니 기기가 뜨거워져 성능이 들쭉날쭉했다고 한다. 이번엔 75초씩 쉬며 두 방식을 번갈아 썼다. 모델 변환 방식도 달라 실행 프로그램만의 차이로 볼 수는 없다.",
+        "names": [
+          "llama.cpp",
+          "MLX 4비트",
+          "llama.cpp + MTP"
+        ],
+        "cases": [
+          [
+            "1천 토큰 읽기",
+            [
+              860,
+              696
+            ],
+            "짧은 입력은 llama.cpp가 초당 164토큰 더 읽었다."
+          ],
+          [
+            "1만 1천 토큰 읽기",
+            [
+              417,
+              674
+            ],
+            "입력이 길어지자 순서가 바뀌었다. MLX는 속도가 3%가량 줄었고, llama.cpp는 절반 아래로 떨어졌다."
+          ],
+          [
+            "답변 쓰기",
+            [
+              28.4,
+              53.5,
+              35.6
+            ],
+            "다음 토큰을 미리 예측하는 MTP를 켜면 llama.cpp도 초당 7.2토큰 빨라졌다. 이 비교에서 입력을 읽을 때의 MTP 수치는 따로 공개하지 않았다."
+          ]
+        ]
+      },
+      "follow": [
+        {
+          "label": "12월 17일 기사",
+          "url": "2026-12-17.html#local"
+        },
+        {
+          "label": "라슈카의 후속 글",
+          "url": "https://nitter.ip6arpa.uk/rasbt/status/2133619835279925577"
+        },
+        {
+          "label": "점수와 비교 조건 · 그림 4",
+          "url": "https://sebastianraschka.com/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.html"
+        }
+      ]
+    },
+    {
+      "id": "oven",
+      "category": "로봇 · 피지컬 인텔리전스",
+      "title": "로봇이 저녁을 차렸다. 오븐은 누가 예열했을까",
+      "short": "오븐은 누가 예열했을까",
+      "news": [
+        "로봇이 주키니를 썰다가 한 조각을 도마 밖으로 떨어뜨린다. 집어서 음식물 쓰레기통에 버린다. 피지컬 인텔리전스가 새 로봇 모델 π₁(파이 원)을 소개한 논문에는 이 실수가 사진으로 남아 있다.",
+        "해커 뉴스의 easterncalculus는 영상을 두 번 보고서야 오븐이 눈에 들어왔다. 채소를 담은 팬을 밀어 넣을 때 이미 예열이 돼 있는 것 같았다. 집게로 채소를 집는 건 봤는데, 손가락으로 눌러야 하는 오븐 터치패널은 어떻게 다룰까.",
+        "논문 12쪽에서 로봇에게 준 주문을 찾아봤다. 주키니 양 끝을 잘라 버리고, 1인치 두께로 썰고, 올리브유와 소금, 후추를 넣으라는 지시가 이어진다. 마지막 문장은 이렇다. “팬을 오븐에 넣고 문을 닫아라.” 거기까지였다. 누가 예열했는지는 영상으로도 확인하기 어렵다.",
+        "열 번의 시도에서 π₁이 받은 점수는 평균 77%. 열 번 중 일곱 번 저녁을 완성했다는 뜻으로 읽으면 곤란하다. 칼과 주걱을 제대로 썼는지, 채소마다 손질을 마쳤는지, 양념을 넣었는지 차례로 채점했다. 팬을 넣고 나서 채소가 얼마나 잘 익었는지는 점수에 들어가지 않았다."
+      ],
+      "sources": [
+        {
+          "label": "연구진의 설명",
+          "url": "https://www.pi.website/blog/pi1"
+        },
+        {
+          "label": "조리 지시와 사진 · 12쪽",
+          "url": "https://www.pi.website/download/pi1.pdf#page=12"
+        },
+        {
+          "label": "여섯 과제의 결과 · 13쪽",
+          "url": "https://www.pi.website/download/pi1.pdf#page=13"
+        }
+      ],
+      "clips": [
+        {
+          "title": "채소 굽기 준비 · 1분 49초",
+          "src": "https://video.twimg.com/amplify_video/2133217927054987265/vid/avc1/1920x1080/_8AiRCNTuDfZTdWw.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2133217927054987265/img/mMfUG56KJCKfhDOY.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217963352486149",
+          "caption": "피지컬 인텔리전스가 약 27분을 압축한 영상이다. 10초쯤 주키니를 썬다. 1분 34초부터 오븐 앞을 보자."
+        },
+        {
+          "title": "에스프레소 맞추기 · 1분 13초",
+          "src": "https://video.twimg.com/amplify_video/2133217861166628864/vid/avc1/2560x1440/zCUl1IbfE71PGRUh.mp4",
+          "poster": "https://pbs.twimg.com/amplify_video_thumb/2133217861166628864/img/FzTaVxSEoGKaxYDS.jpg?name=small&format=webp",
+          "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217925310136501",
+          "caption": "같은 연구진의 커피 실험. 22초부터 왼쪽 위에 목표 추출 시간과 실제로 걸린 시간이 뜬다."
+        }
+      ],
+      "voices": {
+        "x": {
+          "gist": "연구진은 낯선 주방에서 요리를 시켰다고 강조했다. 커피 실험을 본 @Nimo_Robotics는 이번엔 익숙한 주방에서 재료 하나만 슬쩍 바꿔 보자고 했다.",
+          "links": [
+            {
+              "label": "조리 실험",
+              "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217963352486149"
+            },
+            {
+              "label": "커피 실험",
+              "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217925310136501"
+            }
+          ],
+          "quotes": [
+            {
+              "text": "훈련 때 한 번도 보지 못한 아파트에서 새 조리도구를 썼고, 재료의 조합도 처음이었습니다.",
+              "role": "피지컬 인텔리전스 연구팀",
+              "who": "@physical_int",
+              "url": "https://nitter.ip6arpa.uk/physical_int/status/2133217963352486149"
+            },
+            {
+              "text": "중간에 원두를 바꾸면 어떻게 될지 보고 싶어요.",
+              "role": "분쇄도를 조절하는 장면을 보고",
+              "who": "@Nimo_Robotics",
+              "url": "https://nitter.ip6arpa.uk/Nimo_Robotics/status/2133370535946125549"
+            }
+          ]
+        },
+        "reddit": {
+          "gist": "연구팀의 발표 글을 읽은 neopard_는 조리 과정과 완성된 요리가 달라 보인다고 했다. 어떤 장면을 비교했을까. 위에 실은 연구팀의 X 영상은 오븐 문을 닫는 데서 끝나 완성된 요리까지 대조할 수는 없다.",
+          "links": [
+            {
+              "label": "연구팀 발표를 공유한 글",
+              "url": "https://safereddit.com/r/robotics/comments/1ymr2mr/physical_intelligence_just_unveiled_%CF%80%E2%82%81/"
+            }
+          ],
+          "quotes": [
+            {
+              "text": "같은 요리가 아니잖아요. 기름도 없었고 밑에 종이도 안 깔려 있었고 양념도 없었는데요.",
+              "role": "조리 과정에 의문을 제기한 독자",
+              "who": "u/neopard_",
+              "url": "https://safereddit.com/r/robotics/comments/1ymr2mr/physical_intelligence_just_unveiled_%CF%80%E2%82%81/#19u98nruihjmr"
+            }
+          ]
+        },
+        "hn": {
+          "gist": "오븐 앞에서 굳이 사람 손을 흉내 낼 이유가 있느냐는 답이 돌아왔다. 집에 이미 다른 방법이 있다는 얘기다.",
+          "links": [
+            {
+              "label": "오븐과 집안일 토론",
+              "url": "https://news.ycombinator.com/item?id=50945268"
+            }
+          ],
+          "quotes": [
+            {
+              "text": "두 번째로 보니까 요리 시연 때 오븐을 미리 데워 놓은 것 같더라고요.",
+              "role": "터치패널을 어떻게 조작할지 묻던 중",
+              "who": "easterncalculus",
+              "url": "https://news.ycombinator.com/item?id=50946570"
+            },
+            {
+              "text": "우리 집 오븐은 10년 됐는데 와이파이로 켤 수 있어요.",
+              "role": "예열을 원격으로 할 수 있다는 답글",
+              "who": "IncreasePosts",
+              "url": "https://news.ycombinator.com/item?id=50946749"
+            },
+            {
+              "text": "설거지를 같이 하거나 아내가 빨래를 개고 제가 뭘 고칠 때 곁에서 시간을 보내잖아요.",
+              "role": "기술에 감탄하고도 사고 싶진 않았다는 이유",
+              "who": "glimshe",
+              "url": "https://news.ycombinator.com/item?id=50946395"
+            }
+          ]
+        }
+      },
+      "sampleNote": "시연을 본 뒤 로봇의 성능과 실용성을 직접 평가한 해커 뉴스 댓글을 골랐다. 기술에 감탄하면서도 집에서 쓸지, 다른 로봇보다 나은지 의문을 남긴 경우는 중립으로 분류했다.",
+      "reactions": {
+        "hn": [
+          {
+            "stance": "pos",
+            "who": "thepace",
+            "url": "https://news.ycombinator.com/item?id=50946897"
+          },
+          {
+            "stance": "pos",
+            "who": "hellohello2",
+            "url": "https://news.ycombinator.com/item?id=50946094"
+          },
+          {
+            "stance": "pos",
+            "who": "dgellow",
+            "url": "https://news.ycombinator.com/item?id=50945798"
+          },
+          {
+            "stance": "pos",
+            "who": "SweetSoftPillow",
+            "url": "https://news.ycombinator.com/item?id=50946191"
+          },
+          {
+            "stance": "pos",
+            "who": "sky2224",
+            "url": "https://news.ycombinator.com/item?id=50947649"
+          },
+          {
+            "stance": "neu",
+            "who": "glimshe",
+            "url": "https://news.ycombinator.com/item?id=50946395"
+          },
+          {
+            "stance": "neu",
+            "who": "easterncalculus",
+            "url": "https://news.ycombinator.com/item?id=50946570"
+          },
+          {
+            "stance": "neu",
+            "who": "accurrent",
+            "url": "https://news.ycombinator.com/item?id=50946932"
+          },
+          {
+            "stance": "neu",
+            "who": "sudohalt",
+            "url": "https://news.ycombinator.com/item?id=50945799"
+          },
+          {
+            "stance": "neu",
+            "who": "antonvs",
+            "url": "https://news.ycombinator.com/item?id=50947939"
+          },
+          {
+            "stance": "neg",
+            "who": "MrDrMcCoy",
+            "url": "https://news.ycombinator.com/item?id=50948410"
+          }
+        ]
+      },
+      "chart": {
+        "title": "요리에선 77점, 커피에선 2.1초",
+        "intro": "과제를 골라 세 모델의 성적을 비교해 보자. 집안일은 미리 연습한 뒤 낯선 집에서 시켰다. 부품 포장과 전선 조립, 커피 추출은 연습 때와 같은 환경에서 시험했다.",
+        "source": {
+          "label": "논문 그림 11 · 오차 막대 포함",
+          "url": "https://www.pi.website/download/pi1.pdf#page=13"
+        },
+        "note": "피지컬 인텔리전스가 공개한 평균값. 괄호 안은 시도 횟수다. 같은 과제에서도 횟수가 다르고 개별 기록은 공개된 그림에서 알 수 없다. GPT-6.2에는 처리 지연을 고려해 보통의 네 배, 식료품 정리에는 40분을 허용했다.",
+        "names": [
+          "GPT-6.2 Astra",
+          "π₀.₇",
+          "π₁"
+        ],
+        "cases": [
+          [
+            "채소 요리",
+            [
+              0,
+              21,
+              77
+            ],
+            "칼질, 양념, 팬을 오븐에 넣는 일까지 단계별로 점수를 매겼다.",
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          [
+            "식료품 정리",
+            [
+              12,
+              44,
+              76
+            ],
+            "장바구니에 든 12개 물건을 지정한 곳에 넣은 비율이다.",
+            [
+              11,
+              9,
+              11
+            ]
+          ],
+          [
+            "빨래 정리",
+            [
+              20,
+              39,
+              61
+            ],
+            "옷을 개고 서랍을 구분해 넣는 일과 더러운 옷을 바구니에 담는 일까지 포함한다.",
+            [
+              5,
+              17,
+              18
+            ]
+          ],
+          [
+            "부품 포장",
+            [
+              0,
+              55,
+              92
+            ],
+            "종류별로 정해진 수량을 챙겨 비닐봉지에 넣고 밀봉한다.",
+            [
+              19,
+              21,
+              21
+            ]
+          ],
+          [
+            "전선 조립",
+            [
+              4,
+              22,
+              52
+            ],
+            "전선을 자르고 피복을 벗긴 다음 커넥터에 납땜한다. π₁도 평균 절반 정도까지 해냈다.",
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          [
+            "에스프레소",
+            [
+              12,
+              11.4,
+              2.1
+            ],
+            "목표 추출 시간에서 벗어난 정도다. 한 잔도 뽑지 못해도 오차는 최대 12초로 기록했다.",
+            [
+              5,
+              10,
+              10
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "window": "12월 17일 0시부터 18일 오후 5시 40분까지 공개된 글과 답글을 살폈습니다. (한국 시간)",
+  "person": {
+    "name": "아르튀르 멘슈",
+    "handle": "Arthur Mensch",
+    "role": "미스트랄 AI 공동창업자 겸 CEO · 머신러닝 연구자",
+    "issueId": "nano",
+    "profile": [
+      {
+        "label": "나이",
+        "value": "만 34세. 1992년 7월 17일 프랑스 세브르 출생.",
+        "source": {
+          "label": "프랑스어 약력",
+          "url": "https://fr.wikipedia.org/wiki/Arthur_Mensch"
+        }
+      },
+      {
+        "label": "국적",
+        "value": "프랑스",
+        "source": {
+          "label": "영문 약력",
+          "url": "https://en.wikipedia.org/wiki/Arthur_Mensch"
+        }
+      },
+      {
+        "label": "학력",
+        "value": "에콜 폴리테크니크와 텔레콤 파리에서 공부했다. 파리사클레 고등사범학교의 수학·비전·학습(MVA) 석사과정을 마치고 2018년 파리사클레대에서 뇌 기능 영상 분석 연구로 박사학위를 받았다.",
+        "source": {
+          "label": "프랑스 박사논문 등록부",
+          "url": "https://theses.fr/2018SACLS300"
+        }
+      }
+    ],
+    "tweet": {
+      "text": "인류가 강력한 AI 모델을 다시 모두의 공유 재산으로 돌려놓을 거라 확신합니다.",
+      "original": "I am confident humanity will ensure that powerful AI models are returned to the commons",
+      "date": "2026년 11월 20일, 멘슈가 X에 쓴 글",
+      "url": "https://nitter.ip6arpa.uk/arthurmensch/status/2123778731646885894"
+    },
+    "impact": "멘슈가 말한 ‘모두의 공유 재산’은 어디까지일까. 이번에 미스트랄이 모델 파일을 푼 곳은 개인끼리 파일을 나눠 받는 토렌트였다. 그 파일을 받아 내 맥에서 쓸 때와, 남들이 원하는 대로 모델을 돌릴 수 있게 해 주고 돈을 받을 때의 약관은 다르다. 네이선 램버트가 익숙한 표준 약관을 쓰자고 요청한 배경이다.",
+    "bio": [
+      {
+        "when": "2020–21",
+        "what": "딥마인드 파리에 합류해 검색을 활용하는 언어 모델 레트로(RETRO)를 공동 개발했다. 모델이 글을 쓰면서 2조 토큰 분량의 자료에서 비슷한 대목을 찾아 참고하게 했다. 텍스트 모음 ‘더 파일’ 평가에서 GPT-3의 25분의 1 크기로 비슷한 성적을 냈다.",
+        "source": {
+          "label": "RETRO 논문",
+          "url": "https://arxiv.org/abs/2112.04426"
+        }
+      },
+      {
+        "when": "2022",
+        "what": "친칠라 연구팀에서 같은 계산량을 어디에 쓸지 따졌다. 매개변수 2,800억 개짜리 고퍼와 같은 연산 예산으로, 크기는 4분의 1로 줄이고 학습 데이터는 네 배로 늘렸다. 더 작은 친칠라가 고퍼를 이기면서 모델을 키울 때 데이터도 함께 늘려야 한다는 근거가 생겼다.",
+        "source": {
+          "label": "친칠라 논문",
+          "url": "https://arxiv.org/abs/2203.15556"
+        }
+      },
+      {
+        "when": "2023.05",
+        "what": "딥마인드를 떠나 메타에서 일하던 기욤 랑플, 티모테 라크루아와 파리에서 미스트랄 AI를 세웠다.",
+        "source": {
+          "label": "타임 인터뷰",
+          "url": "https://time.com/7012696/arthur-mensch/"
+        }
+      },
+      {
+        "when": "2023.10",
+        "what": "첫 모델 미스트랄 7B 논문을 함께 썼다. 연구진이 평가한 모든 항목에서 매개변수가 거의 두 배인 라마 2 13B를 앞섰다.",
+        "source": {
+          "label": "미스트랄 7B 논문",
+          "url": "https://arxiv.org/abs/2310.06825"
+        }
+      },
+      {
+        "when": "2024.01",
+        "what": "믹스트랄 논문에선 각 층에 여덟 개씩 둔 계산 모듈 가운데 토큰마다 두 개만 고르게 했다. 오늘 나노의 사양표에도 전체 매개변수와 한 번에 쓰는 매개변수가 따로 적히는 이유다.",
+        "source": {
+          "label": "믹스트랄 논문",
+          "url": "https://arxiv.org/abs/2401.04088"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "학력과 연구 이력",
+        "url": "https://fr.wikipedia.org/wiki/Arthur_Mensch"
+      },
+      {
+        "label": "딥마인드 시절",
+        "url": "https://en.wikipedia.org/wiki/Arthur_Mensch"
+      },
+      {
+        "label": "나노의 배포 조건",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/LICENSE.md"
+      }
+    ]
+  },
+  "appendix": {
+    "title": "버그를 다 없애랬더니 코드까지 지웠다",
+    "byline": "Latent Space · 12월 17일 밤 공개 · 랭체인의 해리슨 체이스와 줄리아 쇼튼스타인이 출연한 〈The State of Agent Engineering〉",
+    "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3",
+    "points": [
+      {
+        "title": "버그가 0개면 만점일까.",
+        "text": "체이스가 꺼낸 사고실험이다. 에이전트에게 버그를 전부 없애라고 했더니 코드 전체를 지워 버렸다. 버그가 몇 개 남았는지만 세면 만점이다. 오늘 자판기에서 다이아몬드를 팔던 AI가 떠오른다. 이쪽은 정말로 잔액을 불렸다.",
+        "at": 1169,
+        "link": {
+          "label": "19:29–19:49",
+          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3#t=1169,1189"
+        }
+      },
+      {
+        "title": "메일을 읽고 슬랙을 보낸다.",
+        "text": "쇼튼스타인이 꼽은 작지만 기분 좋은 기능이다. 영업 도우미가 메일함까지 읽다가 당장 답해야 할 사람에게서 연락이 오면 슬랙으로 알려 준다. 메일을 한꺼번에 처리하는 저녁까지 상대를 기다리게 하지 않아도 된다. 본인은 여전히 슬랙 하나만 보면 된다.",
+        "at": 1429,
+        "link": {
+          "label": "23:49–24:34",
+          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3#t=1429,1474"
+        }
+      },
+      {
+        "title": "옆에 사람이 있을 때와 없을 때.",
+        "text": "체이스는 직접 일을 시킬 때는 이것저것 할 줄 아는 도우미 하나가 편하다고 했다. 무슨 도구가 필요할지 본인도 시작할 땐 잘 모른다. 그런데 밤마다 같은 일을 맡겨 두려면 얘기가 달라진다. 아까 옆에서 그때그때 알려 주던 사정을 이제는 도우미가 직접 찾아내거나 기억해야 한다. 그래서 반복 업무엔 전담 도우미가 유리할 수 있다는 게 그의 가설이다.",
+        "at": 2142,
+        "link": {
+          "label": "35:42–36:26",
+          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3#t=2142,2186"
+        }
+      },
+      {
+        "title": "그 기억은 누구 건가.",
+        "text": "쇼튼스타인이 질문을 하나 더 보탰다. 회사 사람 모두가 알아야 할 업무 방식과 나만의 일 처리 습관은 어디서 나눌까. 같은 도우미에게 똑같이 물어도 자신이 물을 때와 체이스가 물을 때 답이 달라야 하는 경우가 있다는 얘기다.",
+        "at": 2249,
+        "link": {
+          "label": "37:29–38:16",
+          "url": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3#t=2249,2296"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "공식 회차와 영상",
+        "url": "https://latent.space/p/langchain-agents/"
+      },
+      {
+        "label": "공개 자막 원문 · VTT",
+        "url": "https://rss.beehiiv.com/podcasts/transcriptions/01a28361-39f7-7637-b2f4-a532cd18bd3a.vtt"
+      }
+    ]
+  }
+};
+const ISSUES = EDITION.issues;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =====================================================================
+   유틸
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, html = '') => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (html) n.innerHTML = html;
+  return n;
+};
+const num = v => v.toLocaleString('ko-KR');
+/* 출처 링크: 문자열(링크 없음) 또는 {label, url} */
+const linkHTML = s => typeof s === 'string' ? `<span>${s}</span>` : `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`;
+
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    if (e.target.matches('[data-count]')) countUp(e.target);
+    revealIO.unobserve(e.target);
+  });
+}, { rootMargin: '0px 0px -12% 0px' });
+const reveal = node => { node.setAttribute('data-reveal', ''); revealIO.observe(node); return node; };
+
+function countUp(node) {
+  const end = +node.dataset.count;
+  if (REDUCED) { node.textContent = num(end); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => {
+    const p = Math.min(1, (t - t0) / dur);
+    node.textContent = num(Math.round(end * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* =====================================================================
+   표지
+   ===================================================================== */
+function renderCover() {
+  const d = new Date(EDITION.date + 'T00:00:00');
+  const day = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  $('#ed-date').textContent = EDITION.date + ' Edition';
+  $('#ed-day').textContent = day + '요일 발행';
+  $('#ed-count').textContent = '오늘의 이슈 ' + ISSUES.length + '건';
+  $('#ed-window').textContent = EDITION.window || '';
+
+  const lead = ISSUES[0];
+  $('#cover-lead').href = '#' + lead.id;
+  $('#cover-title').innerHTML = lead.title.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  $('#cover-sub').textContent = lead.leadSub || lead.verdict;
+  const lines = $('#cover-lines');
+  ISSUES.slice(1).forEach((iss, i) => {
+    lines.appendChild(el('li', { style: `--i:${i}` }, `<a href="#${iss.id}"><b>${i + 2}</b><span>${iss.short}<small>${iss.category}</small></span></a>`));
+  });
+
+  for (const [id,code,title,info] of [['appendix','+','버그를 없애랬더니','팟캐스트 부록'],['person','P','아르튀르 멘슈','오늘의 인물']]){
+    if (EDITION[id]) lines.appendChild(el('li',{},`<a href="#${id}"><b>${code}</b><span>${title}<small>${info}</small></span></a>`));
+  }
+  // 워드마크를 화면 폭에 꼭 맞춘다
+  const wm = $('#wordmark');
+  const fit = () => {
+    const box = wm.parentElement.clientWidth - parseFloat(getComputedStyle(wm.parentElement).paddingLeft) * 2;
+    wm.style.fontSize = '100px';
+    const stacked = getComputedStyle(wm.firstElementChild).display === 'block';
+    const w = stacked ? Math.max(...[...wm.children].map(s => { s.style.display = 'inline-block'; const v = s.getBoundingClientRect().width; s.style.display = ''; return v; })) : (() => { wm.style.display = 'inline-block'; const v = wm.getBoundingClientRect().width; wm.style.display = ''; return v; })();
+    wm.style.fontSize = Math.min(260, Math.floor(100 * box / w * 0.985)) + 'px';
+  };
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); document.body.classList.add('is-ready'); });
+  setTimeout(() => document.body.classList.add('is-ready'), 1200);
+}
+
+/* 표지의 물결: 수면 아래로 흐르는 네 겹의 흐름 */
+function runCurrents() {
+  const svg = $('#currents');
+  const paths = [...svg.querySelectorAll('path')];
+  const W = 1000, H = 160, N = 90;
+  const layers = [
+    { base: 40, amp: 16, k: 0.9, sp: 0.00016, th: 150, ph: 0.0 },
+    { base: 58, amp: 20, k: 1.2, sp: -0.00022, th: 40, ph: 1.7 },
+    { base: 92, amp: 16, k: 1.5, sp: 0.00030, th: 16, ph: 3.1 },
+    { base: 118, amp: 13, k: 1.9, sp: -0.00038, th: 9, ph: 4.6 },
+  ];
+  const draw = t => {
+    layers.forEach((L, i) => {
+      const top = [], bot = [];
+      for (let n = 0; n <= N; n++) {
+        const x = n / N, px = x * W;
+        const y = L.base + L.amp * Math.sin(x * Math.PI * 2 * L.k + t * L.sp * 6.283 + L.ph) + L.amp * .35 * Math.sin(x * Math.PI * 2 * L.k * 1.7 - t * L.sp * 9 + L.ph * 2);
+        const th = i === 0 ? H : L.th * (0.65 + 0.35 * Math.sin(x * 6.283 * 0.8 + t * L.sp * 4 + L.ph));
+        top.push(`${px.toFixed(1)},${y.toFixed(1)}`);
+        bot.push(`${px.toFixed(1)},${(i === 0 ? H : y + Math.max(2, th)).toFixed(1)}`);
+      }
+      paths[i].setAttribute('d', 'M' + top.join('L') + 'L' + bot.reverse().join('L') + 'Z');
+    });
+  };
+  draw(0);
+  if (REDUCED) return;
+  let on = true;
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) requestAnimationFrame(loop); }).observe(svg);
+  const loop = t => { if (!on) return; draw(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
+/* =====================================================================
+   고정 내비게이션
+   ===================================================================== */
+function renderNav() {
+  const chips = $('#nav-chips');
+  ISSUES.forEach((iss, i) => chips.appendChild(el('a', { class: 'nav-chip', href: '#' + iss.id, 'data-target': iss.id, title: iss.short }, `<b>${i + 1}</b><span>${iss.short}</span>`)));
+  if (EDITION.appendix) chips.appendChild(el('a', { class: 'nav-chip', href: '#appendix', 'data-target': 'appendix', title: '팟캐스트 부록' }, '<span>팟캐스트 부록</span>'));
+  if (EDITION.person) chips.appendChild(el('a', { class: 'nav-chip', href: '#person', 'data-target': 'person', title: '오늘의 인물' }, `<b>P</b><span>오늘의 인물</span>`));
+  const nav = $('#nav'), bar = $('#nav-progress'), cover = $('#top');
+  const onScroll = () => {
+    nav.classList.toggle('is-on', scrollY > cover.offsetHeight - 60);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const all = [...chips.children];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      all.forEach(c => {
+        const cur = c.dataset.target === e.target.id;
+        c.classList.toggle('is-current', cur);
+        if (cur) chips.scrollTo({ left: c.offsetLeft - chips.clientWidth / 2 + c.clientWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
+      });
+    });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  ISSUES.forEach(i => io.observe(document.getElementById(i.id)));
+  if (EDITION.appendix) io.observe($('#appendix'));
+  if (EDITION.person) io.observe($('#person'));
+}
+
+/* =====================================================================
+   기사별 데이터와 영상
+   ===================================================================== */
+function media(c){
+  return `<figure><video controls playsinline preload="none" poster="${c.poster}" aria-label="${c.title}" src="${c.src}"></video>
+    <figcaption><b>${c.title}</b>${c.caption}</figcaption>
+    <div class="news-src">${linkHTML({label:'영상 바로 보기',url:c.src})}${linkHTML({label:'원문',url:c.url})}</div></figure>`;
+}
+function comparison(iss) {
+  const c=iss.chart, robot=iss.id==='oven';
+  const box=el('section',{class:'block inset','aria-label':c.title},`
+    <h3>${c.title}</h3><p>${c.intro}</p>
+    <div class="switches" role="group" aria-label="${robot?'로봇 과제':'속도 측정 항목'}">
+      ${c.cases.map(([k])=>'<button type="button">'+k+'</button>').join('')}
+    </div>
+    <div class="results" aria-live="polite" aria-atomic="true"></div>
+    <p class="block-sub">${c.note}</p><p class="news-src">${linkHTML(c.source)}</p>`);
+  const buttons=box.querySelectorAll('button');
+  function select(i){
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    const [name,values,caption,counts]=c.cases[i];
+    const error=robot&&i===5;
+    const max=robot?(error?12:100):(i===2?60:900);
+    const unit=robot?(error?'초':'%'):' 토큰/초';
+    const title=robot?(error?'추출 시간 오차 · 짧을수록 정확':'평균 과제 진행률 · 높을수록 우수'):'처리 속도 · 높을수록 빠름';
+    $('.results',box).innerHTML=`<strong>${title}</strong>`+values.map((v,j)=>`
+      <div class="measure"><div><span>${c.names[j]} ${counts?'('+counts[j]+'회)':''}</span><b>${error?v.toFixed(1):v}${unit}</b></div>
+      <div class="meter" aria-hidden="true"><i style="width:${100*v/max}%"></i></div></div>`).join('')+`<p>${caption}</p>`;
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>select(i));
+  select(0);
+  return box;
+}
+
+function quoteHTML(q, extra = '') {
+
+  return `<blockquote class="quote${extra}"><p>“${q.text}”</p>
+    <footer><b>${q.who}</b><span>${q.role}</span>${q.url ? `<a href="${q.url}" target="_blank" rel="noopener">원문</a>` : ''}</footer></blockquote>`;
+}
+function voicesHTML(iss, sources) {
+
+  return sources.map(s => {
+    const v = iss.voices[s.key];
+    let h = `<div class="voice-col" style="--c:${s.color}"><h4>${s.name}</h4>`;
+    if (v.gist) h += `<p class="voice-gist">${v.gist}</p>`;
+    if (v.debate) h += `<div class="debate"><strong>주된 토론</strong><ol>${v.debate.map(d => `<li>${d}</li>`).join('')}</ol></div>`;
+    if (v.links?.length) h += '<p class="news-src">' + v.links.map(linkHTML).join('') + '</p>';
+    v.quotes?.forEach(q => { h += quoteHTML(q); });
+    return h + '</div>';
+  }).join('');
+}
+
+function renderTemperature(reactions, xThreads, note) {
+  const sources = SOURCES.filter(({ key }) => (reactions?.[key]?.length ?? 0) >= 5);
+  if (!sources.length) return null;
+  const labels = { pos: '긍정', neu: '중립', neg: '부정' };
+  const block = el('section', { class: 'temperature' }, `<h4 class="block-title">반응 온도</h4>
+    <p class="block-sub">${note} 작성자당 한 건씩 분류했고, 원글 작성자의 후속 글·홍보·중복은 뺐다.</p>`);
+  sources.forEach(({ key, name, color }) => {
+    const sample = reactions[key];
+    const counts = { pos: 0, neu: 0, neg: 0 };
+    sample.forEach(({ stance }) => { counts[stance] += 1; });
+    const groups = Object.entries(counts).map(([stance, count]) => ({
+      stance, count, label: labels[stance],
+      percent: (100 * count / sample.length).toLocaleString('ko-KR', { maximumFractionDigits: 1 })
+    }));
+    const nameHTML = `<span class="temp-name"><i style="background:${color}" aria-hidden="true"></i>${name} · ${sample.length}개</span>`;
+    const segments = groups.filter(g => g.count > 0).map(g => `<span class="${g.stance}" style="flex:${g.count} 1 0"></span>`).join('');
+    const values = groups.map(g => `<span>${g.label} ${g.percent}% (${g.count}개)</span>`).join('');
+    const threadLinks = key === 'x' && xThreads?.length
+      ? `<p class="news-src">검토한 X 타래 ${xThreads.map(linkHTML).join('')}</p>`
+      : '';
+    const links = sample.map(({ stance, url, who }, i) =>
+      `<li>${linkHTML({ label: `${who} · ${labels[stance]}`, url })}</li>`).join('');
+    block.appendChild(el('div', { class: 'temp-row' }, `${nameHTML}<div>
+      <div class="temp-bar" aria-hidden="true">${segments}</div><p class="temp-key">${values}</p>
+      <details class="temp-sample"><summary>분류한 원문</summary>${threadLinks}<ol>${links}</ol></details>
+    </div>`));
+  });
+  block.appendChild(el('p', { class: 'block-sub' }, '긍정은 지지·유용성 평가, 부정은 비판·우려, 중립은 질문·보충 설명·엇갈린 평가입니다. 비율은 확인한 표본에 한합니다.'));
+  return block;
+}
+function renderIssue(iss, idx) {
+  const art = el('article', { class: 'issue' + (iss.compact ? ' issue--compact' : ''), id: iss.id, 'aria-labelledby': iss.id + '-h' });
+  art.innerHTML = `
+    <header class="issue-head">
+      <div class="issue-num" aria-label="기사 ${idx + 1}">${idx + 1}</div>
+      <div>
+        <div class="issue-kicker">
+          <span class="chip">${iss.category}</span>
+        </div>
+        <h2 id="${iss.id}-h">${iss.title}</h2>
+      </div>
+    </header>
+    <div class="issue-main">
+      <div>${iss.news.map((p,i)=>`<p class="news">${p}</p>${i===1 && iss.clips ? `<div class="screenings${iss.clips.length===1?' single':''}">${iss.clips.map(media).join('')}</div>` : ''}`).join('')}<p class="news-src">자료와 원문 ${iss.sources.map(linkHTML).join('')}</p></div>
+
+    </div>`;
+  reveal(art.querySelector('.issue-num'));
+  reveal(art.querySelector('.issue-kicker'));
+  if (iss.chart) art.appendChild(comparison(iss));
+  const voiceSources = SOURCES.filter(({ key }) => {
+    const voice = iss.voices?.[key];
+    return voice?.gist || voice?.debate?.length || voice?.quotes?.length;
+  });
+  if (voiceSources.length) {
+    const multiple = voiceSources.length > 1;
+    const vb = el('section', { class: 'block' }, '<h3 class="block-title">업계의 목소리</h3>');
+    const voices = el('div', {
+      class: multiple ? 'voices voices--multiple' : 'voices',
+      style: `--voice-count:${voiceSources.length}`,
+      ...(multiple ? { tabindex: '0', 'aria-label': '출처별 의견' } : {})
+    }, voicesHTML(iss, voiceSources));
+    vb.appendChild(voices);
+    if (multiple) vb.appendChild(el('p', { class: 'swipe-hint' }, '옆으로 넘기면 다른 출처의 의견을 볼 수 있습니다.'));
+    const temperature = renderTemperature(iss.reactions, iss.xThreads, iss.sampleNote);
+    if (temperature) vb.appendChild(temperature);
+    art.appendChild(vb);
+  }
+
+
+  if (iss.follow) art.appendChild(el('aside',{class:'block inset'},`
+    <h3>어제 전한 딥시크 순위, 코딩만 따로 보니</h3>
+    <p>어제 인용한 세바스찬 라슈카의 글에 독자들이 물었다. 테스트에 다섯 번 실패하면 똑같은 오류 메시지가 다섯 벌 쌓인다. 앞선 기록을 요약하는 도구를 쓰면 결과가 달라지지 않을까.</p>
+    <p>라슈카가 각자 전용 도구를 쓴 코딩 성적을 다시 꺼내 봤다. 딥시크 V4.1 플래시가 48.99점, 키미 K3.1 프로가 48.64점이었다. 종합 지수에선 키미가 앞섰지만 코딩에선 순서가 뒤집혔다. 도구도 평가 항목도 달라서 요약 기능 하나로 벌어진 차이인지는 알 수 없다.</p>
+    <p class="news-src">${iss.follow.map(linkHTML).join('')}</p>`));
+  return art;
+}
+
+/* =====================================================================
+   팟캐스트 부록과 오늘의 인물
+   ===================================================================== */
+function renderAppendix() {
+  const p = EDITION.appendix;
+  if (!p) return;
+  const sec = $('#appendix');
+  sec.hidden = false;
+  sec.innerHTML = `<h2 class="sec-title" id="appendix-title">팟캐스트 부록</h2>
+    <h3 class="block-title">${p.title}</h3>
+    <p class="block-sub">${p.byline}</p>
+    <audio controls preload="none" aria-label="Latent Space 랭체인 인터뷰" src="${p.audio}"></audio><p class="news-src">${linkHTML({label:"원본 오디오 · 1시간 19분 50초",url:p.audio})}</p><ol class="appendix-list">${p.points.map(point => `<li><b>${point.title}</b> ${point.text} <button class="jump" type="button" data-at="${point.at}">▶ ${point.link.label}</button></li>`).join('')}</ol>
+    <p class="block-sub">공개 자막과 음원을 대조해 한국어로 요약했다. 시간 버튼을 누르면 그 대목부터 재생된다.</p>
+    <p class="news-src">${p.sources.map(linkHTML).join('')}</p><p class="play-msg" role="status"></p>`;
+  const player=$('audio',sec);
+  sec.querySelectorAll('.jump').forEach(btn=>btn.onclick=async()=>{
+    const msg=$('.play-msg',sec);
+    try{
+      msg.textContent='';player.currentTime=+btn.dataset.at;
+      await player.play();
+    }catch(e){msg.textContent='재생이 안 되면 위의 원본 오디오 링크에서 해당 구간을 들어 주세요.'}
+  });
+}
+
+function renderPerson() {
+  const p = EDITION.person;
+  if (!p) return;
+  const sec = $('#person');
+  sec.hidden = false;
+  const rel = ISSUES.findIndex(i => i.id === p.issueId);
+  sec.innerHTML = `<div class="wrap">
+    <h2 class="sec-title" id="person-title">오늘의 인물</h2>
+    <div class="person-grid">
+      <div>
+        <blockquote class="person-quote" data-reveal><p>${p.tweet.text}</p></blockquote>
+        ${p.tweet.original ? `<p class="person-orig" lang="en">${p.tweet.original}</p>` : ''}
+        <p class="person-meta">
+          <span>${p.tweet.date || ''}</span>
+          ${p.tweet.url ? `<a href="${p.tweet.url}" target="_blank" rel="noopener">발언 원문</a>` : ''}
+          ${rel >= 0 ? `<a href="#${p.issueId}">관련 기사 ${ISSUES[rel].short}</a>` : ''}
+        </p>
+        <p class="person-impact"><b>주목한 이유</b> ${p.impact}</p>
+      </div>
+      <aside class="person-card">
+        <h3 class="person-name">${p.name}</h3>
+        <p class="person-handle">${p.handle}</p>
+        <p class="person-role">${p.role}</p>
+        ${p.profile?.length ? `<dl class="person-facts">${p.profile.map(f => `<dt>${f.label}</dt><dd>${f.value}${f.source ? ' ' + linkHTML(f.source) : ''}</dd>`).join('')}</dl>` : ''}
+        <h4 class="person-career">주요 경력</h4>
+        <ul class="bio">${p.bio.map(b => `<li><b>${b.when}</b><span>${b.what}${b.source ? ' ' + linkHTML(b.source) : ''}</span></li>`).join('')}</ul>
+        ${p.sources && p.sources.length ? `<p class="bio-src">이력 출처 ${p.sources.map(linkHTML).join(', ')}</p>` : ''}
+      </aside>
+    </div></div>`;
+  revealIO.observe(sec.querySelector('.person-quote'));
+}
+
+/* =====================================================================
+   시작
+   ===================================================================== */
+renderCover();
+runCurrents();
+
+ISSUES.forEach((iss, i) => $('#feed').appendChild(renderIssue(iss, i)));
+renderAppendix();
+renderPerson();
+renderNav();
+
+</script>
+</body>
+</html>
